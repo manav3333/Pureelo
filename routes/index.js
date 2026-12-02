@@ -1768,7 +1768,7 @@ console.log("getBestSellingProducts",getBestSellingProducts);
     router.get('/subscribe', function(req, res, next){
         var Mailchimp = require('mailchimp-api-v3');
 
-        var mailchimp = new Mailchimp("35d069c1e5a159c9bb5e3a2d4cfe6b02-us17");
+        var mailchimp = new Mailchimp("");
 
         //Subscribe new email to list with proper merge fields
         const list_id = "5b3279091c"
