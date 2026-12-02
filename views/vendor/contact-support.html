@@ -1,0 +1,247 @@
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+      #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+      <style>
+
+
+.contact-form {
+  position: relative;
+  padding: 30px;
+  border: 1px solid rgba(0,0,0,.1);
+  margin-bottom: 30px;
+  transition: .3s;
+background:#fff;
+}
+.contact-form:hover {
+  border-color: transparent;
+  box-shadow: 0 0 30px rgb(0 0 0 / 10%);
+}
+.contact-form input {
+  padding: 15px;
+  background: none;
+  border-radius: 0;
+  border: 1px solid rgba(0,0,0,.1);
+}
+.contact-form textarea {
+  height: 100px;
+  padding: 8px 15px;
+  background: none;
+  border-radius: 0;
+  border: 1px solid rgba(0,0,0,.1);
+}
+.contact-form .btn:hover {
+  color: #fff;
+  background: #000e97;
+border: 2px solid #000e97;
+}
+.contact-form .btn {
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #0e8ce4;
+  background: none;
+  border: 2px solid #0e8ce4;
+  border-radius: 0;
+  transition: .3s;
+}
+
+  </style>
+      <main class="profile_page">
+         <section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+              <nav aria-label="breadcrumb " class="zg-banner-text">
+              <ol class="breadcrumb pl-0 mb-0 d-flex justify-content-center">
+              <li class="breadcrumb-item active" aria-current="page">Contact Support</li>
+              </ol>
+              </nav>
+            </div>
+        </section>
+        <div class="space">
+          <div class="container">
+            <div class="row align-items-start">
+              <div data-extract data-if="root.success_messages.length">
+                <div class="alert alert-success successMSG text-center">
+                    <i class="fa fa-check-square-o"></i> #{root.success_messages}
+                </div>
+              </div>
+              <div data-extract data-if="root.error_messages.length">
+                <div class="alert alert-danger errorMSG text-center">
+                  <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> #{root.error_messages}
+                </div>
+              </div>
+              <div class="col-md-6">
+                 <h3>Contact Our Support</h3>
+                  <div class="contact-form">
+                    <div id="success"></div>
+                    <form action="/host/sendContactMessage" method="post" name="sentMessage" id="contactForm">
+                      <div class="control-group">
+                        <input type="text" class="form-control" name="name" id="name" placeholder="Your Name" value="#{root.userProfile.name}" >
+                        <p class="help-block text-danger"></p>
+                      </div>
+                      <div class="control-group">
+                        <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" value="#{root.userProfile.email}">
+                        <p class="help-block text-danger"></p>
+                      </div>
+                      <div class="control-group">
+                        <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required="">
+                        <p class="help-block text-danger"></p>
+                      </div>
+                      <div class="control-group">
+                        <textarea class="form-control" name="message" id="message" placeholder="Message" required=""></textarea>
+                        <p class="help-block text-danger"></p>
+                      </div>
+                      <div>
+                        <button class="btn" type="submit" id="sendMessageButton">Send Message</button>
+                      </div>
+                    </form>
+                  </div>
+              </div>
+              <div class="col-md-6">
+               <h3>Book Appointment</h3>
+               <div class="contact-form">
+                <div id="success"></div>
+                <form action="/host/saveHostSupportBooking" method="post" name="saveCustomerSupportBooking" id="saveCustomerSupportBooking">
+                  <div class="control-group">
+                    <input type="text" class="form-control" name="customerName" id="customerName" placeholder="Your Name" value="#{root.userProfile.name}"  >
+                    <p class="help-block text-danger"></p>
+                  </div>
+                  <div class="control-group">
+                    <input type="text" class="form-control" name="customerEmail" id="customerEmail" placeholder="Your Email" value="#{root.userProfile.email}" >
+                    <p class="help-block text-danger"></p>
+                  </div>
+                  <div class="control-group">
+                      <input type="text" class="form-control" name="customerSubject" id="customerSubject" placeholder="Subject">
+                      <p class="help-block text-danger"></p>
+                    </div>
+                  <div class="control-group">
+                    <textarea class="form-control" name="customerMessage" id="customerMessage" placeholder="Message" required=""></textarea>
+                    <p class="help-block text-danger"></p>
+                  </div>
+                  <div class="control-group">
+                    <input type="text" class="form-control datepicker" name="bookingdate" id="datepicker" placeholder="Select Date">
+                    <p class="help-block text-danger"></p>
+                  </div>
+                  <div class="control-group">
+                    <input type="text" class="form-control" name="bookingtime" id="timepicker" placeholder="Select Time">
+                    <p class="help-block text-danger"></p>
+                  </div>
+                  <div>
+                    <button class="btn" type="submit" id="sendMessageButton">Make Appointment</button>
+                  </div>
+                </form>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+  </div>
+  <section data-fragment="post_js_files">
+    
+  </section>
+  <script data-fragment="post_js" data-extract>
+      $('#contactForm').validate({
+          ignore: '.ignore',
+          errorClass: "my-error-class1",
+          validClass: "my-valid-class",
+          rules: {
+
+              "name": {
+                  required: true,
+              },
+              "email": {
+                  required: true,
+              },
+              "subject": {
+                  required: true,
+              },
+              "message": {
+                  required: true,
+              },
+
+          },
+          messages: {
+
+              "name": {
+                  required: "Please enter your name"
+              },
+              "email":{
+                required: "Please enter your email"
+              },
+              "subject":{
+                required: "Please enter your subject"
+              },
+              "message":{
+                required: "Please enter your message"
+              }
+          },
+      });
+
+      /**
+        @@ Save Customer SUpport booking
+      **/
+      $('#saveCustomerSupportBooking').validate({
+          ignore: '.ignore',
+          errorClass: "my-error-class1",
+          validClass: "my-valid-class",
+          rules: {
+
+              "customerName": {
+                  required: true,
+              },
+              customerSubject:{
+                required: true
+              },
+              "customerEmail": {
+                  required: true,
+                  email: true
+              },
+              "customerMessage": {
+                  required: true,
+              },
+              "bookingdate": {
+                  required: true,
+              },
+              "bookingtime": {
+                  required: true,
+              },
+
+          },
+          messages: {
+
+              "customerName": {
+                  required: "Please enter your name"
+              },
+              "customerEmail":{
+                required: "Please enter your email"
+              },
+              customerSubject:{
+                required: "Please enter your subject"
+              },
+              "customerMessage":{
+                required: "Please enter your email"
+              },
+              "bookingdate":{
+                required: "Please select a date"
+              },
+              "bookingtime":{
+                required: "Please select a time"
+              }
+          },
+      });
+      // datepicker
+      $(function() {
+        $('#datepicker').datepicker();
+      });
+      $('#timepicker').timepicker({
+          timeFormat: 'h:mm p',
+          interval: 60,
+          dynamic: false,
+          dropdown: true,
+          scrollbar: true
+      });
+  </script>
+</div>

@@ -1,0 +1,700 @@
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+      <main class="profile_page">
+		<section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+                <nav aria-label="breadcrumb " class="zg-banner-text">
+                    <ol class="breadcrumb pl-0 mb-0 d-flex justify-content-center">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/customer/dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Account</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+		
+		<div class="container rounded">
+            <div class="bg-white row">
+                <div class="col-md-8 no-padding">
+                <form class="row" name="updateCustomerProfile" id="updateCustomerProfile" method="POST" action="" enctype="multipart/form-data" autocomplete="off">
+                    <div class="col-md-5 border-right">
+    					<div class="d-flex flex-column align-items-center text-center p-3 py-5">
+                        <div class="mt-2 mb-2"> 
+                            <div class="image-area mt-4">
+                              <span data-if="!root.userProfile.image" data-extract>
+                                <img id="imageResult" src="/images/no-image.png" alt="" class="img-fluid rounded shadow-sm mx-auto d-block">
+                              </span>
+                              <span data-if="root.userProfile.image">
+                                <img id="imageResult" src="#{'/uploads/users/'+root.userProfile.image}" alt="Image" class="img-fluid rounded shadow-sm mx-auto d-block">
+                              </span>
+                            </div>
+                            <div class="input-group mb-1 px-2 py-2 rounded-pill bg-white shadow-sm border">
+                              <input type="file" name="image" id="upload" onchange="readURL(this);" class="form-control border-0" accept="image/*">
+                              <label id="upload-label" for="upload" class="font-weight-light text-muted">Image</label>
+                              <div class="input-group-append">
+                                <label for="upload" class="btn btn-light m-0 rounded-pill px-4"> <i class="fa fa-cloud-upload mr-2 text-muted"></i><small class="text-uppercase font-weight-bold text-muted">Choose file</small></label>
+                              </div>
+                            </div>
+                            <p class="text-center" style="font-size:12px;">The image uploaded will be rendered inside the box above</p>
+                            <p class="text-left" style="font-size:12px;font-weight:bold;">Note: For best results of the uploaded image recommended size 500X330 px.</p>
+                        </div>
+                        <span class="font-weight-bold">#{root.userProfile.name}</span>
+                        <span class="text-black-50">#{root.userProfile.email}</span><span>#{root.userProfile.city}, #{root.userProfile.state}, #{root.userProfile.country}</span>
+                      </div>
+                    </div>
+                    <div class="col-md-7 border-right">
+                        <div data-extract data-if="root.success_messages.length">
+                            <div class="alert alert-success successMSG text-center mt-3">
+                                <i class="fa fa-check-square-o"></i> #{root.success_messages}
+                            </div>
+                        </div>
+                        <div data-extract data-if="root.error_messages.length">
+                            <div class="alert alert-danger errorMSG text-center mt-3">
+                                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> #{root.error_messages}
+                            </div>
+                        </div>
+                        <div class="p-3 py-5">
+                          
+                            <input type="hidden" name="user_id" value="#{root.userProfile._id}" />
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h4 class="text-right">Update Your Profile</h4>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-md-6"><label class="labels">First Name</label><input type="text" class="form-control" placeholder="First Name" value="#{root.userProfile.firstname}" name="firstname" id="firstname"></div>
+                                <div class="col-md-6"><label class="labels">Last Name </label><input type="text" class="form-control" value="#{root.userProfile.lastname}" placeholder="Last Name" name="lastname" id="lastname"></div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12 mb-3">
+                                    <label class="labels">Phone</label>
+                                    <input type="text" class="form-control" value="#{root.userProfile.phone}" name="phone_number" id="phone_number" />
+                                    <input type="hidden" name="phone" id="phone_value" value="#{root.userProfile.phone}">
+                                    <input type="hidden" name="country_code" id="country_code" value="#{root.userProfile.country_code}">
+                                </div>
+                                <div class="col-md-12 mb-3"><label class="labels">Official Email</label><input type="email" class="form-control" placeholder="Email" value="#{root.userProfile.email}" name="email" id="email" disabled></div>
+                                <div class="col-md-8 mb-3"><label class="labels">Username</label><input type="text" class="form-control" placeholder="Username" value="#{root.userProfile.username}" name="username" id="username" disabled></div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="labels">Birthday <a href="#" data-toggle="tooltip" title="Enter your date of birth in order to qualify your birthday discount.">
+                                    <i class="fa fa-question-circle"></i>
+                                </a></label>
+                                    <input type="text" class="form-control" placeholder="Birthday" value="#{root.userProfile.birthdate}" name="birthdate" id="birthdate">
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label class="labels">Country</label>
+                                    <select class="form-control select2" name="country" id="country">
+                                        <option value=""> Select Country </option>
+                                        <option value="AF" data-attribute-selected="root.userProfile.country == 'AF'">Afghanistan</option>
+                                        <option value="AL" data-attribute-selected="root.userProfile.country == 'AL'">Albania</option>
+                                        <option value="DZ" data-attribute-selected="root.userProfile.country == 'DZ'">Algeria</option>
+                                        <option value="AS" data-attribute-selected="root.userProfile.country == 'AS'">American Samoa</option>
+                                        <option value="AD" data-attribute-selected="root.userProfile.country == 'AD'">Andorra</option>
+                                        <option value="AO" data-attribute-selected="root.userProfile.country == 'AO'">Angola</option>
+                                        <option value="AI" data-attribute-selected="root.userProfile.country == 'AI'">Anguilla</option>
+                                        <option value="AQ" data-attribute-selected="root.userProfile.country == 'AQ'">Antarctica</option>
+                                        <option value="AG" data-attribute-selected="root.userProfile.country == 'AG'">Antigua And Barbuda</option>
+                                        <option value="AR" data-attribute-selected="root.userProfile.country == 'AR'">Argentina</option>
+                                        <option value="AM" data-attribute-selected="root.userProfile.country == 'AM'">Armenia</option>
+                                        <option value="AW" data-attribute-selected="root.userProfile.country == 'AW'">Aruba</option>
+                                        <option value="AU" data-attribute-selected="root.userProfile.country == 'AU'">Australia</option>
+                                        <option value="AT" data-attribute-selected="root.userProfile.country == 'AT'">Austria</option>
+                                        <option value="AZ" data-attribute-selected="root.userProfile.country == 'AZ'">Azerbaijan</option>
+                                        <option value="BS" data-attribute-selected="root.userProfile.country == 'BS'">Bahamas</option>
+                                        <option value="BH" data-attribute-selected="root.userProfile.country == 'BH'">Bahrain</option>
+                                        <option value="BD" data-attribute-selected="root.userProfile.country == 'BD'">Bangladesh</option>
+                                        <option value="BB" data-attribute-selected="root.userProfile.country == 'BB'">Barbados</option>
+                                        <option value="BY" data-attribute-selected="root.userProfile.country == 'BY'">Belarus</option>
+                                        <option value="BE" data-attribute-selected="root.userProfile.country == 'BE'">Belgium</option>
+                                        <option value="BZ" data-attribute-selected="root.userProfile.country == 'BZ'">Belize</option>
+                                        <option value="BJ" data-attribute-selected="root.userProfile.country == 'BJ'">Benin</option>
+                                        <option value="BM" data-attribute-selected="root.userProfile.country == 'BM'">Bermuda</option>
+                                        <option value="BT" data-attribute-selected="root.userProfile.country == 'BT'">Bhutan</option>
+                                        <option value="BO" data-attribute-selected="root.userProfile.country == 'BO'">Bolivia</option>
+                                        <option value="BA" data-attribute-selected="root.userProfile.country == 'BA'">Bosnia And Herzegowina</option>
+                                        <option value="BW" data-attribute-selected="root.userProfile.country == 'BW'">Botswana</option>
+                                        <option value="BV" data-attribute-selected="root.userProfile.country == 'BV'">Bouvet Island</option>
+                                        <option value="BR" data-attribute-selected="root.userProfile.country == 'BR'">Brazil</option>
+                                        <option value="IO" data-attribute-selected="root.userProfile.country == 'IO'">British Indian Ocean Territory</option>
+                                        <option value="BN" data-attribute-selected="root.userProfile.country == 'BN'">Brunei Darussalam</option>
+                                        <option value="BG" data-attribute-selected="root.userProfile.country == 'BG'">Bulgaria</option>
+                                        <option value="BF" data-attribute-selected="root.userProfile.country == 'BF'">Burkina Faso</option>
+                                        <option value="BI" data-attribute-selected="root.userProfile.country == 'BI'">Burundi</option>
+                                        <option value="KH" data-attribute-selected="root.userProfile.country == 'KH'">Cambodia</option>
+                                        <option value="CM" data-attribute-selected="root.userProfile.country == 'CM'">Cameroon</option>
+                                        <option value="CA" data-attribute-selected="root.userProfile.country == 'CA'">Canada</option>
+                                        <option value="CV" data-attribute-selected="root.userProfile.country == 'CV'">Cape Verde</option>
+                                        <option value="KY" data-attribute-selected="root.userProfile.country == 'KY'">Cayman Islands</option>
+                                        <option value="CF" data-attribute-selected="root.userProfile.country == 'CF'">Central African Republic</option>
+                                        <option value="TD" data-attribute-selected="root.userProfile.country == 'TD'">Chad</option>
+                                        <option value="CL" data-attribute-selected="root.userProfile.country == 'CL'">Chile</option>
+                                        <option value="CN" data-attribute-selected="root.userProfile.country == 'CN'">China</option>
+                                        <option value="CX" data-attribute-selected="root.userProfile.country == 'CX'">Christmas Island</option>
+                                        <option value="CC" data-attribute-selected="root.userProfile.country == 'CC'">Cocos (Keeling) Islands</option>
+                                        <option value="CO" data-attribute-selected="root.userProfile.country == 'CO'">Colombia</option>
+                                        <option value="KM" data-attribute-selected="root.userProfile.country == 'KM'">Comoros</option>
+                                        <option value="CG" data-attribute-selected="root.userProfile.country == 'CG'">Congo</option>
+                                        <option value="CK" data-attribute-selected="root.userProfile.country == 'CK'">Cook Islands</option>
+                                        <option value="CR" data-attribute-selected="root.userProfile.country == 'CR'">Costa Rica</option>
+                                        <option value="CI" data-attribute-selected="root.userProfile.country == 'CI'">Cote D'Ivoire</option>
+                                        <option value="HR" data-attribute-selected="root.userProfile.country == 'HR'">Croatia (Local Name: Hrvatska)</option>
+                                        <option value="CU" data-attribute-selected="root.userProfile.country == 'CU'">Cuba</option>
+                                        <option value="CY" data-attribute-selected="root.userProfile.country == 'CY'">Cyprus</option>
+                                        <option value="CZ" data-attribute-selected="root.userProfile.country == 'CZ'">Czech Republic</option>
+                                        <option value="DK" data-attribute-selected="root.userProfile.country == 'DK'">Denmark</option>
+                                        <option value="DJ" data-attribute-selected="root.userProfile.country == 'DJ'">Djibouti</option>
+                                        <option value="DM" data-attribute-selected="root.userProfile.country == 'DM'">Dominica</option>
+                                        <option value="DO" data-attribute-selected="root.userProfile.country == 'DO'">Dominican Republic</option>
+                                        <option value="TP" data-attribute-selected="root.userProfile.country == 'TP'">East Timor</option>
+                                        <option value="EC" data-attribute-selected="root.userProfile.country == 'EC'">Ecuador</option>
+                                        <option value="EG" data-attribute-selected="root.userProfile.country == 'EG'">Egypt</option>
+                                        <option value="SV" data-attribute-selected="root.userProfile.country == 'SV'">El Salvador</option>
+                                        <option value="GQ" data-attribute-selected="root.userProfile.country == 'GQ'">Equatorial Guinea</option>
+                                        <option value="ER" data-attribute-selected="root.userProfile.country == 'ER'">Eritrea</option>
+                                        <option value="EE" data-attribute-selected="root.userProfile.country == 'EE'">Estonia</option>
+                                        <option value="ET" data-attribute-selected="root.userProfile.country == 'ET'">Ethiopia</option>
+                                        <option value="FK" data-attribute-selected="root.userProfile.country == 'FK'">Falkland Islands (Malvinas)</option>
+                                        <option value="FO" data-attribute-selected="root.userProfile.country == 'FO'">Faroe Islands</option>
+                                        <option value="FJ" data-attribute-selected="root.userProfile.country == 'FJ'">Fiji</option>
+                                        <option value="FI" data-attribute-selected="root.userProfile.country == 'FI'">Finland</option>
+                                        <option value="FR" data-attribute-selected="root.userProfile.country == 'FR'">France</option>
+                                        <option value="GF" data-attribute-selected="root.userProfile.country == 'GF'">French Guiana</option>
+                                        <option value="PF" data-attribute-selected="root.userProfile.country == 'PF'">French Polynesia</option>
+                                        <option value="TF" data-attribute-selected="root.userProfile.country == 'TF'">French Southern Territories</option>
+                                        <option value="GA" data-attribute-selected="root.userProfile.country == 'GA'">Gabon</option>
+                                        <option value="GM" data-attribute-selected="root.userProfile.country == 'GM'">Gambia</option>
+                                        <option value="GE" data-attribute-selected="root.userProfile.country == 'GE'">Georgia</option>
+                                        <option value="DE" data-attribute-selected="root.userProfile.country == 'DE'">Germany</option>
+                                        <option value="GH" data-attribute-selected="root.userProfile.country == 'GH'">Ghana</option>
+                                        <option value="GI" data-attribute-selected="root.userProfile.country == 'GI'">Gibraltar</option>
+                                        <option value="GR" data-attribute-selected="root.userProfile.country == 'GR'">Greece</option>
+                                        <option value="GL" data-attribute-selected="root.userProfile.country == 'GL'">Greenland</option>
+                                        <option value="GD" data-attribute-selected="root.userProfile.country == 'GD'">Grenada</option>
+                                        <option value="GP" data-attribute-selected="root.userProfile.country == 'GP'">Guadeloupe</option>
+                                        <option value="GU" data-attribute-selected="root.userProfile.country == 'GU'">Guam</option>
+                                        <option value="GT" data-attribute-selected="root.userProfile.country == 'GT'">Guatemala</option>
+                                        <option value="GN" data-attribute-selected="root.userProfile.country == 'GN'">Guinea</option>
+                                        <option value="GW" data-attribute-selected="root.userProfile.country == 'GW'">Guinea-Bissau</option>
+                                        <option value="GY" data-attribute-selected="root.userProfile.country == 'GY'">Guyana</option>
+                                        <option value="HT" data-attribute-selected="root.userProfile.country == 'HT'">Haiti</option>
+                                        <option value="HM" data-attribute-selected="root.userProfile.country == 'HM'">Heard And Mc Donald Islands</option>
+                                        <option value="VA" data-attribute-selected="root.userProfile.country == 'VA'">Holy See (Vatican City State)</option>
+                                        <option value="HN" data-attribute-selected="root.userProfile.country == 'HN'">Honduras</option>
+                                        <option value="HK" data-attribute-selected="root.userProfile.country == 'HK'">Hong Kong</option>
+                                        <option value="HU" data-attribute-selected="root.userProfile.country == 'HU'">Hungary</option>
+                                        <option value="IS" data-attribute-selected="root.userProfile.country == 'IS'">Icel And</option>
+                                        <option value="IN" data-attribute-selected="root.userProfile.country == 'IN'">India</option>
+                                        <option value="ID" data-attribute-selected="root.userProfile.country == 'ID'">Indonesia</option>
+                                        <option value="IR" data-attribute-selected="root.userProfile.country == 'IR'">Iran (Islamic Republic Of)</option>
+                                        <option value="IQ" data-attribute-selected="root.userProfile.country == 'IQ'">Iraq</option>
+                                        <option value="IE" data-attribute-selected="root.userProfile.country == 'IE'">Ireland</option>
+                                        <option value="IL" data-attribute-selected="root.userProfile.country == 'IL'">Israel</option>
+                                        <option value="IT" data-attribute-selected="root.userProfile.country == 'IT'">Italy</option>
+                                        <option value="JM" data-attribute-selected="root.userProfile.country == 'JM'">Jamaica</option>
+                                        <option value="JP" data-attribute-selected="root.userProfile.country == 'JP'">Japan</option>
+                                        <option value="JO" data-attribute-selected="root.userProfile.country == 'JO'">Jordan</option>
+                                        <option value="KZ" data-attribute-selected="root.userProfile.country == 'KZ'">Kazakhstan</option>
+                                        <option value="KE" data-attribute-selected="root.userProfile.country == 'KE'">Kenya</option>
+                                        <option value="KI" data-attribute-selected="root.userProfile.country == 'KI'">Kiribati</option>
+                                        <option value="KP" data-attribute-selected="root.userProfile.country == 'KP'">Korea, Dem People'S Republic</option>
+                                        <option value="KR" data-attribute-selected="root.userProfile.country == 'KR'">Korea, Republic Of</option>
+                                        <option value="KW" data-attribute-selected="root.userProfile.country == 'KW'">Kuwait</option>
+                                        <option value="KG" data-attribute-selected="root.userProfile.country == 'KG'">Kyrgyzstan</option>
+                                        <option value="LA" data-attribute-selected="root.userProfile.country == 'LA'">Lao People'S Dem Republic</option>
+                                        <option value="LV" data-attribute-selected="root.userProfile.country == 'LV'">Latvia</option>
+                                        <option value="LB" data-attribute-selected="root.userProfile.country == 'LB'">Lebanon</option>
+                                        <option value="LS" data-attribute-selected="root.userProfile.country == 'LS'">Lesotho</option>
+                                        <option value="LR" data-attribute-selected="root.userProfile.country == 'LR'">Liberia</option>
+                                        <option value="LY" data-attribute-selected="root.userProfile.country == 'LY'">Libyan Arab Jamahiriya</option>
+                                        <option value="LI" data-attribute-selected="root.userProfile.country == 'LI'">Liechtenstein</option>
+                                        <option value="LT" data-attribute-selected="root.userProfile.country == 'LT'">Lithuania</option>
+                                        <option value="LU" data-attribute-selected="root.userProfile.country == 'LU'">Luxembourg</option>
+                                        <option value="MO" data-attribute-selected="root.userProfile.country == 'MO'">Macau</option>
+                                        <option value="MK" data-attribute-selected="root.userProfile.country == 'MK'">Macedonia</option>
+                                        <option value="MG" data-attribute-selected="root.userProfile.country == 'MG'">Madagascar</option>
+                                        <option value="MW" data-attribute-selected="root.userProfile.country == 'MW'">Malawi</option>
+                                        <option value="MY" data-attribute-selected="root.userProfile.country == 'MY'">Malaysia</option>
+                                        <option value="MV" data-attribute-selected="root.userProfile.country == 'MV'">Maldives</option>
+                                        <option value="ML" data-attribute-selected="root.userProfile.country == 'ML'">Mali</option>
+                                        <option value="MT" data-attribute-selected="root.userProfile.country == 'MT'">Malta</option>
+                                        <option value="MH" data-attribute-selected="root.userProfile.country == 'MH'">Marshall Islands</option>
+                                        <option value="MQ" data-attribute-selected="root.userProfile.country == 'MQ'">Martinique</option>
+                                        <option value="MR" data-attribute-selected="root.userProfile.country == 'MR'">Mauritania</option>
+                                        <option value="MU" data-attribute-selected="root.userProfile.country == 'MU'">Mauritius</option>
+                                        <option value="YT" data-attribute-selected="root.userProfile.country == 'YT'">Mayotte</option>
+                                        <option value="MX" data-attribute-selected="root.userProfile.country == 'MX'">Mexico</option>
+                                        <option value="FM" data-attribute-selected="root.userProfile.country == 'FM'">Micronesia, Federated States</option>
+                                        <option value="MD" data-attribute-selected="root.userProfile.country == 'MD'">Moldova, Republic Of</option>
+                                        <option value="MC" data-attribute-selected="root.userProfile.country == 'MC'">Monaco</option>
+                                        <option value="MN" data-attribute-selected="root.userProfile.country == 'MN'">Mongolia</option>
+                                        <option value="MS" data-attribute-selected="root.userProfile.country == 'MS'">Montserrat</option>
+                                        <option value="MA" data-attribute-selected="root.userProfile.country == 'MA'">Morocco</option>
+                                        <option value="MZ" data-attribute-selected="root.userProfile.country == 'MZ'">Mozambique</option>
+                                        <option value="MM" data-attribute-selected="root.userProfile.country == 'MM'">Myanmar</option>
+                                        <option value="NA" data-attribute-selected="root.userProfile.country == 'NA'">Namibia</option>
+                                        <option value="NR" data-attribute-selected="root.userProfile.country == 'NR'">Nauru</option>
+                                        <option value="NP" data-attribute-selected="root.userProfile.country == 'NP'">Nepal</option>
+                                        <option value="NL" data-attribute-selected="root.userProfile.country == 'NL'">Netherlands</option>
+                                        <option value="AN" data-attribute-selected="root.userProfile.country == 'AN'">Netherlands Ant Illes</option>
+                                        <option value="NC" data-attribute-selected="root.userProfile.country == 'NC'">New Caledonia</option>
+                                        <option value="NZ" data-attribute-selected="root.userProfile.country == 'NZ'">New Zealand</option>
+                                        <option value="NI" data-attribute-selected="root.userProfile.country == 'NI'">Nicaragua</option>
+                                        <option value="NE" data-attribute-selected="root.userProfile.country == 'NE'">Niger</option>
+                                        <option value="NG" data-attribute-selected="root.userProfile.country == 'NG'">Nigeria</option>
+                                        <option value="NU" data-attribute-selected="root.userProfile.country == 'NU'">Niue</option>
+                                        <option value="NF" data-attribute-selected="root.userProfile.country == 'NF'">Norfolk Island</option>
+                                        <option value="MP" data-attribute-selected="root.userProfile.country == 'MP'">Northern Mariana Islands</option>
+                                        <option value="NO" data-attribute-selected="root.userProfile.country == 'NO'">Norway</option>
+                                        <option value="OM" data-attribute-selected="root.userProfile.country == 'OM'">Oman</option>
+                                        <option value="PK" data-attribute-selected="root.userProfile.country == 'PK'">Pakistan</option>
+                                        <option value="PW" data-attribute-selected="root.userProfile.country == 'PW'">Palau</option>
+                                        <option value="PA" data-attribute-selected="root.userProfile.country == 'PA'">Panama</option>
+                                        <option value="PG" data-attribute-selected="root.userProfile.country == 'PG'">Papua New Guinea</option>
+                                        <option value="PY" data-attribute-selected="root.userProfile.country == 'PY'">Paraguay</option>
+                                        <option value="PE" data-attribute-selected="root.userProfile.country == 'PE'">Peru</option>
+                                        <option value="PH" data-attribute-selected="root.userProfile.country == 'PH'">Philippines</option>
+                                        <option value="PN" data-attribute-selected="root.userProfile.country == 'PN'">Pitcairn</option>
+                                        <option value="PL" data-attribute-selected="root.userProfile.country == 'PL'">Poland</option>
+                                        <option value="PT" data-attribute-selected="root.userProfile.country == 'PT'">Portugal</option>
+                                        <option value="PR" data-attribute-selected="root.userProfile.country == 'PR'">Puerto Rico</option>
+                                        <option value="QA" data-attribute-selected="root.userProfile.country == 'QA'">Qatar</option>
+                                        <option value="RE" data-attribute-selected="root.userProfile.country == 'RE'">Reunion</option>
+                                        <option value="RO" data-attribute-selected="root.userProfile.country == 'RO'">Romania</option>
+                                        <option value="RU" data-attribute-selected="root.userProfile.country == 'RU'">Russian Federation</option>
+                                        <option value="RW" data-attribute-selected="root.userProfile.country == 'RW'">Rwanda</option>
+                                        <option value="KN" data-attribute-selected="root.userProfile.country == 'KN'">Saint K Itts And Nevis</option>
+                                        <option value="LC" data-attribute-selected="root.userProfile.country == 'LC'">Saint Lucia</option>
+                                        <option value="VC" data-attribute-selected="root.userProfile.country == 'VC'">Saint Vincent, The Grenadines</option>
+                                        <option value="WS" data-attribute-selected="root.userProfile.country == 'WS'">Samoa</option>
+                                        <option value="SM" data-attribute-selected="root.userProfile.country == 'SM'">San Marino</option>
+                                        <option value="ST" data-attribute-selected="root.userProfile.country == 'ST'">Sao Tome And Principe</option>
+                                        <option value="SA" data-attribute-selected="root.userProfile.country == 'SA'">Saudi Arabia</option>
+                                        <option value="SN" data-attribute-selected="root.userProfile.country == 'SN'">Senegal</option>
+                                        <option value="SC" data-attribute-selected="root.userProfile.country == 'SC'">Seychelles</option>
+                                        <option value="SL" data-attribute-selected="root.userProfile.country == 'SL'">Sierra Leone</option>
+                                        <option value="SG" data-attribute-selected="root.userProfile.country == 'SG'">Singapore</option>
+                                        <option value="SK" data-attribute-selected="root.userProfile.country == 'SK'">Slovakia (Slovak Republic)</option>
+                                        <option value="SI" data-attribute-selected="root.userProfile.country == 'SI'">Slovenia</option>
+                                        <option value="SB" data-attribute-selected="root.userProfile.country == 'SB'">Solomon Islands</option>
+                                        <option value="SO" data-attribute-selected="root.userProfile.country == 'SO'">Somalia</option>
+                                        <option value="ZA" data-attribute-selected="root.userProfile.country == 'ZA'">South Africa</option>
+                                        <option value="GS" data-attribute-selected="root.userProfile.country == 'GS'">South Georgia , S Sandwich Is.</option>
+                                        <option value="ES" data-attribute-selected="root.userProfile.country == 'ES'">Spain</option>
+                                        <option value="LK" data-attribute-selected="root.userProfile.country == 'LK'">Sri Lanka</option>
+                                        <option value="SH" data-attribute-selected="root.userProfile.country == 'SH'">St. Helena</option>
+                                        <option value="PM" data-attribute-selected="root.userProfile.country == 'PM'">St. Pierre And Miquelon</option>
+                                        <option value="SD" data-attribute-selected="root.userProfile.country == 'SD'">Sudan</option>
+                                        <option value="SR" data-attribute-selected="root.userProfile.country == 'SR'">Suriname</option>
+                                        <option value="SJ" data-attribute-selected="root.userProfile.country == 'SJ'">Svalbard, Jan Mayen Islands</option>
+                                        <option value="SZ" data-attribute-selected="root.userProfile.country == 'SZ'">Sw Aziland</option>
+                                        <option value="SE" data-attribute-selected="root.userProfile.country == 'SE'">Sweden</option>
+                                        <option value="CH" data-attribute-selected="root.userProfile.country == 'CH'">Switzerland</option>
+                                        <option value="SY" data-attribute-selected="root.userProfile.country == 'SY'">Syrian Arab Republic</option>
+                                        <option value="TW" data-attribute-selected="root.userProfile.country == 'TW'">Taiwan</option>
+                                        <option value="TJ" data-attribute-selected="root.userProfile.country == 'TJ'">Tajikistan</option>
+                                        <option value="TZ" data-attribute-selected="root.userProfile.country == 'TZ'">Tanzania, United Republic Of</option>
+                                        <option value="TH" data-attribute-selected="root.userProfile.country == 'TH'">Thailand</option>
+                                        <option value="TG" data-attribute-selected="root.userProfile.country == 'TG'">Togo</option>
+                                        <option value="TK" data-attribute-selected="root.userProfile.country == 'TK'">Tokelau</option>
+                                        <option value="TO" data-attribute-selected="root.userProfile.country == 'TO'">Tonga</option>
+                                        <option value="TT" data-attribute-selected="root.userProfile.country == 'TT'">Trinidad And Tobago</option>
+                                        <option value="TN" data-attribute-selected="root.userProfile.country == 'TN'">Tunisia</option>
+                                        <option value="TR" data-attribute-selected="root.userProfile.country == 'TR'">Turkey</option>
+                                        <option value="TM" data-attribute-selected="root.userProfile.country == 'TM'">Turkmenistan</option>
+                                        <option value="TC" data-attribute-selected="root.userProfile.country == 'TC'">Turks And Caicos Islands</option>
+                                        <option value="TV" data-attribute-selected="root.userProfile.country == 'TV'">Tuvalu</option>
+                                        <option value="UG" data-attribute-selected="root.userProfile.country == 'UG'">Uganda</option>
+                                        <option value="UA" data-attribute-selected="root.userProfile.country == 'UA'">Ukraine</option>
+                                        <option value="AE" data-attribute-selected="root.userProfile.country == 'AE'">United Arab Emirates</option>
+                                        <option value="GB" data-attribute-selected="root.userProfile.country == 'GB'">United Kingdom</option>
+                                        <option value="USA" data-attribute-selected="root.userProfile.country == 'USA'">United States America</option>
+                                        <option value="UM" data-attribute-selected="root.userProfile.country == 'UM'">United States Minor Is.</option>
+                                        <option value="UY" data-attribute-selected="root.userProfile.country == 'UY'">Uruguay</option>
+                                        <option value="UZ" data-attribute-selected="root.userProfile.country == 'UZ'">Uzbekistan</option>
+                                        <option value="VU" data-attribute-selected="root.userProfile.country == 'VU'">Vanuatu</option>
+                                        <option value="VE" data-attribute-selected="root.userProfile.country == 'VE'">Venezuela</option>
+                                        <option value="VN" data-attribute-selected="root.userProfile.country == 'VN'">Viet Nam</option>
+                                        <option value="VG" data-attribute-selected="root.userProfile.country == 'VG'">Virgin Islands (British)</option>
+                                        <option value="VI" data-attribute-selected="root.userProfile.country == 'VI'">Virgin Islands (U.S.)</option>
+                                        <option value="WF" data-attribute-selected="root.userProfile.country == 'WF'">Wallis And Futuna Islands</option>
+                                        <option value="EH" data-attribute-selected="root.userProfile.country == 'EH'">Western Sahara</option>
+                                        <option value="YE" data-attribute-selected="root.userProfile.country == 'YE'">Yemen</option>
+                                        <option value="ZR" data-attribute-selected="root.userProfile.country == 'ZR'">Zaire</option>
+                                        <option value="ZM" data-attribute-selected="root.userProfile.country == 'ZM'">Zambia</option>
+                                        <option value="ZW" data-attribute-selected="root.userProfile.country == 'ZW'">Zimbabwe</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6"><label class="labels">Address</label><textarea class="form-control" placeholder="address" name="address" id="address">#{root.userProfile.address}</textarea></div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-4"><label class="labels">City</label><input type="text" class="form-control" placeholder="City" value="#{root.userProfile.city}" name="city"></div> 
+                                <div class="col-md-4">
+                                    <label class="labels">State</label>
+                                    <input type="text" class="form-control" placeholder="State" name="state" id="state" value="#{root.userProfile.state}" />
+                                </div>
+                                <div class="col-md-4"><label class="labels">Zip</label><input type="text" class="form-control" value="#{root.userProfile.zip}" placeholder="Zip" name="zip"></div>
+                            </div>
+                            <div class="row mt-3">                            
+                                <div class="col-md-6 mb-3">
+                                  <label class="input-title width40" for="label">Receive Newsletter <a href="javascript:void(0)" data-toggle="tooltip" title="In order to receive newsletter please switch toggle to on if not to off"><i class="fa fa-question-circle"></i></a></label>
+                                  <div class="per-slide width40">
+                                      <label class="switch">
+                                          <input type="checkbox" name="newsletterSubscribed" value="1" id="newsletterSubscribed">
+                                          <span class="slider round"></span>
+                                      </label>
+                                  </div>
+                                </div>
+                            </div>
+                            <div class="mt-5 text-center">
+                              <button class="btn btn-primary profile-button" type="submit" id="update-profile-btn">Update Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+                <div class="col-md-4">
+                    <div class="p-3 py-5">
+                        <form name="updateCustomerPassword" id="updateCustomerPassword" method="POST" action="">
+                            <input type="hidden" name="customerId" value="#{root.userProfile._id}" />
+                            <div class="d-flex justify-content-between align-items-start experience"><h4>Password & Security</h4></div>
+                            <div class="col-md-12 mb-3"><label class="labels">Current Password <a href="#" data-toggle="tooltip" title="Enter your Current Password"><i class="fa fa-question-circle"></i></a></label><input type="password" class="form-control" placeholder="XXXXXX" value="" name="old_password" id="old_password"></div>
+                            <div class="col-md-12 mb-3"><label class="labels">New Password <a href="#" data-toggle="tooltip" title="Enter your new Password"><i class="fa fa-question-circle"></i></a></label><input type="password" class="form-control" placeholder="XXXXXX" value="" name="new_password" id="new_password"></div>
+                            <div class="col-md-12 mb-3"><label class="labels">Confirm Password <a href="#" data-toggle="tooltip" title="Please confirm your password"><i class="fa fa-question-circle"></i></a></label><input type="password" class="form-control" placeholder="XXXXXX" value="" name="confirm_password" id="confirm_password"></div>
+                            <div class="mt-5 text-center">
+                              <button id="update-password-btn" class="btn btn-primary profile-button" type="submit">Update</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="p-3 py-5">
+                        <div class="d-flex justify-content-between align-items-start experience">
+                            <h4>Interests
+                                <a href="#" data-toggle="tooltip" title="Please select the categories on which you want to receive updates from Activingo.">
+                                    <i class="fa fa-question-circle"></i>
+                                </a>
+                            </h4>
+                        </div>
+                        <form name="updateCustomerInterests" id="updateCustomerInterests" method="POST" action="">
+                            <input type="hidden" name="custId" value="#{root.userProfile._id}" />
+                            <div class="col-md-12 mb-3">
+                                <select class="form-control select2" name="uInterests" id="uInterests" data-for="value2, key2 in root.categoryList" multiple="multiple" data-placeholder="Select Category">
+                                    <option value="#{value2._id}">#{value2.name}</option>
+                                </select>
+                            </div>
+                            <div class="mt-5 text-center">
+                              <button id="update-int-btn" class="btn btn-primary profile-button" type="submit">Update</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+         </div>
+	  </main>
+    </div>
+    <section data-fragment="post_js_files">
+      <script src="/assets/js/jquery.mask.min.js"></script>
+      <script src="/vendor/sweetalert2/dist/sweetalert2@10.js"></script>
+      <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/css/intlTelInput.min.css" rel="stylesheet"/>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/intlTelInput.min.js"></script>
+    </section>
+    <script data-fragment="post_js" data-extract>
+
+        var phone_number = window.intlTelInput(document.querySelector("#phone_number"), {
+            separateDialCode: true,
+            preferredCountries:["us"],
+            hiddenInput: "full",
+            utilsScript: "//cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.js"
+        });
+
+        $("#phone_number").mouseleave(function() {
+            var full_number = phone_number.getNumber(intlTelInputUtils.numberFormat.E164);
+            $('#phone_value').val(full_number);
+
+            var countryData = phone_number.getSelectedCountryData();
+            $('#country_code').val(countryData.dialCode);
+        });
+
+        // Show Selected Interests Tags
+        var selectedInterests = '!{JSON.stringify(root.userProfile.uInterests)}'
+        var uInterests = selectedInterests?JSON.parse(selectedInterests):[];
+        uInterests.forEach(function(element, i){
+            $("#uInterests").find('option[value="' + element + '"]').prop('selected', true);
+        })
+
+        $(".select2").select2({});
+        // Tooltip JS
+        $(document).ready(function(){
+          $('[data-toggle="tooltip"]').tooltip();   
+        });
+
+        // Script for toggle Newsletter Subscrobed
+        var isNewsletterSubscribed = '!{root.userProfile.newsletterSubscribed}'
+        if(isNewsletterSubscribed == "true") $("#newsletterSubscribed").prop('checked', true);
+
+        $(document).ready(function(){
+            /** Birthday Datepicker **/
+            var start = new Date("1920-01-01");
+            var end = new Date();
+            $('#birthdate').datepicker({
+                startDate : start,
+                endDate   : end,
+                format: 'mm/dd/yyyy',
+                clearBtn: true,
+                autoclose: true,
+                todayHighlight: true,
+                orientation: "bottom",
+              }); 
+
+            $('#updateCustomerProfile').validate({
+                ignore: '.ignore',
+                errorClass: "my-error-class1",
+                validClass: "my-valid-class",
+                rules: {
+
+                    "firstname": {
+                        required: true,
+                    },
+                    "lastname": {
+                        required: true,
+                    },
+                    "address": {
+                        required: true,
+                    },
+                    "country": {
+                        required: true,
+                    },
+                    "city": {
+                        required: true,
+                    },
+                    "state": {
+                        required: true,
+                    },
+                    "zip": {
+                        required: true,
+                    },
+                    "birthdate": {
+                        required: true,
+                    },
+                    email: {
+                        required: true,
+                        email: true,
+                        remote: {
+                            url: '/validateEmail',
+                            type: "post",
+                            data: {
+                                email: function() {
+                                    return $('#updateCustomerProfile :input[name="email"]').val();
+                                },
+                                sameId: $('#updateCustomerProfile :input[name="user_id"]').val(),
+                                model: 'user'
+                            },
+                            async: true, // set async = false
+                        }
+                    },
+                    username: {
+                        required: true,
+                        remote: {
+                            url: '/validateUsername',
+                            type: "post",
+                            data: {
+                                email: function() {
+                                    return $('#updateCustomerProfile :input[name="username"]').val();
+                                },
+                                sameId: $('#updateCustomerProfile :input[name="user_id"]').val(),
+                                model: 'user'
+                            },
+                            async: true, // set async = false
+                        }
+                    },
+
+                },
+                messages: {
+
+                    "firstname": {
+                        required: "Please enter your first name"
+                    },
+                    "lastname":{
+                      required: "Please enter your last name"
+                    },
+                    email: {
+                        required: "We need your email address to contact you",
+                        email: "Your email address must be in the format of name@domain.com",
+                        remote: 'This email-id is already taken'
+                    },
+                    "username": {
+                        required: "Please enter your username",
+                        remote: 'This username is already taken'
+                    },
+                    "birthdate": {
+                        required: "Please enter your birthdate",
+                    }
+                },
+            });
+            
+            $.validator.addMethod("pwcheck", function (value) {
+                return /[\@\#\$\%\^\&\*\(\)\_\+\!]/.test(value) && /[a-z]/.test(value) && /[0-9]/.test(value) && /[A-Z]/.test(value)
+            });
+
+            /** Update Password Validation **/
+            $('#updateCustomerPassword').validate({
+              ignore: '.ignore',
+              errorClass: "my-error-class1",
+              validClass: "my-valid-class",
+              rules: {
+
+                  "old_password": {
+                      required: true,
+                      minlength: 6,
+                      // pwcheck: true,
+                  },
+                  "new_password": {
+                    required: true,
+                    minlength: 6,
+                    pwcheck: true,
+                  },
+                  "confirm_password": {
+                    required: true,
+                    minlength: 6,
+                    equalTo: "#new_password",
+                    pwcheck: true,
+                  },              
+              },
+              messages: {
+
+                "old_password": {
+                  required: "Please enter your password",
+                  minlength: "Password should be 6 character long",
+                  pwcheck: "Strong Password Required - at least six characters, combination of letters, numbers and symbols (@, #, $, %). Password contains at least one upper case letter. Example: Activingo1234$"
+                },
+                "new_password": {
+                  required: "Please enter your password",
+                  minlength: "Password should be 6 character long",
+                  pwcheck: "Strong Password Required - at least six characters, combination of letters, numbers and symbols (@, #, $, %). Password contains at least one upper case letter. Example: Activingo1234$"
+                },
+                "confirm_password":{
+                  required:"Please confirm your password",
+                  minlength:"Password should be 6 character long",
+                  equalTo: "Password should be matching",
+                  pwcheck: "Strong Password Required - at least six characters, combination of letters, numbers and symbols (@, #, $, %). Password contains at least one upper case letter. Example: Activingo1234$"
+                },
+              },
+
+              submitHandler: submitPasswordForm
+            
+            });
+            
+            $('#updateCustomerInterests').validate({
+              ignore: '.ignore',
+              errorClass: "my-error-class1",
+              validClass: "my-valid-class",
+              rules: {
+
+                  "uInterests": {
+                      required: false,
+                  },
+              },
+              messages: {
+
+                "old_password": {
+                  required: "Please select any category",
+                },
+              },
+
+              submitHandler: submitCustomerInterests
+            
+            });
+        });
+
+        function submitPasswordForm() {
+            var data = $("#updateCustomerPassword").serialize();
+
+            $.ajax({
+              dataType: 'json',
+              type: 'POST',
+              url: '/customer/update_password',
+              data: data,
+              beforeSend: function() {
+                $("#update-password-btn").html("Updating...")
+              },
+              success: function(response) {
+                $("#update-password-btn").html("Update")
+                document.updateHostPassword.reset();
+                if(response.responseCode && !response.error){
+                  Swal.fire(
+                    'Good job!',
+                    `${response.message}`,
+                    'success'
+                  );
+                }else{
+                    Swal.fire(
+                    'OOPS!',
+                    `${response.message}`,
+                    'error'
+                  );
+                }
+              }
+            });
+            return false;
+        }
+
+        function submitCustomerInterests() {
+            var data = $("#updateCustomerInterests").serialize();
+
+            $.ajax({
+              dataType: 'json',
+              type: 'POST',
+              url: '/customer/update_interests',
+              data: data,
+              beforeSend: function() {
+                $("#update-int-btn").html("Updating...")
+              },
+              success: function(response) {
+                $("#update-int-btn").html("Update")
+                if(response.responseCode && !response.error){
+                  Swal.fire(
+                    'Good job!',
+                    `${response.message}`,
+                    'success'
+                  );
+                }else{
+                    Swal.fire(
+                    'OOPS!',
+                    `${response.message}`,
+                    'error'
+                  );
+                }
+              }
+            });
+            return false;
+        }
+
+        /*  ==========================================
+        SHOW UPLOADED IMAGE
+        * ========================================== */
+        function readURL(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+        
+                reader.onload = function (e) {
+                    $('#imageResult')
+                        .attr('src', e.target.result);
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        /*  ==========================================
+            SHOW UPLOADED IMAGE NAME
+        * ========================================== */
+        var input = document.getElementById( 'upload' );
+        var infoArea = document.getElementById( 'upload-label' );
+        
+        input.addEventListener( 'change', showFileName );
+        function showFileName( event ) {
+          var input = event.srcElement;
+          var fileName = input.files[0].name;
+          // infoArea.textContent = 'File name: ' + fileName.substr(0,18)+'...';
+        }
+    </script>
+</div>

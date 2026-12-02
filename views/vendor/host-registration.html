@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>MiniTrunk</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/A-6-70x70.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/favicon/A-6-200x200.png">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <!-- Vendor CSS Files -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="https://owlcarousel2.github.io/OwlCarousel2/assets/owlcarousel/assets/owl.theme.default.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/signup.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- ======= Top Bar ======= -->
+  <div class="super_header">
+    <!-- Header -->
+    <!-- Header Main -->
+    <div id="topbar" class="header_main fixed-top d-flex align-items-center ">
+        <div class="container">
+          <div class="row">
+            <!-- Logo -->
+            <div class="col-lg-2 col-md-3 col-sm-3 col-12">
+              <div class="logo_container">
+                <div class="logo"><a href="/"><img src="/assets/img/blue-logo.png" alt="" style="max-width:140px;width:100%;"> </a></div>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-sm-3 col-5 text-center px-0">
+              <a href="/activity-search?q=all&amount=25" class="align-middle font-primary act_vity" style="color: #5db1f9;border: 2px solid #000e97;padding: 7px 10px;"><b>Activities under $25</b></a>
+            </div>
+            <!-- Search -->
+            <div class="col-lg-5 col-5 text-lg-left text-right d-none d-xl-block d-lg-block">
+              <div class="header_search ">
+                <div class="header_search_content">
+                  <div class="header_search_form_container">
+                    <form action="/activity-search" class="header_search_form clearfix">
+                      <div class="input-group">
+                        <div class="input-group-btn search-panel">
+                          <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"> <span id="search_concept">All</span> <span class="caret"></span> </button>
+                          <ul class="dropdown-menu scrollable-dropdown" role="menu">
+                            <li><a href="#arts">Arts</a></li>
+                            <li><a href="#coding-tech">Coding & Tech</a></li>
+                            <li><a href="#education">Education</a></li>
+                            <li><a href="#health-wellness">Health & Wellness </a></li>
+                            <li><a href="#learner-favourites">Learner Favourites</a></li>
+                            <li><a href="#life-skills">Life Skills</a></li>
+                            <li><a href="#music">Music</a></li>
+                            <li><a href="#world-languages">World Languages</a></li>
+                          </ul>
+                        </div>
+                        <input type="hidden" name="q" value="all" id="search_param">
+                        <input type="text" class="form-control search_input" name="searchKeyword" id="search" placeholder="Search"> <span class="input-group-btn search">
+                        <button class="btn btn-default" type="submit">
+                            <i class="fa fa-search"></i>
+                        </button>
+                        </span> 
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Wishlist -->
+            <div class="col-lg-3 col-md-9 col-sm-9 col-8 text-lg-left text-right">
+              
+              <div class="wishlist_cart d-flex flex-row align-items-end justify-content-end">
+                <div class="wishlist d-flex flex-row align-items-end justify-content-end">
+                    <form class="search d-lg-none d-xl-none" method="get" action="/activity-search">
+
+                      <div class="search-toggle">
+                      <button type="button" class="search-icon icon-search"><i class="fa fa-fw fa-search"></i></button>
+                      <button type="button" class="search-icon icon-close"><i class="fa fa-fw  fa-close"></i></button>
+                      </div>
+                      <div class="search-container">
+                        <input type="hidden" name="q" value="all">
+                        <input type="text" name="searchKeyword" id="search-terms" placeholder="Search Activities..." />
+                        <button type="submit" name="submit" value="Go" class="search-icon"><i class="fa fa-fw fa-search"></i></button>
+                      </div>
+
+                    </form>
+                      
+                    <div class="wishlist_content">
+                        <span data-if="!root.userinfo.user" data-extract>
+                            <div class="wishlist_text dropdown dropdown-nav-top">
+                              <a href="javascript:void(0)"><i class="fa fa-sign-in" aria-hidden="true"></i> Login</a>
+                              <ul class="dropdown-menu">
+                                <li><a href="/login">Sign-In</a></li>
+                                <li><a href="/customer_register">Customer Sign Up</a></li>
+                                <li><a href="/host_register">Host Sign Up</a></li>
+                              </ul>
+                            </div>
+                        </span>
+                        <span data-if="root.userinfo.user" data-extract>
+                            <div class="wishlist_text dropdown dropdown-nav-top">
+                                <a href="javascript:void(0)"><span>Hi #{root.userinfo.user.firstname}</span>  <i class="fa fa-user-circle-o" aria-hidden="true"></i></a>
+                                <ul class="dropdown-menu">
+                                    <span data-if="root.userinfo.user && root.userinfo.user.user_type==1" data-extract>
+                                        <li><a href="/customer/dashboard">Dashboard</a></li>
+                                        <li><a href="/customer/account">Settings</a></li>
+                                        <li><a href="/customer/logout">Logout</a></li>
+                                    </span>
+                                    <span data-if="root.userinfo.user && root.userinfo.user.user_type==2" data-extract>
+                                        <li><a href="/host/dashboard">Dashboard</a></li>
+                                        <li><a href="/host/account">Settings</a></li>
+                                        <li><a href="/host/logout">Logout</a></li>
+                                    </span>
+                                </ul>
+                            </div>
+                        </span>
+                    </div>
+                </div>
+                <!-- Cart -->
+                <div class="cart">
+                  <div class="cart_container d-flex flex-row align-items-center justify-content-end">
+                    <div class="cart_icon">
+                        <a href="/cart">
+                          <img src="https://res.cloudinary.com/dxfq3iotg/image/upload/v1560918704/cart.png" alt=""></a>
+                          <div class="cart_count"><span>#{root.cart_count}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+      <!-- Main Navigation -->
+    <nav id="header" class="main_nav d-flex align-items-center " style="position:relative;">
+        <div class="container">
+          <div class="row">
+            <div class="col">
+              <div class="main_nav_content d-flex flex-row">
+                <div class="swiper-container">
+                  <!-- Additional required wrapper -->
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide"><a href="/">Home</a></div>
+                    <div class="swiper-slide"><a href="/kids-activities">Kids Activities</a></div>
+                    <div class="swiper-slide"><a href="/host-list">Activity Hosts</a></div>
+                    <div class="swiper-slide"><a href="/popular-categories">Popular Categories</a></div>
+                    <div class="swiper-slide"><a href="/popular-activities">Popular Activities</a></div>
+                    <div class="swiper-slide"><a href="/recently-added">Recently Added</a></div>
+                    <div class="swiper-slide"><a href="/upcoming-activities">Upcoming</a></div>
+                    <div class="swiper-slide"><a href="/category/arts">Arts</a></div>
+                    <div class="swiper-slide"><a href="/category/coding-tech">Coding & Tech</a> </div>
+                    <div class="swiper-slide"><a href="/category/education">Education</a> </div>
+                    <div class="swiper-slide"><a href="/category/health-wellness">Health & Wellness</a></div>
+                    <div class="swiper-slide"><a href="/category/learner-favourites">Learner Favorites</a></div>
+                    <div class="swiper-slide"><a href="/category/music">Music</a></div>
+                    <div class="swiper-slide"><a href="/category/life-skills">Life Skills</a></div>
+                    <div class="swiper-slide"><a href="/category/world-languages">World Languages</a></div>
+                  </div>
+                  <!-- If we need navigation buttons -->
+                </div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </nav>
+    <!-- Menu -->  
+  </div>
+  <!-- ======= Header ======= -->
+  <!-- End Header -->
+  <div class="wrapper">
+    <div class="container">
+		<h2 class="p_0 text-center">Register as an Event Host</h2>
+      <form name="event-host-registration" class="login_forms" id="hostRegistration" role="form" method="post" action="/host_register" enctype="multipart/form-data" autocomplete="off">
+        <div class="bg_white">
+          <div data-extract data-if="root.success_messages.length">
+              <div class="alert alert-success successMSG text-center">
+                  <i class="zmdi zmdi-check-square zmdi-hc-fw"></i> #{root.success_messages}
+              </div>
+          </div>
+          <div data-extract data-if="root.error_messages.length">
+              <div class="alert alert-danger errorMSG text-center">
+                  <i class="zmdi zmdi-close zmdi-hc-fw" aria-hidden="true"></i> #{root.error_messages}
+              </div>
+          </div>
+          <div class="input-group input-group-icon">
+            <input type="text" placeholder="First Name" name="firstname" id="firstname" />
+            <div class="input-icon"><i class="fa fa-user"></i></div>
+          </div>
+          <div class="input-group input-group-icon">
+            <input type="text" placeholder="Last Name" name="lastname" id="lastname" />
+            <div class="input-icon"><i class="fa fa-user"></i></div>
+          </div>
+          <div class="input-group input-group-icon">
+            <input type="text" placeholder="Organization Name" name="organizationName" id="organizationName" />
+            <div class="input-icon"><i class="fa fa-home"></i></div>
+          </div>
+          <div class="input-group input-group-icon">
+            <input type="text" placeholder="Official Contact Number" name="phone" id="phone" />
+            <div class="input-icon"><i class="fa fa-phone"></i></div>
+          </div>
+          <div class="input-group input-group-icon">
+            <input type="email" placeholder="Official Email" name="email" id="email" />
+            <div class="input-icon"><i class="fa fa-envelope"></i></div>
+          </div>
+          <div class="input-group input-group-icon">
+            <input type="text" placeholder="User Name" name="username" id="username" />
+            <div class="input-icon"><i class="fa fa-user"></i></div>
+          </div>
+          <div class="input-group input-group-icon">
+            <input type="password" placeholder="Password" name="password" id="password" />
+            <div class="input-icon"><i class="fa fa-key"></i></div>
+          </div>
+          <div class="input-group input-group-icon">
+              <input type="password" placeholder="Confirm Password" name="confirm_password" id="confirm_password" />
+              <div class="input-icon"><i class="fa fa-key"></i></div>
+            </div>
+  		      <div class="row">
+              <div class="input-group">
+                <input type="checkbox" id="terms" name="termscheckbox" />
+                <label for="terms">I accept the <a target="_blank" href="/terms-of-use">Terms and Conditions</a> for signing up to this service, and hereby confirm I have read the privacy policy.</label>
+                <span id="termsError" style="display:none;" class="my-error-class1">Please confirm your acceptance of our Event Host Agreement </span>
+              </div>
+          </div>
+          <div class="input-group input-group-icon">
+            <div class="mb-3">
+              <div class="g-recaptcha mb-1" data-sitekey="6Lcsq5caAAAAAGvv5CSPYacmqGJ-mjjqGzCIhnkn" data-callback="verifyCaptcha"></div>
+              <div id="g-recaptcha-error"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn">Sign Up</button>
+        </div>        
+      </form>
+	  <div class="new_sect">
+		<p>Already Have an Account? <a href="/login" class="link_acc">Sign In</a></p>
+		<p> <a href="/customer_register" class="link_acc">Register as Customer</a></p>
+      </div>
+    </div>
+  </div>
+  <!-- End #main -->
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row pt-5">
+          <div class="col-lg-3 col-md-12 footer-info">
+            <img src="/assets/img/white-logo.png" alt="Animals" style="width:200px; height:auto;">
+            <p class="mt-3">#{root.companySettings.footermission}</p>
+            <div class="social-links mt-3"> <a target="_blank" href="" class="twitter"><i class="bx bxl-twitter"></i></a> <a target="_blank" href="" class="facebook"><i class="bx bxl-facebook"></i></a> <a target="_blank" href="" class="instagram"><i class="bx bxl-instagram"></i></a> <a target="_blank" href="" class="linkedin"><i class="bx bxl-linkedin"></i></a> </div>
+          </div>
+          <div class="col-lg-3 col-md-4 col-sm-4 col-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a href="/blog">Blog</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="/privacy-policy">Privacy Policy</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="/terms-of-use">Terms of Use</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="/host-agreement">Host Agreement</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-4 col-sm-4 col-6 footer-links">
+            <h4>Home</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a href="/about-us">About Us</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a target="_blank" href="">Help Center</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="/host-list">Activity Hosts</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="/activity-search">Activity Search</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-4 col-sm-4 col-6 footer-contact footer-links">
+            <h4>Contact Us</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a href="/contact-us">Contact Us</a></li>
+            </ul>
+            <p> MiniTrunk
+              <br>#{root.companySettings.companyAddress}
+              <br>#{root.companySettings.companyCity}, #{root.companySettings.companystate} #{root.companySettings.companyZip}
+              <br> <strong>Email:</strong> #{root.companySettings.companyEmail}
+              <br> 
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="copyright col-sm-6"> &copy; Copyright <strong><span>MiniTrunk</span></strong>. All Rights Reserved </div>
+        <!-- <div class="credits col-sm-6"> Designed and Developed By <a href="https://cyberpuzzlenet.com/"><b>Cyber Puzzle Net</b></a> </div> -->
+      </div>
+    </div>
+  </footer>
+  <!-- End Footer --><a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="vendor/jquery-validation/jquery.validate.min.js"></script>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  
+  
+  <script type="text/javascript">
+    
+  </script> 
+  
+  <!-- End of Zendesk Widget script -->
+  <script>
+    // grecaptcha.ready(function() {
+    //   // do request for recaptcha token
+    //   // response is promise with passed token
+    //   grecaptcha.execute('6LdkEEIcAAAAALRv303pNW3l8jfFl0AOqcFAnEdx', {action: 'create_comment'}).then(function(token) {
+    //       // add token to form
+    //       $('#hostRegistration').prepend('<input type="hidden" name="g-recaptcha-response" value="' + token + '">');
+    //     })
+    // });
+    $(document).ready(function() {
+      $.validator.addMethod("pwcheck", function (value) {
+          return /[\@\#\$\%\^\&\*\(\)\_\+\!]/.test(value) && /[a-z]/.test(value) && /[0-9]/.test(value) && /[A-Z]/.test(value)
+      });
+      $('#hostRegistration').validate({
+          ignore: '.ignore',
+          errorClass: "my-error-class1",
+          validClass: "my-valid-class",
+          rules: {
+
+              "firstname": {
+                required: true,
+              },
+              "lastname": {
+                required: true,
+              },
+              "organizationName": {
+                  required: true,
+              },
+              "phone": {
+                  required: true,
+              },
+              "password": {
+                required: true,
+                minlength: 6,
+                pwcheck: true,
+              },
+              "confirm_password":{
+                  required: true,
+                  minlength: 6,
+                  equalTo: "#password",
+                  pwcheck: true,
+              },
+              "termscheckbox":{
+                required: false
+              },
+              email: {
+                  required: true,
+                  email: true,
+                  remote: {
+                      url: '/validateEmail',
+                      type: "post",
+                      data: {
+                          email: function() {
+                              return $('#hostRegistration :input[name="email"]').val();
+                          },
+                          model: 'user'
+                      },
+                      async: true, // set async = false
+                  }
+              },
+              username: {
+                  required: true,
+                  remote: {
+                      url: '/validateUsername',
+                      type: "post",
+                      data: {
+                          email: function() {
+                              return $('#hostRegistration :input[name="username"]').val();
+                          },
+                          model: 'user'
+                      },
+                      async: true, // set async = false
+                  }
+              },
+
+          },
+          messages: {
+
+              "firstname": {
+                required: "Please enter your first name"
+              },
+              "lastname": {
+                required: "Please enter your last name"
+              },
+              "organizationName":{
+                required: "Please enter your Organization name"
+              },
+              "phone":{
+                required: "Please enter your contact number"
+              },
+              email: {
+                  required: "We need your email address to contact you",
+                  email: "Your email address must be in the format of name@domain.com",
+                  remote: 'This email-id already taken'
+              },
+              "password": {
+                required: "Please enter your password",
+                minlength: "Password should be 6 character long",
+                pwcheck: "Strong Password Required - at least six characters, combination of letters, numbers and symbols (@, #, $, %). Password contains at least one upper case letter. Example: MiniTrunk1234$"
+              },
+              "confirm_password":{
+                required:"Please confirm your password",
+                minlength:"Password should be 6 character long",
+                equalTo: "Password should be matching",
+                pwcheck: "Strong Password Required - at least six characters, combination of letters, numbers and symbols (@, #, $, %). Password contains at least one upper case letter. Example: MiniTrunk1234$"
+              },
+              "username": {
+                  required: "Please enter your username",
+                  remote: 'This username already already taken'
+              },
+              "termscheckbox":{
+                required: "Please confirm your acceptance of our Event Host Agreement "
+              }
+          },
+
+          submitHandler: function(){
+            var termsChecked = $('#terms').is(":checked");
+            if(!termsChecked){
+              $("#termsError").show();
+              return false;
+            }else{
+              $("#termsError").hide();              
+              return true;
+            }
+          }
+      });
+    });
+  </script>
+  <script>
+  $(document).ready(function(e) {
+    
+      // Swiper: Slider
+      new Swiper('.swiper-container', {
+        loop: false,
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        slidesPerView: 13,
+        paginationClickable: true,
+        
+        breakpoints: {
+          1080: {
+            slidesPerView: 1
+          
+          },
+          480: {
+            slidesPerView: 1
+            
+          }
+        }
+      });
+
+      $('.search-toggle').addClass('closed');
+
+      $('.search-toggle .search-icon').click(function(e) {
+        if ($('.search-toggle').hasClass('closed')) {
+          $('.search-toggle').removeClass('closed').addClass('opened');
+          $('.search-toggle, .search-container').addClass('opened');
+          $('#search-terms').focus();
+        } else {
+          $('.search-toggle').removeClass('opened').addClass('closed');
+          $('.search-toggle, .search-container').removeClass('opened');
+        }
+      });
+      $('.search-panel .dropdown-menu').find('a').click(function(e) {
+        e.preventDefault();
+        var param = $(this).attr("href").replace("#", "");
+        var concept = $(this).text();
+        $('.search-panel span#search_concept').text(concept);
+        $('.input-group #search_param').val(param);
+      });
+    
+    });
+</script>
+<script>
+  $(document).ready(function(){
+      // Show hide popover
+      $(".dropdown").click(function(){
+          $(this).find(".dropdown-menu").slideToggle("fast");
+      });
+  });
+  $(document).on("click", function(event){
+    var $trigger = $(".dropdown");
+    if($trigger !== event.target && !$trigger.has(event.target).length){
+        $(".dropdown-menu").slideUp("fast");
+    }           
+  });
+</script>
+</body>
+</html>

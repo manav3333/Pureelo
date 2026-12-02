@@ -1,0 +1,317 @@
+<style>
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 14px;
+  }
+  header,footer{display: none;}
+  .wrapper{height: 100%;}
+  .otp-message, .signup-message { font-size: 14px; min-height: 24px; margin-top: 12px; }
+  .phone-auth-box .form-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .phone-auth-box .sub-text {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 26px;
+    text-align: center;
+  }
+  .separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #9ca3af;
+    font-size: 14px;
+    margin: 24px 0 10px;
+  }
+  .separator::before,
+  .separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e5e7eb;
+  }
+  .phone-input-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .phone-input-row select,
+  .phone-input-row input {
+    height: 48px;
+    box-sizing: border-box;
+  }
+  .phone-input-row select {
+    flex: 0 0 80px;
+    min-width: 80px;
+  }
+  .phone-input-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .otp-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .otp-actions .btn {
+    flex: 1 1 160px;
+  }
+</style>
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <div class="wrapper">
+      <div class="container py-sm-5 py-0">
+        <div class="max_w_550 m-auto py-4">
+          <div class="bg-white rounded-10 my-4 p-5">
+            <a class="d-flex justify-content-center pb-4 mb-4" href="/">
+              <img class="logo_login" src="/assets/imgs/dryfruit/logo/logo-white.svg" alt="logo"/>
+            </a>
+
+            <div class="phone-auth-box">
+              <div class="form-title">Login with Phone OTP</div>
+              <div class="sub-text">Enter your registered phone number with country code. We will send an OTP if your account exists.</div>
+              <div id="otpErrorMessage" class="otp-message text-danger" style="display:none;"></div>
+              <form class="login_forms" id="customerPhoneOtpForm" autocomplete="off">
+                <div class="phone-input-row mb-3">
+                  <select name="country_code" id="otp_country_code" class="form-control">
+                    <option value="+91">+91</option>
+                    <!-- <option value="+1">+1</option> -->
+                    <!-- <option value="+44">+44</option>
+                    <option value="+971">+971</option> -->
+                  </select>
+                  <input type="tel" placeholder="Mobile Number" name="phone" id="otp_phone" />
+                </div>
+
+                <div id="otpSection" style="display:none;">
+                  <div class="otp-help" id="otpHelpMessage">We have sent a verification code to <strong id="otpPhoneDisplay"></strong>. Enter it below to continue.</div>
+                  <div id="otpMessage" class="otp-message text-success" style="display:none;"></div>
+                  <div class="mb-3 mt-3">
+                    <input type="text" placeholder="Enter OTP" name="otp" id="otp_code" class="form-control" />
+                  </div>
+                  <div class="otp-actions">
+                    <button type="button" id="verifyOtpBtn" class="btn dryfruit-bg solid-btn btn-lg text-white" disabled>Verify OTP</button>
+                  </div>
+                </div>
+
+                <div class="otp-actions mt-3">
+                  <button type="button" id="sendOtpBtn" class="btn dryfruit-bg solid-btn btn-lg text-white">Send OTP</button>
+                </div>
+
+                <input type="hidden" name="redirect_url" id="otpRedirectURL" value="#{root.redirect_url}">
+                <input type="hidden" name="userId" id="otpUserId" value="">
+              </form>
+            </div>
+            <div class="text-center mt-4">
+              <p>Don't have an account? <a href="/customer_register" class="link_acc">Register as Customer</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section data-fragment="post_js_files">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="vendor/jquery-validation/jquery.validate.min.js"></script>
+  </section>
+  <script data-fragment="post_js" data-extract>
+    var recaptcha_response = '';
+    function verifyCaptcha(token) {
+      recaptcha_response = token;
+      document.getElementById('g-recaptcha-error').innerHTML = '';
+    }
+
+    function showOtpError(message) {
+      $('#otpErrorMessage').text(message).removeClass('text-success').addClass('text-danger').show();
+    }
+
+    function showOtpStatus(message) {
+      $('#otpMessage').text(message).removeClass('text-danger').addClass('text-success').show();
+    }
+
+    function hideOtpSection() {
+      $('#otpSection').hide();
+      $('#otpMessage').hide().text('');
+      $('#otpUserId').val('');
+      $('#otp_code').val('');
+      $('#verifyOtpBtn').prop('disabled', true);
+    }
+
+    function showOtpSection(phoneNumber) {
+      $('#otpPhoneDisplay').text(phoneNumber || $('#otp_phone').val());
+      $('#otpSection').show();
+      $('#otpErrorMessage').hide().text('');
+      $('#otpMessage').hide().text('');
+      $('#otp_code').val('');
+      $('#verifyOtpBtn').prop('disabled', false);
+    }
+
+    function getLoginRedirectPath() {
+      var redirectURL = $('#redirectURL').val() || $('#otpRedirectURL').val();
+      return redirectURL ? '/cart' : '/';
+    }
+
+    function redirectAfterLogin() {
+      window.location.href = getLoginRedirectPath();
+    }
+
+    function buildPhoneOtpPayload(action) {
+      return {
+        action: action,
+        phone: $('#otp_phone').val(),
+        country_code: $('#otp_country_code').val(),
+        userId: $('#otpUserId').val(),
+        otp: $('#otp_code').val(),
+        redirect_url: $('#otpRedirectURL').val()
+      };
+    }
+
+    $(document).ready(function () {
+      hideOtpSection();
+
+      $.validator.addMethod('phoneotpvalidation', function (value) {
+        var normalized = (value || '').replace(/\D/g, '');
+        return normalized.length >= 7 && normalized.length <= 15;
+      }, 'Please enter a valid phone number');
+
+      $('#customerPhoneOtpForm').validate({
+        errorClass: "my-error-class1",
+        validClass: "my-valid-class",
+        rules: {
+          phone: {
+            required: true,
+            phoneotpvalidation: true
+          }
+        },
+        messages: {
+          phone: {
+            required: 'Please enter your phone number',
+            phoneotpvalidation: 'Please enter a valid phone number'
+          }
+        }
+      });
+
+      $('#sendOtpBtn').on('click', function () {
+        $('#otpErrorMessage').hide().text('');
+        $('#otpMessage').hide().text('');
+
+        if (!$('#customerPhoneOtpForm').valid()) {
+          return;
+        }
+
+        var data = buildPhoneOtpPayload('send_otp');
+        $('#sendOtpBtn').html('SENDING ...').prop('disabled', true);
+        $.ajax({
+          dataType: 'json',
+          type: 'POST',
+          url: '/customer_login',
+          data: data,
+          success: function (response) {
+            $('#sendOtpBtn').html('Send OTP').prop('disabled', false);
+            if (response.responseCode == 1) {
+              $('#otpUserId').val(response.userId || '');
+              showOtpSection(response.phone || $('#otp_phone').val());
+              showOtpStatus('OTP sent successfully to ' + (response.phone || $('#otp_phone').val()) + '.');
+            } else {
+              hideOtpSection();
+              showOtpError(response.message || 'Unable to send OTP. Please try again.');
+            }
+          },
+          error: function () {
+            $('#sendOtpBtn').html('Send OTP').prop('disabled', false);
+            hideOtpSection();
+            showOtpError('Something went wrong. Please try again.');
+          }
+        });
+      });
+
+      $('#verifyOtpBtn').on('click', function () {
+        $('#otpErrorMessage').hide().text('');
+        $('#otpMessage').hide().text('');
+
+        var otpCode = ($('#otp_code').val() || '').trim();
+        if (!otpCode) {
+          showOtpError('Please enter the OTP sent to your phone.');
+          return;
+        }
+
+        if (!$('#otpUserId').val()) {
+          showOtpError('Please send an OTP first.');
+          return;
+        }
+
+        var data = buildPhoneOtpPayload('verify_otp');
+        $('#verifyOtpBtn').html('VERIFYING ...').prop('disabled', true);
+        $.ajax({
+          dataType: 'json',
+          type: 'POST',
+          url: '/customer_login',
+          data: data,
+          success: function (response) {
+            $('#verifyOtpBtn').html('Verify OTP').prop('disabled', false);
+            if (response.responseCode == 1) {
+              redirectAfterLogin();
+            } else {
+              showOtpError(response.message || 'OTP verification failed. Please try again.');
+            }
+          },
+          error: function () {
+            $('#verifyOtpBtn').html('Verify OTP').prop('disabled', false);
+            showOtpError('Something went wrong. Please try again.');
+          }
+        });
+      });
+    });
+
+    $(document).ready(function (e) {
+      new Swiper('.swiper-container', {
+        loop: false,
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        slidesPerView: 13,
+        paginationClickable: true,
+        breakpoints: {
+          1080: { slidesPerView: 1 },
+          480: { slidesPerView: 1 }
+        }
+      });
+      $('.search-toggle').addClass('closed');
+
+      $('.search-toggle .search-icon').click(function (e) {
+        if ($('.search-toggle').hasClass('closed')) {
+          $('.search-toggle').removeClass('closed').addClass('opened');
+          $('.search-toggle, .search-container').addClass('opened');
+          $('#search-terms').focus();
+        } else {
+          $('.search-toggle').removeClass('opened').addClass('closed');
+          $('.search-toggle, .search-container').removeClass('opened');
+        }
+      });
+      $('.search-panel .dropdown-menu').find('a').click(function (e) {
+        e.preventDefault();
+        var param = $(this).attr("href").replace("#", "");
+        var concept = $(this).text();
+        $('.search-panel span#search_concept').text(concept);
+        $('.input-group #search_param').val(param);
+      });
+    });
+
+    $(document).ready(function () {
+      $(".dropdown").click(function () {
+        $(this).find(".dropdown-menu").slideToggle("fast");
+      });
+    });
+    $(document).on("click", function (event) {
+      var $trigger = $(".dropdown");
+      if ($trigger !== event.target && !$trigger.has(event.target).length) {
+        $(".dropdown-menu").slideUp("fast");
+      }
+    });
+  </script>
+</div>

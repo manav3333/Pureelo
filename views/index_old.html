@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>The Mini trunk</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+    <!-- Favicons -->
+    <link href="/assets/img/favicon.png" rel="icon">
+    <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+    <!-- Vendor CSS Files -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/vendor/animate.css/animate.min.css" rel="stylesheet">
+    <link href="/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="/assets/css/owl.carousel.min.css" rel="stylesheet">
+    <link href="/assets/css/owl.theme.default.min.css" rel="stylesheet">
+    <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <!-- Template Main CSS File -->
+    <link href="/assets/css/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+    <style>
+      .carousel__article {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        height: 500px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .carousel__article--carousel-item {
+        visibility: visible;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        justify-content: flex-end;
+        -webkit-align-items: center;
+        -webkit-justify-content: flex-end;
+        position: relative;
+        background-color: #fff;
+        flex-shrink: 0;
+        -webkit-flex-shrink: 0;
+        position: absolute;
+        z-index: 0;
+        transition: 0.6s all linear;
+      }
+
+      .carousel-item__info {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        display: -webkit-flex;
+        -webkit-justify-content: center;
+        -webkit-flex-direction: column;
+        order: 1;
+        left: 0;
+        margin: auto;
+        padding:40px;
+        width: 50%;
+      }
+
+      .carousel-item__image {
+        width: 50%;
+        height: 100%;
+        order: 2;
+        align-self: flex-end;
+        flex-basis: 60%;
+        -webkit-order: 2;
+        -webkit-align-self: flex-end;
+        -webkit-flex-basis: 60%;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        position: relative;
+        transform: translateX(100%);
+        transition: 0.6s all ease-in-out;
+      }
+
+      .carousel-item__subtitle {
+        letter-spacing: 0.3px;
+        font-size: 0.7em;
+        text-transform: uppercase;
+        margin-top: 10px;
+        color: #fff;
+        font-weight: 900;
+        transform: translateY(25%);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.4s all ease-in-out;
+      }
+
+      .carousel-item__title {
+        margin: 15px 0 0 0;
+        font-size: 30px;
+        letter-spacing: 0.3px;
+        font-weight: 700;
+        color: #fff;
+        transform: translateY(25%);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.6s all ease-in-out;
+		display:inline-block;
+		word-break:break-word;
+      }
+ul.dokan-store-info i{width:30px;}
+      .carousel-item__description {
+        transform: translateY(25%);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.6s all ease-in-out;
+        margin-top: 35px;
+        font-size: 1em;
+        color: #fff;
+        line-height: 22px;
+        margin-bottom: 35px;
+      }
+
+      .carousel-item--1 .carousel-item__image {
+        background-image: url("https://images.pexels.com/photos/1194420/pexels-photo-1194420.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260");
+      }
+
+      .carousel-item--2 .carousel-item__image {
+        background-image: url("https://images.pexels.com/photos/921294/pexels-photo-921294.png?auto=compress&cs=tinysrgb&h=750&w=1260");
+      }
+
+      .carousel-item--3 .carousel-item__image {
+        background-image: url("https://images.pexels.com/photos/92733/pexels-photo-92733.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260");
+      }
+
+      .carousel-item--4 .carousel-item__image {
+        background-image: url("https://images.pexels.com/photos/1008732/pexels-photo-1008732.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260");
+      }
+
+      .carousel-item--5 .carousel-item__image {
+        background-image: url("https://images.pexels.com/photos/1029614/pexels-photo-1029614.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940");
+      }
+
+      .carousel-item__btn {
+        width: 35%;
+        color: #2C2C2C;
+        letter-spacing: 0.2px;
+        font-size: 11px;
+        text-transform: uppercase;
+        margin: 0;
+        width: 35%;
+        font-weight: 700;
+        text-decoration: none;
+        transform: translateY(25%);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.6s all ease-in-out;
+      }
+      .carousel-item__btn:hover {
+        text-decoration: none;
+        color: inherit;
+      }
+      .carousel-item__btn:after {
+        font-family: "Material Icons";
+        content: "";
+        vertical-align: middle;
+      }
+
+      .carousel__nav {
+        position: absolute;
+        left: 2px;
+        z-index: 2;
+        background-color: #efefef;
+        bottom: 2px;
+      }
+
+      .carousel__icon {
+        display: inline-block;
+        vertical-align: middle;
+        width: 16px;
+        fill: #5d5d5d;
+      }
+
+      .carousel__arrow {
+        cursor: pointer;
+        display: inline-block;
+        padding: 11px 15px;
+        position: relative;
+      }
+      .carousel__arrow:nth-child(1):after {
+        content: "";
+        right: -3px;
+        position: absolute;
+        width: 1px;
+        background-color: #b0b0b0;
+        height: 14px;
+        top: 50%;
+        margin-top: -7px;
+      }
+
+      .active {
+        z-index: 1;
+        display: flex;
+        visibility: visible;
+      }
+      .active .carousel-item__subtitle, .active .carousel-item__title, .active .carousel-item__description, .active .carousel-item__btn {
+        transform: translateY(0);
+        opacity: 1;
+        transition: 0.6s all ease-in-out;
+        visibility: visible;
+      }
+      .active .carousel-item__image {
+        transition: 0.6s all ease-in-out;
+        transform: translateX(0);
+      }
+      @media screen and (max-width: 480px) {
+        .carousel-item__info {
+          padding:40px 15px;
+        }
+		.carousel-item__title {
+			white-space: nowrap;
+			width: 100px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+      }
+  </style>
+  </head>
+  <body>
+    <div class="super_header">
+      <!-- Header -->
+      <!-- Header Main -->
+      <div id="topbar" class="header_main fixed-top d-flex align-items-center ">
+        <div class="container">
+          <div class="row align-items-center">
+            <!-- Logo -->
+            <div class="col-lg-2 col-md-3 col-sm-3 col-12">
+              <div class="logo_container">
+                <div class="logo"><a href="/"><img src="/assets/img/blue-logo.png" alt="" style="max-width:120px;width:100%;"> </a></div>
+              </div>
+            </div>
+		        <div class="col-lg-2 col-md-3 col-sm-3 col-5 text-center px-0">
+              <a href="/activity-search?q=all&amount=200" class="align-middle font-primary act_vity" style="color: #5db1f9;border: 2px solid #000e97;padding: 7px 10px;"><b>Products under ₹200</b></a>
+            </div>
+            <!-- Search -->
+            <div class="col-lg-5 col-5 text-lg-left text-right d-none d-xl-block d-lg-block">
+              <div class="header_search ">
+                <div class="header_search_content">
+                  <div class="header_search_form_container">
+                    <form action="/activity-search" class="header_search_form clearfix">
+                      <div class="input-group">
+                        <div class="input-group-btn search-panel">
+                          <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"> <span id="search_concept">All</span> <span class="caret"></span> </button>
+                          <ul class="dropdown-menu scrollable-dropdown" role="menu">
+                            <li><a href="#all">All</a></li>
+                            <li><a href="#customized-goods">Customized Goods</a></li>
+                            <li><a href="#decorative-supplies">Decorative Supplies</a></li>
+                            <li><a href="#essential-goods">ESSENTIAL GOODS</a></li>
+                            <li><a href="#fancy-stationery">Fancy Stationery</a></li>
+                            <li><a href="#grooming-essentials">Grooming Essentials</a></li>
+                            <li><a href="#hair-drying-wraps">Hair Drying Wraps</a></li>
+                            <li><a href="#kitchen-essentials">Kitchen Essentials</a></li>
+                            <li><a href="#mobile-accessories">Mobile Accessories</a></li>
+                            <li><a href="#punjabi-jutti">Punjabi Jutti</a></li>
+                            <li><a href="#sleep-masks">Sleep Masks</a></li>
+                            <li><a href="#storage-organizer">Storage Organizer</a></li>
+                            <li><a href="#toys-and-games">Toys And Games</a></li>
+                            <li><a href="#water-bottles">Water Bottles</a></li>
+                          </ul>
+                        </div>
+                        <input type="hidden" name="q" value="all" id="search_param">
+                        <input type="text" class="form-control search_input" name="searchKeyword" id="search" placeholder="Search Keyword"> 
+                        <span class="input-group-btn search">
+                        <button class="btn btn-default" type="submit">
+                        <i class="fa fa-search"></i>
+                        </button>
+                        </span>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Wishlist -->
+            <div class="col-lg-3 col-md-6 col-sm-6 col-7 text-lg-left text-right np_sm">
+              <div class="wishlist_cart d-flex flex-row align-items-end justify-content-end align-items-center">
+                <div class="wishlist d-flex flex-row align-items-end justify-content-end">
+                  <form class="search d-lg-none d-xl-none" method="get" action="/activity-search">
+                    <div class="search-toggle">
+                      <button type="button" class="search-icon icon-search"><i class="fa fa-fw fa-search"></i></button>
+                      <button type="button" class="search-icon icon-close"><i class="fa fa-fw  fa-close"></i></button>
+                    </div>
+                    <div class="search-container d-flex align-items-center">
+                      <input type="hidden" name="q" value="all">
+                      <input type="text" name="searchKeyword" id="search-terms" placeholder="Search Keyword..." />
+                      <button type="submit" name="submit" value="Go" class="search-icon"><i class="fa fa-fw fa-search"></i></button>
+                    </div>
+                  </form>
+                  <div class="wishlist_content">
+                    <span data-if="!root.userinfo.user" data-extract>
+                      <div class="wishlist_text dropdown dropdown-nav-top">
+                        <a href="javascript:void(0)"><i class="fa fa-sign-in" aria-hidden="true"></i> Login</a>
+                        <ul class="dropdown-menu">
+                          <li><a href="/login">Sign-In</a></li>
+                          <li><a href="/customer_register">Customer Sign Up</a></li>
+                        </ul>
+                      </div>
+                    </span>
+                    <span data-if="root.userinfo.user" data-extract>
+                      <div class="wishlist_text dropdown dropdown-nav-top">
+                        <a href="javascript:void(0)"><span>Hi #{root.userinfo.user.firstname}</span>  <i class="fa fa-user-circle-o" aria-hidden="true"></i></a>
+                        <ul class="dropdown-menu">
+                          <span data-if="root.userinfo.user && root.userinfo.user.user_type==1" data-extract>
+                            <li><a href="/customer/dashboard">Dashboard</a></li>
+                            <li><a href="/customer/account">Settings</a></li>
+                            <li><a href="/customer/logout">Logout</a></li>
+                          </span>
+                          <span data-if="root.userinfo.user && root.userinfo.user.user_type==2" data-extract>
+                            <li><a href="/host/dashboard">Dashboard</a></li>
+                            <li><a href="/host/account">Settings</a></li>
+                            <li><a href="/host/logout">Logout</a></li>
+                          </span>
+                        </ul>
+                      </div>
+                    </span>
+                  </div>
+                </div>
+                <!-- Cart -->
+                <div class="cart">
+                  <div class="cart_container d-flex flex-row align-items-center justify-content-end">
+                    <div class="cart_icon">
+                      <a href="/cart">
+                      <img src="https://res.cloudinary.com/dxfq3iotg/image/upload/v1560918704/cart.png" alt="">
+                      </a>
+                      <div class="cart_count"><span>#{root.cart_count}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Main Navigation -->
+      <nav id="header" class="main_nav fixed-top d-flex align-items-center " >
+        <div class="container">
+          <div class="row">
+            <div class="col">
+              <div class="main_nav_content d-flex flex-row">
+                <div class="swiper-container">
+                  <!-- Additional required wrapper -->
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide"><a href="/">Home</a></div>
+                    <div class="swiper-slide"><a href="/activity-search?q=all">All Products</a></div>
+                    <div class="swiper-slide"><a href="/kids-activities">Kids Products</a></div>
+                    <span data-extract data-if="root.userinfo.user"><div class="swiper-slide"><a href="/recently-viewed">Recently Viewed</a></div></span>
+                    <div class="swiper-slide"><a href="/category">Popular Categories</a></div>
+                    <div class="swiper-slide"><a href="/popular-activities">Popular Products</a></div>
+                    <div class="swiper-slide"><a href="/recently-added">Recently Added</a></div>
+                    <div class="swiper-slide"><a href="/category/fancy-stationery">Fancy Stationery</a></div>
+                    <div class="swiper-slide"><a href="/category/kitchen-essentials">Kitchen Essentials</a></div>
+                    <div class="swiper-slide"><a href="/category/decorative-supplies">Decorative Supplies</a> </div>
+                    <div class="swiper-slide"><a href="/category/customized-good">Customized Goods</a></div>
+                    <div class="swiper-slide"><a href="/category/essential-goods">Essential Goods</a> </div>
+                    <div class="swiper-slide"><a href="/category/grooming-essentials">Grooming Essentials</a></div>
+                    <div class="swiper-slide"><a href="/category/toys-and-games">Toys And Games</a></div>
+                    <div class="swiper-slide"></div>
+                    <div class="swiper-slide"></div>
+                  </div>
+                  <!-- If we need navigation buttons -->
+                </div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- Menu -->
+    </div>
+    <!-- ======= Top Bar ======= -->
+    <!-- ======= Hero Section ======= -->
+<!--     <div id="main-carousel" style="position:relative;" >
+      <div class="container-fluid px-0" >
+      <div class="row" >
+        <div class="slider">
+          <ul>
+            <li>
+              <img class="lozad" data-src="/assets/img/teach_bg.jpg" />
+              <div class="content">
+                <div>Teach – Be an Awakener</div>
+                <div>Develop minds, connects people with their passion by sharing your expertise.</div>
+              </div>
+            </li>
+            <li>
+              <img class="lozad" data-src="/assets/img/coach_bg.jpg" />
+              <div class="content">
+                <div>Coach – Change a life</div> 
+                <div>Help our communities engage in activities and create memorable experiences </div>
+              </div>
+            </li>
+            <li>
+              <img class="lozad" data-src="/assets/img/learn_bg.jpg" />
+              <div class="content">
+                <div>Learn – Get Involved</div>
+                <div>Gain knowledge and understanding by selecting activities right for you.</div>
+              </div>
+            </li>
+            <li>
+              <img class="lozad" data-src="/assets/img/grow_bg.jpg" />
+              <div class="content">
+                <div>Grow – Take a Leap</div>
+                <div>Grow from passionate activity hosts share their expertise with you</div>
+              </div>
+            </li>
+          </ul>
+          <button class="prev"><i class="fa fa-angle-left"></i></button>
+          <button class="next"><i class="fa fa-angle-right"></i></button>
+          
+          <ul class="nav-dots">
+              <li data-index="0" class="active"></li>
+              <li data-index="1"></li>
+              <li data-index="2"></li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </div> -->
+	    <!-- Start Banner Hero -->
+    <div id="template-mo-zay-hero-carousel" class="carousel slide" data-bs-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="0" class="active"></li>
+            <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="1"></li>
+            <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+				<div class="">
+					<img class="img-fluid" src="./assets/img/banner_img_01.jpg" alt="">
+				</div>
+            </div>
+             <div class="carousel-item">
+				<div class="">
+					<img class="img-fluid" src="./assets/img/banner_img_02.jpg" alt="">
+				</div>
+            </div>
+            <div class="carousel-item">
+				<div class="">
+					<img class="img-fluid" src="./assets/img/banner_img_03.jpg" alt="">
+				</div>
+            </div>
+        </div>
+    </div>
+    <!-- End Banner Hero -->
+    <main id="main">
+      <section id="why-us" class="why-us">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-4 col-lg-5 aos-init aos-animate d-flex align-items-stretch" data-aos="fade-up">
+              <div class="content ">
+                <h3>How The Mini Trunk Works <i class="fa fa-long-arrow-right" aria-hidden="true"></i></h3>
+                <p style="text-transform:uppercase;margin-top: 0;margin-bottom: 5px;font-size: 21px;font-weight: bold;"> You </p>
+                <p style="margin-bottom:30px;"> wish, we make it happen. "The Mini Trunk: <br/>Your one-stop shop for all things charming and personalized</p>
+                <!-- <div class="text-center"> <a href="javascript:void(0)"  class="btn btn-lg btn-primary" data-toggle="modal" data-target="#howItWorksVideoModal" class="more-btn">Click Here for Video</a> </div> -->
+              </div>
+            </div>
+            <div class="col-xl-8 col-lg-7 d-flex no-padding">
+              <div class="icon-boxes d-flex justify-content-center py-4">
+                <div class="row">
+                  <div class="col-xl-4  col-sm-4 d-flex align-items-stretch aos-init aos-animate col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-box mt-4 mt-xl-0">
+                      <h4 class="title"><a href="">Explore a wide range of products, including fancy stationery, toys, and more..</a></h4>
+                      <div class="icon"><img class="lozad" data-src="/assets/img/Picture11.jpg" alt=""></div>
+                    </div>
+                  </div>
+                  <div class="col-xl-4 col-lg-4  col-sm-4 d-flex align-items-stretch aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon-box mt-4 mt-xl-0">
+                      <h4 class="title"><a href="">Add desired activities to cart & checkout</a></h4>
+                      <div class="icon"><img class="lozad" data-src="/assets/img/Picture1.png" alt=""></div>
+                    </div>
+                  </div>
+                  <div class="col-xl-4 col-lg-4 col-sm-4 d-flex align-items-stretch aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon-box mt-4 mt-xl-0">
+                      <h4 class="title"><a href="">Receive email confirmation to connect with your passion</a></h4>
+                      <div class="icon"><img class="lozad" data-src="/assets/img/Picture2.jpg" alt=""></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- End Icon Boxes Section -->
+      <!-- <section class="mobile_featured">
+        <div class="container">
+          <div class="hosts pb-3">
+            <div class="section-title mb-3 d-flex justify-content-between" style="position:relative;width:100%; border-bottom:2px solid #a3d0f7;">
+              <p class="col-md-12 text-md-right">Featured Hosts best at their craft</p>
+              <a href="/host-list" class="view_more">All Hosts</a>
+            </div>
+            <div class="carousel__article">
+              <div class="carousel__nav">
+                <span class="carousel__arrow" id="moveLeft">
+                  <i class="fa fa-arrow-left"></i>
+                </span>
+                <span class="carousel__arrow" id="moveRight">
+                  <i class="fa fa-arrow-right"></i>
+                </span>
+              </div>
+              @{$color=["#FD3555", "#2A86BA", "#252E33", "#FD3555", "#2A86BA"]}
+              <div class="carousel__article--carousel-item carousel-item--1" data-if="root.featuredHosts && root.featuredHosts.length" data-for="featuredHost, key in root.featuredHosts">
+                <div class="carousel__article--carousel-item carousel-item--1" style="background-color:#{$color[key]}" >
+                  <div class="carousel-item__image" style="background-image: url(#{'uploads/users/'+featuredHost.image})"></div>
+                  <div class="carousel-item__info">
+                    <div class="carousel-item__container">
+                      <h1 class="carousel-item__title"><a class="text-white" href="#{'/host-profile/'+featuredHost.username}">#{featuredHost.organizationName}</a></h1>
+                      <h2 class="carousel-item__subtitle"> #{featuredHost.name}</h2>
+                      <div class="carousel-item__description">
+                        <ul class="dokan-store-info px-0">
+                          <li class="dokan-store-address"><i class="fa fa-map-marker"></i> <span class="street_1"> #{featuredHost.address},</span> <span class="city"> #{featuredHost.city},</span> <span class="state"> #{featuredHost.state},</span><span class="country"> #{featuredHost.country}</span> </li>
+                          <li class="dokan-store-phone"> <i class="fa fa-mobile"></i> <a href="tel:#{featuredHost.phone}">#{featuredHost.phone}</a> </li>
+                          <li class="dokan-store-email"> <i class="fa fa-list-alt"></i> <a href="javascript:void(0)"><span data-extract data-if="featuredHost.uCategory"> #{featuredHost.uCategory.name|title}</span></a> </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+      <!-- <section class="featured">
+        <div class="container">
+          <div class="hosts pb-3">
+            <div class="section-title mb-3 d-flex justify-content-between" style="position:relative;width:100%; border-bottom:2px solid #a3d0f7;">
+              <p class="col-md-12 text-md-right">Featured Hosts best at their craft</p>
+              <a href="/host-list" class="view_more">All Hosts</a>
+            </div>
+            <div class="slider-container">
+              @{$color=["#FD3555", "#2A86BA", "#252E33", "#FD3555", "#2A86BA"]}
+              <div class="left-slide" data-if="root.featuredHosts && root.featuredHosts.length" data-for="featuredHost, key in root.featuredHosts">
+                <div style="background-color:#{$color[key]}" >
+                  <h1>#{featuredHost.organizationName}</h1>
+                  <ul class="dokan-store-info">
+                    <li class="dokan-store-address"><i class="fa fa-map-marker"></i> <span class="street_1"> #{featuredHost.address},</span> <span class="city"> #{featuredHost.city},</span> <span class="state"> #{featuredHost.state},</span><span class="country"> #{featuredHost.country} (US) </span> </li>
+                    <li class="dokan-store-phone"> <i class="fa fa-mobile"></i> <a href="tel:#{featuredHost.phone}">#{featuredHost.phone}</a> </li>
+                    <li class="dokan-store-email"> <i class="fa fa-list-alt"></i> <a href="javascript:void(0)"><span data-extract data-if="featuredHost.uCategory"> #{featuredHost.uCategory.name|title}</span> </a> </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="right-slide" data-for="featuredHost, key in root.featuredHosts.reverse()">
+                <div style="background-image: url(#{'uploads/users/'+featuredHost.image})"></div>
+              </div>
+              <div class="action-buttons">
+                <button class="down-button"> <i class="fa fa-arrow-down"></i> </button>
+                <button class="up-button"> <i class="fa fa-arrow-up"></i> </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+      <!-- ======= About Us Section ======= -->
+      <section id="about" class="about">
+        <div class="container" data-aos="fade-up">
+          <div class="gtco-testimonials">
+            <div class="section-title mb-3 d-flex justify-content-between" style="position:relative;width:100%;">
+              <p>Popular Categories on The Mini Trunk</p>
+              <a href="/category" class="view_more">All Categories</a>
+            </div>
+            <div class="owl-carousel owl-carousel1 owl-theme">
+              <div>
+                <div class="card text-center">
+                  <div class="grid">
+                    <figure class="effect-ming">
+                      <img class="owl-lazy" data-src="/assets/img/arts.jpg" alt="img09" />
+                      <figcaption>
+                        <h2><span>Customized Goods</span></h2>
+                        <a href="/category/customized-goods">View more</a> 
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="card text-center">
+                  <div class="grid">
+                    <figure class="effect-ming">
+                      <img class="owl-lazy" data-src="/assets/img/code.jpg" alt="img15" />
+                      <figcaption>
+                        <h2><span>Decorative Supplies</span></h2>
+                        <a href="/category/decorative-supplies">View more</a> 
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="card text-center">
+                  <div class="grid">
+                    <figure class="effect-ming">
+                      <img class="owl-lazy" data-src="/assets/img/lang.jpg" alt="img15" />
+                      <figcaption>
+                        <h2>Essential Goods</h2>
+                        <a href="/category/essential-goods">View more</a> 
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="card text-center">
+                  <div class="grid">
+                    <figure class="effect-ming">
+                      <img class="owl-lazy" data-src="/assets/img/health.jpg" alt="img15" />
+                      <figcaption>
+                        <h2>Fancy Stationary</h2>
+                        <a href="/category/fancy-stationery">View more</a> 
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="card text-center">
+                  <div class="grid">
+                    <figure class="effect-ming">
+                      <img class="owl-lazy" data-src="/assets/img/cooking.jpg" alt="img15" />
+                      <figcaption>
+                        <h2>Grooming Essentials</h2>
+                        <a href="/category/grooming-essentials">View more</a> 
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="card text-center">
+                  <div class="grid">
+                    <figure class="effect-ming">
+                      <img class="owl-lazy" data-src="/assets/img/education.jpg" alt="img15" />
+                      <figcaption>
+                        <h2>Kitchen Essentials</h2>
+                        <a href="/category/kitchen-essentials">View more</a> 
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="card text-center">
+                  <div class="grid">
+                    <figure class="effect-ming">
+                      <img class="owl-lazy" data-src="/assets/img/music.jpg" alt="img15" />
+                      <figcaption>
+                        <h2>Mobile Accessories</h2>
+                        <a href="/category/mobile-accessories">View more</a>
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="card text-center">
+                  <div class="grid">
+                    <figure class="effect-ming">
+                      <img class="owl-lazy" data-src="/assets/img/Learner_Favorites_Full Size.png" alt="img15" />
+                      <figcaption>
+                        <h2><span>Toys & Games</span></h2>
+                        <a href="/category/toys-and-games">View more</a> 
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- End About Us Section -->
+      <section id="camps" class="camps">
+        <div class="container" data-aos="fade-up">
+          <div class="pop_activ pb-3">
+            <div class="section-title mb-3 d-flex justify-content-between" style="position:relative;width:100%;">
+              <p>Popular Products on The Mini Trunk</p>
+              <a href="/popular-activities" class="view_more">All Products</a>
+            </div>
+
+            <div class="owl-carousel owl-carousel2 owl-theme" data-if="root.popularActivities && root.popularActivities.length" data-for="popularActivity, key in root.popularActivities">
+              <div class="item">
+                <div class="card">
+                  <a href="#{'/activity-detail/'+popularActivity.slug}">
+                    <div data-if="!popularActivity.image" data-extract>
+                      <img class="lozad owl-lazy" data-src="/images/no-image.png" alt="Activity Image" height="220px">
+                    </div>
+                    <div data-if="popularActivity.image" data-extract>
+                      <img class="lozad owl-lazy" data-src="#{'/uploads/activity/'+popularActivity.image|h300}" alt="Activity Image" height="220px">
+                    </div>
+                  </a>
+                  <div class="text_container"> <a href="#{'/activity-detail/'+popularActivity.slug}"><b>#{popularActivity.short_name|title} </b></a> </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="camps" class="camps">
+        <div class="container" data-aos="fade-up">
+          <div class="pop_activ pb-3">
+            <div class="section-title mb-3 d-flex justify-content-between" style="position:relative;width:100%;">
+              <p>Recently Added Products on The Mini Trunk</p>
+              <a href="/recently-added" class="view_more">View More</a>
+            </div>
+            <div class="owl-carousel owl-carousel3 owl-theme" data-if="root.recentlyAdded && root.recentlyAdded.length" data-for="recently_added, key in root.recentlyAdded">
+              <div class="item">
+                <div class="card">
+                  <a href="#{'/activity-detail/'+recently_added.slug}">
+                    <div data-if="!recently_added.image" data-extract>
+                      <img class="lozad owl-lazy" data-src="/images/no-image.png" alt="Activity Image" height="220px">
+                    </div>
+                    <div data-if="recently_added.image" data-extract>
+                      <img class="lozad owl-lazy" data-src="#{'/uploads/activity/'+recently_added.image|h300}" alt="Activity Image" height="220px">
+                    </div>
+                  </a>
+                  <div class="text_container"> <a href="#{'/activity-detail/'+recently_added.slug}"><b>#{recently_added.short_name|title} </b></a> </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="schedules" class="schedule section-padding" style="position:relative;">
+        <div class="elementor-background-overlay"></div>
+        <div class="container">
+          <div class="schd_act">
+            <div class="row pb-4">
+              <div class="col-12">
+                <div class="section-title d-flex justify-content-between" style="position:relative;width:100%; border-bottom:2px solid #a3d0f7;">
+                  <p data-extract data-if="root.userinfo.user">
+                    <p>Recommendations for you</p>
+                    <a href="/recommendations" class="view_more">All Recommendations</a>
+                  </p>
+                  <p data-extract data-if="!root.userinfo.user">
+                    <p>Upcoming Products on The Mini Trunk</p>
+                    <a href="/upcoming-activities" class="view_more">All Upcoming</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="schedule-area row wow fadeInDown" data-wow-delay="0.3s">
+              <div class="schedule-tab-title col-md-3 col-lg-3 col-xs-12">
+                <div class="table-responsive">
+                  <ul class="nav nav-tabs" id="myTab" role="tablist" data-if="root.upcomingActivitiesDate && root.upcomingActivitiesDate.length" data-for="upcoming_activity_date, key in root.upcomingActivitiesDate">
+                    <span data-extract data-if="upcoming_activity_date">
+                      @{uDate = upcoming_activity_date?new Date(upcoming_activity_date):''}
+                      @{m_names = new Array("January", "February", "March","April", "May", "June", "July", "August", "September", "October", "November", "December")}
+                      @{d_names = new Array('Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday')}
+                      @{curr_date = uDate.getDate()}
+                      @{curr_month = uDate.getMonth()}
+                      @{curr_year = uDate.getFullYear()}
+                      @{dateName = curr_date+" "+m_names[curr_month]}
+                      @{ dayName = d_names[uDate.getDay()]}
+                    </span>
+                    <li class="nav-item">
+                      @{activeClass=key>0?'':'active'}
+                      <a class="nav-link #{activeClass}" id="#{dayName}-tab-#{key}" data-toggle="tab" href="##{dayName}-#{key}" role="tab" aria-controls="#{dayName}" aria-expanded="true">
+                        <div class="item-text">
+                          <h4>#{dayName}</h4>
+                          <h5>#{dateName}</h5>
+                        </div>
+                      </a>
+                    </li>                    
+                  </ul>
+                </div>
+              </div>
+              <div class="schedule-tab-content col-md-9 col-lg-9 col-xs-12 clearfix">
+                <div class="tab-content" id="myTabContent">
+                  <!-- Outer Loop based on Upcoming Dates Array -->
+                  <div data-extract data-if="root.upcomingActivitiesDate && root.upcomingActivitiesDate.length" data-for="uad, myIndex in root.upcomingActivitiesDate">
+                    <span data-extract data-if="uad">
+                      @{uDate = uad?new Date(uad):''}
+                      @{m_names = new Array("January", "February", "March","April", "May", "June", "July", "August", "September", "October", "November", "December")}
+                      @{d_names = new Array('Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday')}
+                      @{curr_date = uDate.getDate()}
+                      @{curr_month = uDate.getMonth()}
+                      @{curr_year = uDate.getFullYear()}
+                      @{dateName = curr_date+" "+m_names[curr_month]}
+                      @{ dayName = d_names[uDate.getDay()]}
+                    </span>
+                    <div class="tab-pane fade show active" id="#{dayName}-#{myIndex}" role="tabpanel" aria-labelledby="#{dayName}-tab-#{myIndex}">
+                      <div id="accordion-#{myIndex}">
+                        <!-- Inner Loop based on Date Key -->
+                        <div data-extract data-for="ua, aIndex in root.upcomingActivities[uad]">
+                          <div class="card">
+                            <div id="headingOne">
+                              <div class="collapsed card-header" data-toggle="collapse" data-target="#collapseOne-#{dayName}-#{aIndex}-#{myIndex}" aria-expanded="false" aria-controls="#collapseOne-#{dayName}-#{aIndex}-#{myIndex}">
+                                <div data-extract data-if="ua.image">
+                                  <div class="images-box"> <img class="img-fluid lozad" data-src="#{'/uploads/activity/'+ua.image|h300}" alt="Activity Image"> </div>
+                                </div>
+                                <div data-extract data-if="!ua.image">
+                                  <div class="images-box"> <img class="img-fluid lozad" data-src="/images/no-image.png" alt=""> </div>
+                                </div>
+                                <span class="time">#{ua.start_time} - #{ua.end_time}</span>
+                                @{aName = ua.short_name}
+                                <h4>#{aName}</h4>
+                                <h5 class="name" data-if="ua.user_data">#{ua.user_data.name}</h5>
+                              </div>
+                            </div>
+                            <div id="collapseOne-#{dayName}-#{aIndex}-#{myIndex}" class="collapse" aria-labelledby="headingOne" data-parent="#accordion-#{myIndex}">
+                              <div class="card-body">
+                                
+                                <p></p>
+                                <div class="location" data-if="ua.activity_type==2"> <span>Activity Type:</span>In-Person</div>
+                                <div class="location" data-if="ua.activity_type==1"> <span>Activity Type:</span> Virtual </div>
+                                <div class="location" data-if="ua.activity_type==3"> <span>Activity Type:</span> Downloadable </div>
+                                <div class="read_more_div"><a href="#{'/activity-detail/'+ua.slug}" class="view_more">Read More</a></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ======= Contact Section ======= -->
+      <section id="contact" class="contact">
+            <div class="container">
+              <div class="d-inline-flex flex-nowrap align-items-stretch top-part aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-if="root.allCategories && root.allCategories.length" data-for="category, key in root.allCategories">
+                <div class="pe-4">
+                  <h6><a href="/category/#{category.slug}"><i class="#{category.icon}"></i> #{category.name}</a></h6>
+                  <ul data-if="category.subCategoryData && category.subCategoryData.length" data-for="sub_category, key2 in category.subCategoryData">
+                    <li> <a href="/subcategory/#{sub_category.name}">#{sub_category.name}</a></li>                   
+                  </ul>
+                </div>                
+              </div>
+        </div>
+      </section>
+      <!-- End Contact Section -->
+    </main>
+    <!-- End #main -->
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row pt-5">
+            <div class="col-lg-3 col-md-12 footer-info">
+              <img class="lozad" data-src="assets/img/blue-logo.png" alt="Animals" style="width:200px; height:auto;">
+              <p class="mt-3">#{root.companySettings.footermission}</p>
+              <div class="social-links mt-3"> <a target="_blank" href="https://twitter.com/themini" class="twitter"><i class="bx bxl-twitter"></i></a> <a target="_blank" href="https://www.facebook.com/theminitrunk/" class="facebook"><i class="bx bxl-facebook"></i></a> <a target="_blank" href="https://instagr.am/theminitrunk" class="instagram"><i class="bx bxl-instagram"></i></a> <a target="_blank" href="" class="linkedin"><i class="bx bxl-linkedin"></i></a> </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-4 col-6 footer-links">
+              <h4>Useful Links</h4>
+              <ul>
+                <!-- <li><i class="bx bx-chevron-right"></i> <a href="/blog">Blog</a></li> -->
+                <li><i class="bx bx-chevron-right"></i> <a href="/privacy-policy">Privacy Policy</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="/terms-of-use">Terms of Use</a></li>
+              </ul>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-4 col-6 footer-links">
+              <h4>Home</h4>
+              <ul>
+                <li><i class="bx bx-chevron-right"></i> <a href="/about-us">About Us</a></li>
+                <!-- <li><i class="bx bx-chevron-right"></i> <a href="/host-list">Product Hosts</a></li> -->
+                <li><i class="bx bx-chevron-right"></i> <a href="/activity-search">Product Search</a></li>
+              </ul>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-4 col-6 footer-contact footer-links">
+              <h4>Contact Us</h4>
+              <ul>
+                <li><i class="bx bx-chevron-right"></i> <a href="/contact-us">Contact Us</a></li>
+              </ul>
+                <p> The Mini Trunk
+                <!-- <br>#{root.companySettings.companyAddress} -->
+                <!-- <br>#{root.companySettings.companyCity}, #{root.companySettings.companystate} #{root.companySettings.companyZip} -->
+                <br> <strong>Email:</strong> #{root.companySettings.companyEmail}
+                <br> 
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="copyright col-sm-6"> &copy; Copyright <strong><span>The MiniTrunk</span></strong>. All Rights Reserved by Shivam Marketing</div>
+          <div class="credits col-sm-6"> Designed and Developed By <a href="https://leonworldwide.co.in/"><b>Leon World Wide</b></a> </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- How Activingo Works Video Popup -->
+    <div id="howItWorksVideoModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="howItWorksVideoLabel" aria-hidden="true">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h4 class="modal-title" id="howItWorksVideoLabel">How MiniTrunk Works</h4>
+                  <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+              </div>
+              <div class="modal-body">
+                  <iframe id="howItWorksVideo" width="450" height="350" src="" frameborder="0" allowfullscreen></iframe>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    <!-- End Footer -->
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <!-- Vendor JS Files -->
+    <script src="/assets/vendor/aos/aos.js"></script>
+    <script src="/vendor/jquery/dist/jquery.min.js"></script>
+    <script src="/assets/js/popper.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/owl.carousel.min.js"></script>
+    <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="/assets/js/swiper.min.js"></script>
+    <!-- Template Main JS File -->
+    <script src="/assets/js/main.js"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    
+    <!-- Global site tag (gtag.js) - Google Ads: -->
+
+    <!-- lozad -->
+    <script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+    <!-- lozad -->
+    <script>
+      const observer = lozad('.lozad', {
+        threshold: 0.1, // ratio of element convergence
+        enableAutoReload: true // it will reload the new image when validating attributes changes
+      });
+      observer.observe();
+    </script>
+    <script>
+      
+    </script>
+    <!-- Hotjar Tracking Code for https://activingo.com/ -->
+    <script>
+      
+    </script>
+    <!-- Start of Zendesk Widget script -->
+    
+    <script>
+      (function() {
+        "use strict";
+        var carousels = function() {
+          $(".owl-carousel1").owlCarousel({
+            loop: true,
+            margin: 0,
+            responsiveClass: true,
+            nav: false,
+            autoplay: false,
+            dots: false,
+            lazyLoad:true,
+            responsive: {
+              0: {
+                items: 1,
+                nav: false
+              },
+              680: {
+                items: 3,
+                nav: false,
+                loop: false
+              },
+              1000: {
+                items: 3,
+                nav: true
+              }
+            }
+          });
+        };
+        (function($) {
+          carousels();
+        })(jQuery);
+      })();
+    </script>
+    <script>
+      $('.owl-carousel2, .owl-carousel3').owlCarousel({
+        loop: true,
+        lazyLoad:true,
+        margin: 0,
+        autoplay: true,
+        nav: true,
+        dots: false,
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 4
+          },
+          1000: {
+            items: 4
+          }
+        }
+      })
+    </script>
+    <script>
+      $(document).ready(function(e) {
+        
+        // Swiper: Slider
+        new Swiper('.swiper-container', {
+          loop: false,
+          nextButton: '.swiper-button-next',
+          prevButton: '.swiper-button-prev',
+          slidesPerView: 13,
+          paginationClickable: true,
+          
+          breakpoints: {
+            1920: {
+              slidesPerView: 13
+            
+            },
+            1080: {
+              slidesPerView: 1
+            
+            },
+            480: {
+              slidesPerView: 1
+              
+            }
+          }
+        });
+        $('.search-toggle').addClass('closed');
+      
+        $('.search-toggle .search-icon').click(function(e) {
+          if ($('.search-toggle').hasClass('closed')) {
+            $('.search-toggle').removeClass('closed').addClass('opened');
+            $('.search-toggle, .search-container').addClass('opened');
+            $('#search-terms').focus();
+          } else {
+            $('.search-toggle').removeClass('opened').addClass('closed');
+            $('.search-toggle, .search-container').removeClass('opened');
+          }
+        });
+      
+        // setInterval(function () {
+        //   changeSlide('down');
+        // }, 4000);
+      
+        $('.search-panel .dropdown-menu').find('a').click(function(e) {
+          e.preventDefault();
+          var param = $(this).attr("href").replace("#", "");
+          var concept = $(this).text();
+          $('.search-panel span#search_concept').text(concept);
+          $('.input-group #search_param').val(param);
+        });
+      
+      });
+      
+    </script>
+    <script>
+      
+    </script>
+    <script>
+      $(document).ready(function(){
+          // Show hide popover
+          $(".dropdown-nav-top").click(function(){
+              $(this).find(".dropdown-menu").slideToggle("fast");
+          });
+      });
+      $(document).on("click", function(event){
+          var $trigger = $(".dropdown-nav-top");
+          if($trigger !== event.target && !$trigger.has(event.target).length){
+              $(".dropdown-menu").slideUp("fast");
+          }            
+      }); 
+
+
+    var carousel = function () {
+        var startInterval,
+        slide_container = $(".slider"),    
+        ul = $(".slider ul:first-child"),
+        slide_count = ul.children().length,
+        slide_width_pc = 100.0 / slide_count,
+        slide_index = 0,
+
+        first_slide = ul.find("li:first-child"),
+        last_slide = ul.find("li:last-child"),
+            
+        slide_indicators = $(".slider ul.nav-dots"),    
+        slide_indicator = $(".slider ul.nav-dots li");
+         // Clone the last slide and add as first li element
+        last_slide.clone().prependTo(ul);
+
+        // Clone the first slide and add as last li element
+        first_slide.clone().appendTo(ul);
+
+        
+        
+        ul.find("li").each(function (indx) {
+            var left_percent = (slide_width_pc * indx) + "%";
+            $(this).css({
+                "left": left_percent
+            });
+            $(this).css({
+                width: (100 / slide_count) + "%"
+            });
+        });
+
+        ul.css("margin-left", "-100%");
+
+        // Listen for click of prev button
+        $(".slider .prev").click(function () {
+            console.log("prev button clicked");
+            slide(slide_index - 1);
+        });
+
+        // Listen for click of next button
+        $(".slider .next").click(function () {
+            console.log("next button clicked");
+            slide(slide_index + 1);
+        });
+        
+        //Listen for slide-indicator click event
+        slide_indicator.click(function(){
+            console.log("click slide indicator");
+            slide($(this).data("index"));
+        });
+        
+        function slide(new_slide_index) {
+             
+            
+            var margin_left_pc = (new_slide_index * (-100) - 100) + "%";
+                
+            ul.animate({
+                "margin-left": margin_left_pc
+            }, 400, function () {
+
+                // If new slide is before first slide...
+                if (new_slide_index < 0) {
+                    ul.css("margin-left", ((slide_count) * (-100)) + "%");
+                    new_slide_index = slide_count - 1;
+                }
+                // If new slide is after last slide...
+                else if (new_slide_index >= slide_count) {
+                    ul.css("margin-left", "-100%");
+                    new_slide_index = 0;
+                }
+                // move indicator with the new_slide_index
+                slide_indicators.find(".active").removeClass("active");    
+                slide_indicator.eq(new_slide_index).addClass("active");
+                slide_index = new_slide_index
+
+            }); 
+             
+        };
+        
+        function init() {
+            startInterval= window.setInterval(function(){
+                slide(slide_index +1); 
+            }, 5000);  
+        };
+        
+        function pauseSlider() {
+            clearInterval(startInterval); 
+        };
+
+        slide_container
+            .on('mouseenter', pauseSlider)
+            .on('mouseleave', init);
+        
+        return {
+            init:init
+        };
+    }();
+
+    $(document).ready(function () {
+        carousel.init();
+        // Stop Video after closing popup
+        var howItWorksVideoURL = `!{root.adminBaseURL+'uploads/activingoForVideo/'+root.companySettings.activingoForVideo}`;
+        $('#howItWorksVideoModal').on('hidden.bs.modal', function() {
+          var $this = $(this).find('iframe');
+          // var tempSrc = $this.attr('src');
+          $this.attr('src', "");
+          // $this.attr('src', tempSrc);
+        });
+
+        $("#howItWorksVideoModal").on('show.bs.modal', function() {
+            $("#howItWorksVideo").attr('src', howItWorksVideoURL);
+        });
+
+    });
+
+    // Featured Hosts Carousel
+    $(function(){
+      setInterval(function(){ $("#moveRight").trigger( "click" );}, 4000);
+      $('.carousel__article--carousel-item').eq(0).addClass('active');
+      var total = $('.carousel__article--carousel-item').length;
+      var current = 0;
+      $('#moveRight').on('click', function(){
+        var next=current;
+        current= current+1;
+        setSlide(next, current);
+      });
+      $('#moveLeft').on('click', function(){
+        var prev=current;
+        current = current- 1;
+        setSlide(prev, current);
+      });
+      function setSlide(prev, next){
+        var slide= current;
+        if(next>total-1){
+         slide=0;
+          current=0;
+        }
+        if(next<0){
+          slide=total - 1;
+          current=total - 1;
+        }
+        $('.carousel__article--carousel-item').eq(prev).removeClass('active');
+        $('.carousel__article--carousel-item').eq(slide).addClass('active');        
+      }
+    });
+
+    </script>
+  </body>
+</html>

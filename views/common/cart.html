@@ -1,0 +1,866 @@
+<style>
+  .totals .totals-item {
+    float: right;
+    clear: both;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .totals .totals-item label {
+    float: left;
+    clear: both;
+    width: 60%;
+    font-weight: bold;
+    text-align: right;
+  }
+
+  .totals .totals-item .totals-value {
+    float: right;
+    width: 30%;
+    text-align: right;
+  }
+
+  table#cart thead th,
+  table#cart tr td {
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  #cart.table-hover tbody tr:hover {
+    background-color: #f7f7f7;
+  }
+
+  @media screen and (max-width: 600px) {
+    table#cart tbody td .form-control {
+      width: 20%;
+      display: inline !important;
+    }
+
+    .actions .btn {
+      width: 36%;
+      margin: 1.5em 0;
+    }
+
+    .actions .btn-info {
+      float: left;
+    }
+
+    .actions .btn-danger {
+      float: right;
+    }
+
+    table#cart thead {
+      display: none;
+    }
+
+    table#cart tbody td {
+      display: block;
+      padding: .6rem;
+      min-width: 320px;
+    }
+
+    table#cart tbody tr td:first-child {
+      background: #333;
+      color: #fff;
+    }
+
+    table#cart tbody td:before {
+      content: attr(data-th);
+      font-weight: bold;
+      display: inline-block;
+      width: 8rem;
+    }
+
+    table#cart tfoot td {
+      display: block;
+    }
+
+    table#cart tfoot td .btn {
+      display: block;
+    }
+  }
+
+  /* Apply dollar signs */
+  .product .product-price:before,
+  .product .product-line-price:before,
+  .totals-value:before {
+    content: '₹';
+  }
+
+  .card {
+    margin: 40px 0px;
+    padding: 40px 50px;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 1px 5px 10px 1px rgba(0, 0, 0, 0.2)
+  }
+
+  input,
+  textarea {
+    background-color: #F3E5F5;
+    padding: 8px 15px 8px 15px;
+    width: 100%;
+    border-radius: 5px !important;
+    box-sizing: border-box;
+    border: 1px solid #F3E5F5;
+    font-size: 15px !important;
+    color: #000 !important;
+    font-weight: 300
+  }
+
+  input:focus,
+  textarea:focus {
+    -moz-box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    border: 1px solid #9FA8DA;
+    outline-width: 0;
+    font-weight: 400
+  }
+
+  button:focus {
+    -moz-box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    outline-width: 0
+  }
+
+  .pay {
+    width: 100px !important;
+    height: 43px;
+    border-radius: 5px;
+    border: 1px solid #673AB7;
+    margin: 10px 20px 10px 0px;
+    margin-top: 10px;
+    cursor: pointer;
+    box-shadow: 1px 5px 10px 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .gray {
+    -webkit-filter: grayscale(100%);
+    -moz-filter: grayscale(100%);
+    -o-filter: grayscale(100%);
+    -ms-filter: grayscale(100%);
+    filter: grayscale(100%);
+    color: #E0E0E0
+  }
+
+  .gray .pay {
+    box-shadow: none
+  }
+
+  #tax {
+    border-top: 1px lightgray solid;
+    margin-top: 10px;
+    padding-top: 10px
+  }
+
+  .btn-blue {
+    border: none;
+    border-radius: 10px;
+    background-color: #673AB7;
+    color: #fff;
+    padding: 8px 15px;
+    margin: 20px 0px;
+    cursor: pointer
+  }
+
+  .btn-blue:hover {
+    background-color: #311B92;
+    color: #fff
+  }
+
+  #checkout {
+    float: left
+  }
+
+  #check-amt {
+    float: right
+  }
+
+  .swal2-title {
+    font-size: 18px !important;
+  }
+
+  @media screen and (max-width: 991px) {
+
+    .book,
+    .book-img {
+      width: 100px;
+      height: 150px
+    }
+
+    .card {
+      padding-left: 15px;
+      padding-right: 15px
+    }
+
+    .mob-text {
+      font-size: 13px
+    }
+
+    .pad-left {
+      padding-left: 20px
+    }
+
+
+    .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td,tfoot {
+    display: block;
+    width: 100%;
+  }
+
+  .table tr {
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .table td {
+    text-align: right;
+    padding: 10px;
+    position: relative;
+    border: none;
+    border-bottom: 1px solid #eee;
+  }
+
+  .table td:last-child {
+    border-bottom: none;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .product-thumbnail img {
+    width: 80px;
+    height: auto;
+  }
+
+  .product-quantity-form form {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .cart-minus,
+  .cart-plus {
+    width: 35px;
+    height: 35px;
+  }
+
+  .product-quantity input {
+    width: 60px;
+  }
+
+  .totals {
+    width: 100%;
+  }
+
+  .btn-lg {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .totals .totals-item label{width: auto;}
+  .totals .totals-item{float: none;}
+
+    .mobile_media{display: none !important;}
+    .border_media{border: none !important;}
+    .totals .totals-item{margin-bottom: 0;}
+    .product-thumbnail{text-align: center !important;}
+    .section-space{padding-top: 0 !important;}
+  }
+  
+</style>
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <main class="profile_page">
+      <section id="breadcrumbs" class="breadcrumb__area theme-bg-1 p-relative z-index-11 pt-95 pb-95">
+        <div class="breadcrumb__thumb" data-background="/assets/imgs/bg/breadcrumb-bg-dryfruits.jpg"
+          style="background-image: url('/assets/imgs/bg/breadcrumb-bg-dryfruits.jpg')"></div>
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-xxl-12">
+              <div class="breadcrumb__wrapper text-center">
+                <h2 class="breadcrumb__title">Cart</h2>
+                <div class="breadcrumb__menu">
+                  <nav>
+                    <ul>
+                      <li><span><a href="/">Home</a></span></li>
+                      <li><span>cart</span></li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="container mydiv my-5 py-5">
+        <div data-extract data-if="root.success_messages.length">
+          <div class="col-sm-6 col-md-offset-3">
+            <div class="alert alert-success successMSG text-center">
+              <i class="fa fa-check-square-o"></i> #{root.success_messages}
+            </div>
+          </div>
+        </div>
+        <div data-extract data-if="root.error_messages.length">
+          <div class="col-sm-6 col-md-offset-3">
+            <div class="alert alert-danger errorMSG text-center">
+              <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> #{root.error_messages}
+            </div>
+          </div>
+        </div>
+        @{cartItems = root.cart_detail}
+        <div class="col-sm-12 text-center"
+          data-if="!cartItems || !cartItems.items || (cartItems.items && !cartItems.items.length)">
+          <svg class="mb-4" width="100px" height="100px" stroke-width="1.5" viewBox="0 0 24 24" fill="none"
+            xmlns="http://www.w3.org/2000/svg" color="#000000">
+            <path d="M3 6H22L19 16H6L3 6ZM3 6L2.25 3.5" stroke="#0BA250" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round"></path>
+            <path d="M11 19.5C11 20.3284 10.3284 21 9.5 21C8.67157 21 8 20.3284 8 19.5" stroke="#0BA250"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M17 19.5C17 20.3284 16.3284 21 15.5 21C14.6716 21 14 20.3284 14 19.5" stroke="#0BA250"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <br />
+          <h3>Your Cart is Empty.</h3>
+        </div>
+
+        <!-- Cart area start  -->
+        <div class="cart-area section-space">
+          <div class="container">
+            <div class="row">
+              <div class="col-12">
+                <div class="table-content table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th class="product-thumbnail">Images</th>
+                        <th class="cart-product-name">Product</th>
+                        <th class="product-price">Price</th>
+                        <th class="product-quantity">Quantity</th>
+                        <th class="product-subtotal">Total</th>
+                        <th class="product-remove">Remove</th>
+                      </tr>
+                    </thead>
+                    <tbody data-for="item, key in cartItems.items">
+                      <tr class="product">
+                        <td data-th="Product" class="product-thumbnail"><a data-extract
+                            data-if="item.activityId?.image"><img width="100"
+                              src="#{'/uploads/activity/'+item.activityId.image|h300}" alt="..."
+                              class="img-responsive w-100" /></a>
+                          <div data-extract data-if="!item.activityId?.image">
+                            <div class="col-sm-2 hidden-xs"><img src="http://placehold.it/100x100" alt="..."
+                                class="img-responsive" /></div>
+                          </div>
+                        </td>
+                        <td class="product-name" data-label="Product"><a class="text-dark"
+                            href="/activity-detail/#{item.activityId?.slug}">#{item.activityId?.short_name}</a></td>
+                        <td class="product-price" data-label="Price"><span class="amount">#{item.price}</span></td>
+                        <td class="product-quantity text-center">
+                          <div class="product-quantity mt-10 mb-10">
+                            <div class="product-quantity-form">
+                              <form action="#">
+                                <button class="cart-minus"><i class="far fa-minus"></i></button>
+                                <input type="number" class="form-control text-center product-quantity"
+                                  id="#{item.activityId?._id}" value="#{item.quantity}">
+                                <button class="cart-plus"><i class="far fa-plus"></i></button>
+                                <input type="hidden" class="product-taxrate" id="#{'gst_'+item.activityId?._id}"
+                                  value="0.00">
+                              </form>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="product-subtotal" data-label="Total"> <span class="amount">#{item.total}</span></td>
+                        <td class="product-remove" data-label="Remove">
+                          <a class="deleteCartItem cursor-pointer text-danger"
+                            activity_id="#{item.activityId?._id}">Remove</a>
+                        </td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr class="visible-xs">
+
+                        <td class="text-left mobile_media" colspan="2">
+                          <!-- <div class="bg-white border d-flex col-sm-6">
+                      <div class="w-100 p-2">
+                        <input type="text" id="couponCode" class="form-control border-0 mb-0 ps-2" placeholder="Discount Code" autocomplete="off" />
+                      </div>
+                      <div class="flex-shrink-0 p-2">
+                        <button type="button" class="btn dryfruit-bg text-white" id="apply-coupon">Apply</button>
+                      </div>
+                    </div> -->
+                        </td>
+
+                        <td class="text-right border_media" colspan="5">
+                          <div class="totals">
+                            <div class="totals-item">
+                              <label>Subtotal</label>
+                              <div class="totals-value" id="cart-subtotal">#{root.cart_detail.subTotal}</div>
+                            </div>
+                            <!-- <div class="totals-item">
+                        <label>GST / SGST Tax</label>
+                        <div class="totals-value" id="cart-tax">0.00</div>
+                      </div> -->
+                            <div class="totals-item">
+                              <label>Discount</label>
+                              <div class="totals-value" id="cart-discount">0.00</div>
+                            </div>
+                            <!-- <div class="totals-item">
+                        <label>Shipping</label>
+                        <div class="totals-value" id="cart-shipping">15.00</div>
+                      </div> -->
+                            <!-- <div class="totals-item totals-item-total">
+                        <label>Grand Total</label>
+                        <div class="totals-value" id="cart-total">90.57</div>
+                      </div> -->
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="text-left hidden-xs border-end-0 mobile_media" colspan="2">
+                          <div class="row">
+                            <div class="col-md-5"></div>
+                            <div class="col-md-4"></div>
+                          </div>
+                        </td>
+                        <td class="hidden-xs text-right border_media" colspan="5">
+                          <div class="totals">
+                            <div class="totals-item totals-item-total">
+                              <label><strong>Grand Total</strong></label>
+                              <div class="totals-value" id="cart-total"><strong> </strong></div>
+                              <input type="hidden" name="cartTotal" id="cartTotal" value="" />
+                              <input type="hidden" name="cartSubTotal" id="cartSubTotal" value="" />
+                              <input type="hidden" name="cartTax" id="cartTax" value="0" />
+                              <input type="hidden" name="discountAmount" id="discountAmount" value="0" />
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="border-end-0"><a href="/" class="btn btn-dark btn-lg"><i
+                              class="fa fa-angle-left"></i> Continue Shopping</a></td>
+                        <td colspan="2" class="hidden-xs border-end-0 mobile_media border_media"></td>
+
+                        <td colspan="3" class="text-end" data-if="cartItems && cartItems?.items?.length">
+                          <!-- <span data-extract data-if="root.cart_detail.subTotal>0 && root.paymentOption=='PAYPAL'"><div id="paypal-button"></div></span>
+                      <span data-extract data-if="root.cart_detail.subTotal<=0"><button type="button" class="btn btn-primary btn-md" id="cartPay">Pay With Paypal</button></span>
+                      <span data-extract data-if="root.cart_detail.subTotal>0 && root.paymentOption=='NEXT_CHECKOUT'">
+                        <a onclick="return checkExpiredBookingDate(event, #{cartItems.items[0].bookingExpired}, '!{cartItems.items[0].checkoutUrl}')" href="#{cartItems.items[0].checkoutUrl}" class="btn btn-primary btn-md" id="proceedToCheckoutBtn">Proceed to Checkout <i class="fa fa-angle-right"></i></a>
+                      </span> -->
+                          <!-- Add a button to trigger Razorpay Checkout -->
+
+                          <button type="button" class="btn btn-primary  btn-lg" id="payment-button">Proceed to
+                            Checkout</button>
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Cart area end  -->
+      </div>
+    </main>
+  </div>
+
+  <section data-fragment="post_js_files">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+    <!--<script src="https://www.paypalobjects.com/api/checkout.js"></script-->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  </section>
+
+  <script data-fragment="post_js" data-extract>
+
+    var cartAmount = '!{root.cart_detail.subTotal}';
+    var paymentOption = '!{root.paymentOption}';
+    /* Set rates + misc */
+    var taxRate = 0.05;
+    // var shippingRate = 15.00;
+    var shippingRate = 0.00;
+    var fadeTime = 300;
+
+    $(document).ready(function () {
+
+      // Apply Coupon Code
+      $("#apply-coupon").on("click", function () {
+        var couponValue = $("#couponCode").val();
+        var activityId = $("input.product-quantity").attr("id");
+        if (couponValue) {
+          $.ajax({
+            type: "POST",
+            url: "/checkCoupon",
+            data: { activity_id: activityId, couponValue: couponValue },
+            dataType: "json",
+            cache: false,
+            beforeSend: function () {
+              // Code
+            },
+          }).done(function (data) {
+            if (!data.error) {
+              var cartTotal = $("#cartTotal").val();
+              var cartSubTotal = parseFloat($('#cart-subtotal').text());
+
+              if (data.couponExists.discountType == "PD") {
+                $("#apply-coupon").attr("disabled", 'disabled').text("Coupon Applied")
+                var PD = data.couponExists.amount;
+                if (PD <= 100) {
+                  var discountVal = parseFloat((cartSubTotal * PD) / 100);
+                } else {// if 100% discount
+                  discountVal = cartSubTotal;
+                }
+                $("#cart-discount").html(discountVal.toFixed(2));
+                $("#discountAmount").val(discountVal);
+
+                console.log("discountVal", discountVal);
+
+              } else if (data.couponExists.discountType == "FCD") {
+                $("#apply-coupon").attr("disabled", 'disabled').text("Coupon Applied")
+                var discountVal = parseFloat(data.couponExists.amount);
+                $("#discountAmount").val(discountVal);
+                $("#cart-discount").html(discountVal.toFixed(2));
+                console.log("discountVal", discountVal);
+
+              } else if (data.couponExists.discountType == "FPD") {
+                $("#apply-coupon").attr("disabled", 'disabled').text("Coupon Applied")
+                var discountVal = parseFloat(data.couponExists.amount);
+                $("#discountAmount").val(discountVal);
+                $("#cart-discount").html(discountVal.toFixed(2));
+                console.log("discountVal", discountVal);
+
+              } else if (data.couponExists.discountType == "RAD") {
+                $("#apply-coupon").attr("disabled", 'disabled').text("Coupon Applied")
+                var discountVal = parseFloat(data.couponExists.amount);
+                $("#discountAmount").val(discountVal);
+                $("#cart-discount").html(discountVal.toFixed(2));
+                console.log("discountVal", discountVal);
+              }
+              recalculateCart();
+            } else {
+              Swal.fire(
+                'Error!',
+                data.message,
+                'error'
+              );
+            }
+            console.log("Success", data);
+          });
+        } else {
+          Swal.fire(
+            'Error!',
+            'Please enter a coupon code.',
+            'error'
+          );
+        }
+      });
+
+      $('.radio-group .radio').click(function () {
+        $('.radio').addClass('gray');
+        $(this).removeClass('gray');
+      });
+
+      /* Assign actions */
+      $(document).on('change', 'input.product-quantity', function () {
+        var activityId = $(this).attr("id");
+        updateQuantity(this, activityId);
+      });
+
+      $('.deleteCartItem').on('click', function () {
+        removeItem(this);
+      });
+
+      recalculateCart();
+
+      // Cart Pay Button
+      $("#cartPay").on("click", function () {
+        var totalAmount = $("#cartTotal").val();
+        var subTotal = $("#cartSubTotal").val();
+        var taxTotal = $("#cartTax").val();
+        var discountPrice = $("#discountAmount").val();
+        $.ajax({
+          type: "POST",
+          url: "/cartPay",
+          data: { totalAmount: totalAmount, subTotal: subTotal, taxTotal: taxTotal, discountPrice: discountPrice },
+          dataType: "json",
+          cache: false,
+          beforeSend: function () {
+            // Code
+          },
+        }).done(function (data) {
+          if (!data.error) {
+            Swal.fire(
+              'Thank you!',
+              'You have made payment succesfully. Please check your email for order and booking confirmation',
+              'success'
+            );
+            setTimeout(' window.location.href = "/customer/order-history"; ', 2000);
+          } else {
+            Swal.fire(
+              'Error!',
+              'Something went wrong, please try again',
+              'error'
+            );
+          }
+        });
+      })
+    })
+
+    /* Recalculate cart */
+    function recalculateCart() {
+      var subtotal = 0;
+      var gstTotal = 0;
+      var discountAmount = parseFloat($("#discountAmount").val()) || 0;
+
+      $('.product').each(function () {
+        var row = $(this);
+        var linePriceText = row.find('.product-subtotal .amount').text().trim();
+        var linePrice = parseFloat(linePriceText.replace(/[^\d.]/g, '')) || 0;
+
+        // var gstRate = parseFloat(row.find('.product-taxrate').val()) || 0;
+        var gstRate = 0;
+
+        // ✅ FIX HERE
+        var gst = linePrice * (gstRate / 100);
+
+        // If price includes GST
+        var basePrice = linePrice - gst;
+        console.log("linePrice", linePrice, "gstRate", gstRate, "gst", gst, "basePrice", basePrice);
+
+        // OR if price excludes GST
+        // var basePrice = linePrice;
+
+        gstTotal += gst;
+        subtotal += basePrice;
+      });
+      var tax = gstTotal;
+      var shipping = (subtotal > 0 ? shippingRate : 0);
+      var total = subtotal + tax + shipping - discountAmount;
+
+      $('.totals-value').fadeOut(fadeTime, function () {
+
+        $('#cart-subtotal').text(subtotal.toFixed(2));
+        $('#cart-tax').text(tax.toFixed(2));
+        $('#cart-total').text(total.toFixed(2));
+
+        $("#cartTotal").val(total.toFixed(2));
+        $("#cartSubTotal").val(subtotal.toFixed(2));
+        $("#cartTax").val(tax.toFixed(2));
+
+        $('.totals-value').fadeIn(fadeTime);
+      });
+    }
+
+
+    function updateQuantity(quantityInput, activityId) {
+      var productRow = $(quantityInput).closest('.product');
+
+      var price = parseFloat(productRow.find('.product-price .amount').text()) || 0;
+      var quantity = parseInt($(quantityInput).val()) || 0;
+
+      var linePrice = price * quantity;
+
+      productRow.find('.product-subtotal .amount').fadeOut(fadeTime, function () {
+        $(this).text(linePrice.toFixed(2)).fadeIn(fadeTime);
+      });
+      setTimeout(() => {
+        recalculateCart();
+      }, 1000)
+
+
+      if (activityId) {
+        $.ajax({
+          type: "POST",
+          url: "/create_booking",
+          data: { activity_id: activityId, quantity: quantity },
+          dataType: "json"
+        });
+      }
+    }
+
+    /* Remove item from cart */
+    function removeItem(removeButton) {
+      /* Remove row from DOM and recalc cart total */
+      var productRow = $(removeButton).parent().parent();
+      productRow.slideUp(fadeTime, function () {
+        productRow.remove();
+        var activityId = $(removeButton).attr("activity_id");
+        if (activityId) {
+          recalculateCart();
+          $.ajax({
+            type: "POST",
+            url: "/create_booking",
+            data: { activity_id: activityId, quantity: 0 },
+            dataType: "json",
+            cache: false,
+            beforeSend: function () {
+              // Code
+              if ($('.product').length == 0) {
+                $(".cart_count").html("<span>0</span>");
+                $("#proceedToCheckoutBtn, #cartPay").remove();
+              }
+            },
+          }).done(function (data) {
+            console.log("Success");
+          });
+        }
+      });
+    }
+
+    var checkExpiredBookingDate = function (event, bookingExpired, checkoutUrl) {
+      if (bookingExpired == 1) {
+        event.preventDefault();
+        Swal.fire({
+          title: 'Needs rescheduling',
+          text: "Your activity schedule date time has expired. Please reschedule to book now.",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = checkoutUrl;
+          } else {
+            event.preventDefault();
+          }
+        })
+      } else {
+        window.location.href = checkoutUrl;
+      }
+    }
+
+    // Show Pay with Paypal Button IF
+    // Amount should be greater than 0 and paymnet option should be PAYPAL
+    // if( cartAmount>0 && paymentOption=="PAYPAL" ){
+    //   // Checkout Paypal
+    //   // Render the PayPal button into #paypal-button-container
+    //   paypal.Button.render({
+
+    //     env: 'production', // Or 'sandbox'
+    //     style: {
+    //         color:  'blue',
+    //         shape:  'pill',
+    //         label:  'pay',
+    //         height: 40
+    //     },
+
+    //     // Set up the payment:
+
+    //     // 1. Add a payment callback
+
+    //     payment: function(data, actions) {
+
+    //       // 2. Make a request to your server
+
+    //       return actions.request.post('/create-payment/', { cart_total: $("#cartTotal").val() })
+
+    //         .then(function(res) {
+
+    //           // 3. Return res.id from the response
+
+    //           return res.id;
+
+    //         });
+
+    //     },
+
+    //     // Execute the payment:
+
+    //     // 1. Add an onAuthorize callback
+
+    //     onAuthorize: function(data, actions) {
+
+    //       // 2. Make a request to your server
+
+    //       return actions.request.post('/execute-payment/', {
+
+    //         paymentID: data.paymentID,
+
+    //         payerID:   data.payerID,
+
+    //         totalAmount: $("#cartTotal").val(),
+    //         subTotal: $("#cartSubTotal").val(),
+    //         taxTotal: $("#cartTax").val(),
+    //         discountPrice: $("#discountAmount").val()
+
+    //       })
+
+    //       .then(function(res) {
+
+    //         // 3. Show the buyer a confirmation message.
+    //         if(!res.error){
+    //           Swal.fire(
+    //             'Good job!',
+    //             'You have made payment succesfully with Paypal. Please wait, we are redirecting you to order history page.',
+    //             'success'
+    //           );
+    //           setTimeout(' window.location.href = "/customer/order-history"; ', 2000);
+    //         }else{
+    //           Swal.fire(
+    //             'Error!',
+    //             'Something went wrong, please try again',
+    //             'error'
+    //           );
+    //         }
+
+    //       });
+
+    //     }
+
+    //   }, '#paypal-button');
+    // }
+
+    $(document).ready(function () {
+      // Handle the button click event
+      $('#payment-button').on('click', function (e) {
+        window.location.href = '/checkout';
+        // Prevent the default button behavior
+        // var cartTotal = $("#cartTotal").val();
+        // var cartSubTotal = parseFloat($('#cart-subtotal').text());
+        // $.ajax({
+        //   type: "POST",
+        //     url: "/newPayment",
+        //     data: { price: cartTotal, cartSubTotal: cartSubTotal },
+        //     dataType: "json",
+        //     cache: false,
+        //     beforeSend: function() {
+
+        //     },
+        //   }).done(function (data) {
+
+        //       console.log("Success");
+        //       if(data.success){
+        //         let paymentURL = data.PAYMENT_INITIATED_URL;
+        //         window.location.href=paymentURL;
+        //       }else{
+        //         Swal.fire(
+        //           'Error!',
+        //           'Something went wrong, please try again',
+        //           'error'
+        //         );
+        //       }
+
+        //   });
+      });
+    })
+  </script>
+</div>

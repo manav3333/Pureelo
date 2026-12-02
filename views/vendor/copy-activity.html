@@ -1,0 +1,1171 @@
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <style>
+      .select2-container .select2-search--inline .select2-search__field {        
+        width: 100% !important;
+      }
+    </style>
+    <main class="profile_page">
+      <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <nav aria-label="breadcrumb " class="zg-banner-text">
+            <ol class="breadcrumb pl-0 mb-0 d-flex justify-content-center">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item"><a href="/host/activity-list">My Activities</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Copy Activity</li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+      <div class="container rounded">
+        <div class="row d-flex justify-content-center">
+          <form role="form" name="editActivity" method="POST" id="editActivity" action="/host/copyActivity" enctype="multipart/form-data" autocomplete="off" class="no-padding mb-5">
+            <input type="hidden" name="activity_id" id="activity_id" value="#{root.activity_detail._id}" />
+            <input type="hidden" name="user_id" id="user_id" value="#{root.activity_detail.user_id}" />
+            <input type="hidden" name="image" id="image" value="#{root.activity_detail.image}" />
+            <input type="hidden" name="downloadableFile" id="downloadableFile" value="#{root.activity_detail.downloadableFile}" />
+            <div  class="row d-flex justify-content-center">
+              <div class="col-md-4 border-right bg-white">
+                <div class="d-flex flex-column align-items-center text-center p-3 py-5">
+                  <div class="mt-2 mb-2">
+                    <div class="image-area mt-4">
+                      <span data-if="!root.activity_detail.image" data-extract>
+                        <img id="imageResult" src="#" alt="" class="img-fluid rounded shadow-sm mx-auto d-block">
+                      </span>
+                      <span data-if="root.activity_detail.image">
+                        <img id="imageResult" src="#{'/uploads/activity/'+root.activity_detail.image}" alt="Activity Image" class="img-fluid rounded shadow-sm mx-auto d-block">
+                      </span>
+                    </div>
+                    <div class="input-group mb-1 px-2 py-2 rounded-pill bg-white shadow-sm border">
+                      <input type="file" name="image" id="upload" onchange="readURL(this);" class="form-control border-0" accept="image/*">
+                      <label id="upload-label" for="upload" class="font-weight-light text-muted">Activity Image</label>
+                      <div class="input-group-append">
+                        <label for="upload" class="btn btn-light m-0 rounded-pill px-4"> <i class="fa fa-cloud-upload mr-2 text-muted"></i><small class="text-uppercase font-weight-bold text-muted">Choose file</small></label>
+                      </div>
+                    </div>
+                    <p class="text-center" style="font-size:12px;">The image uploaded will be rendered inside the box above</p>
+                    <p class="text-left" style="font-size:12px;font-weight:bold;">Note: For best results of the uploaded image recommended size 500X330 px.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-8  bg-white">
+                <div data-extract data-if="root.success_messages.length">
+                  <div class="col-sm-6 col-md-offset-3">
+                    <div class="alert alert-success successMSG text-center">
+                      <i class="fas fa-check-square"></i> #{root.success_messages}
+                    </div>
+                  </div>
+                </div>
+                <div data-extract data-if="root.error_messages.length">
+                  <div class="col-sm-6 col-md-offset-3">
+                    <div class="alert alert-danger errorMSG text-center">
+                      <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> #{root.error_messages}
+                    </div>
+                  </div>
+                </div>
+                <div class="p-3 py-5">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-right">Edit Activity</h4>
+                  </div>
+                  <div class="row mt-2">
+                    <div class="col-md-12"><label class="labels">Class / Activity Title <a href="#" data-toggle="tooltip" title="Activity Title is automatically generated based on Define Class/ Activity title Input"><i class="fa fa-question-circle"></i></a></label>
+                      <input disabled type="text" class="form-control" placeholder="Activity Title" value="#{root.activity_detail.name}" id="activityName" placeholder="Auto Fill">
+                      <input type="hidden" name="name" value="#{root.activity_detail.name}" id="activityHiddenName">
+                    </div>
+                  </div>
+                  <div class="row mt-2">
+                    <hr>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-12"><label class="labels"><b>Define Class/Activity Title Below</b></label>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="labels">Duration* <a href="javascript:void(0)" data-toggle="tooltip" title="Insert a leading number for unit for example: insert 12 for 12 Weeks"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="number" class="form-control" name="duration" id="duration" value="#{root.activity_detail.duration}" min="1">
+                    </div>
+                    <div class="col-md-2">
+                      <label class="labels">Unit* <a href="javascript:void(0)" data-toggle="tooltip" title="Select Unit from the dropdown for example: Minutes, Hours Weeks etc."><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control mr_0"  name="duration_type" id="duration_type">
+                        <option value="Minutes" data-attribute-selected="root.activity_detail.duration_type === 'Minutes'">Minutes</option>
+                        <option value="Hours" data-attribute-selected="root.activity_detail.duration_type === 'Hours'">Hours</option>
+                        <option value="Days" data-attribute-selected="root.activity_detail.duration_type === 'Days'">Days</option>
+                        <option value="Weeks" data-attribute-selected="root.activity_detail.duration_type === 'Weeks'">Weeks</option>
+                        <option value="Months" data-attribute-selected="root.activity_detail.duration_type === 'Months'">Months</option>
+                        <option value="Years" data-attribute-selected="root.activity_detail.duration_type === 'Years'">Years</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="labels">Type* <a href="#" data-toggle="tooltip" title="Select whether the Activity is Virtual (delivered online), In-person (delivered in a physical location) or Downloadable (delivered through a pre-recorded session)"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control" name="activity_type" id="activity_type">
+                        <option value="">Select Activity Type*</option>
+                        <option value="1" data-attribute-selected="root.activity_detail.activity_type === '1'">Virtual</option>
+                        <option value="2" data-attribute-selected="root.activity_detail.activity_type === '2'">In-Person</option>
+                        <option value="3" data-attribute-selected="root.activity_detail.activity_type === '3'">Downloadable</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4"><label class="labels">Activity Name* <a href="#" data-toggle="tooltip" title="Enter a short name (example: Yoga, One-on-One French for Beginners, Introductory self-defense, Small Group Activity – Clarinet (Level 1, 2 & 3)"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" class="form-control" name="short_name" id="short_name" value="#{root.activity_detail.short_name}" placeholder="Short Name">
+                    </div>
+                    <div class="col-md-3">
+                        <span data-if="root.activity_detail.start_date">       
+                          @{date = new Date(root.activity_detail.start_date)}
+                          @{start_date = date.getMonth() + 1 + '/' + date.getDate() + '/' + date.getFullYear()} 
+                        </span>
+                      <label class="labels">Date From* <a href="#" data-toggle="tooltip" title="Select start date for the Activity"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" id="start-date-picker-input" name="start_date" class="form-control" placeholder="Select Start Date" value="#{start_date}" />
+                    </div>
+                    <div class="col-md-3">
+                      @{end_date=''}
+                      <span data-if="root.activity_detail.end_date"> 
+                          @{edate = new Date(root.activity_detail.end_date)}
+                          @{end_date = edate.getMonth() + 1 + '/' + edate.getDate() + '/' + edate.getFullYear()} 
+                      </span>
+                      <label class="labels">Date To* <a href="#" data-toggle="tooltip" title="Select end date for the Activity, If the Activity is on-going without an end date, select a date which is a year out from the start date"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" id="end-date-picker-input" name="end_date" class="form-control" placeholder="Select End Date" value="#{end_date}" />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="labels">Age Group* <a href="#" data-toggle="tooltip" title="Please select an age group"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control" name="ageGroupType" id="ageGroupType">
+                        <option value="">Select One</option>
+                        <option value="age-or-older" data-attribute-selected="root.activity_detail.ageGroupType == 'age-or-older'">Age or Older</option>
+                        <option value="all-ages" data-attribute-selected="root.activity_detail.ageGroupType == 'all-ages'">All Ages</option>
+                        <option value="age-range" data-attribute-selected="root.activity_detail.ageGroupType == 'age-range'">Age Range</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3 age-range" style="@{(root.activity_detail.ageGroupType == 'age-range')?'':'display:none'}">
+                      <label class="labels">Age Range* <a href="#" data-toggle="tooltip" title="Please enter an age range"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="number" class="form-control half_input" name="ageFrom" id="ageFrom" placeholder="From" value="#{root.activity_detail.ageFrom}">
+                      <input type="number" class="form-control half_input mr_0" name="ageTo" id="ageTo" placeholder="To" value="#{root.activity_detail.ageTo}">
+                    </div>
+                    <div class="col-md-3 age-or-older" style="@{(root.activity_detail.ageGroupType == 'age-or-older')?'':'display:none'}">
+                      <label class="labels">Age or Older* <a href="#" data-toggle="tooltip" title="Please enter age"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" class="form-control half_input" name="ageGroup" id="ageGroup" placeholder="Age" value="#{root.activity_detail.ageGroup}">
+                    </div>
+                  </div>
+                  <div class="row mt-3">
+                    <hr>
+                  </div>
+                  <div class="row mt-2">
+                    <div class="col-md-3">
+                      <label class="labels">Activity Category* <a href="javascript:void(0)" data-toggle="tooltip" title="Please select activity category"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control select2" id="activity_category" name="activity_category" data-for="value, key in root.classCategoryList">
+                        <option value="#{value._id}">#{value.name}</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="labels">Sub Category* <a href="javascript:void(0)" data-toggle="tooltip" title="You can choose multiple sub category"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control select2" id="activity_subcategory" name="activity_subcategory" data-for="value, key in root.subCategoryList" multiple="multiple" data-placeholder="Select Sub Category">
+                        <option value="#{value._id}">#{value.name}</option>
+                      </select>                      
+                    </div>
+                    <div class="col-md-3"><label class="labels">Amount <a href="#" data-toggle="tooltip" title="Please enter activity amount"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" class="form-control" placeholder="Amount"  name="amount" id="amount" value="#{root.activity_detail.amount}" />
+                    </div>
+                    <div class="col-md-3"><label class="labels">Format <a href="#" data-toggle="tooltip" title="Select a format for the activity. One-on-One (if this is an ongoing One-on-One session, then select Ongoing) One –time Activity Ongoing Activity – Example: Weekly Yoga"><i class="fa fa-question-circle"></i></a></label>
+                        <select class="myticket-select-radius form-control" name="format" id="activityFormat">
+                           <option value="">Select Format</option>
+                           <option data-attribute-selected="root.activity_detail.format == 'OOO'" value="OOO">One-on-One</option>
+                           <option data-attribute-selected="root.activity_detail.format == 'OTC'" value="OTC">One-time activity</option>
+                           <option data-attribute-selected="root.activity_detail.format == 'OC'" value="OC">Ongoing activity</option>
+                        </select>
+                    </div>
+                    <div class="clearfix mt-3"></div>
+                    <div class="col-md-3"><label class="labels">Activity Type <a href="#" data-toggle="tooltip" title="Simple Activity – Choose this option if your activity is simple. Subscription Activity – Choose this option if you require customers to pay subscription (Example: Monthly Subscription fees) Recuring Activity – Choose this option if your activity is recurring (Example: Yoga session that is conducted every week on Mondays from 8am to 9am )"><i class="fa fa-question-circle"></i></a></label>
+                        <select class="myticket-select-radius form-control" name="activity_nature" id="activity_nature">
+                           <option value="">Select Type</option>
+                           <option value="1" data-attribute-selected="root.activity_detail.activity_nature == '1'">Simple</option>
+                           <option value="2" data-attribute-selected="root.activity_detail.activity_nature == '2'">Subscription</option>
+                           <option value="3" data-attribute-selected="root.activity_detail.activity_nature == '3'">Recurring</option>                           
+                        </select>
+                    </div>
+                    <div class="col-md-3"><label class="labels">Split Payment by <a href="#" data-toggle="tooltip" title="If you allow your customers to spilt payments (Example: Certification course that cost $2000 and you want to offer the option of customers paying it in two equal payments over two months, then you will select “Monthly”)"><i class="fa fa-question-circle"></i></a></label>
+                        <select class="myticket-select-radius form-control" name="splitPayCycle" id="splitPayCycle">
+                           <option value="">Split By</option>
+                           <option value="WEEKLY" data-attribute-selected="root.activity_detail.splitPayCycle == 'WEEKLY'">Weekly</option>
+                           <option value="MONTHLY" data-attribute-selected="root.activity_detail.splitPayCycle == 'MONTHLY'">Monthly</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3"><label class="labels">Split Payment <a href="#" data-toggle="tooltip" title="If you allow your customers to spilt payments (Example: Certification course that cost $2000 and you want to offer the option of customers paying it in two equal payments over two months, then you will select “Into 2”)"><i class="fa fa-question-circle"></i></a></label>
+                        <select class="myticket-select-radius form-control" name="splitPayFrequency" id="splitPayFrequency">
+                           <option value="">Split Payment</option>
+                           <option value="2" data-attribute-selected="root.activity_detail.splitPayFrequency == 2">Into 2</option>
+                           <option value="3" data-attribute-selected="root.activity_detail.splitPayFrequency == 3">Into 3</option>
+                           <option value="4" data-attribute-selected="root.activity_detail.splitPayFrequency == 4">Into 4</option>
+                           <option value="5" data-attribute-selected="root.activity_detail.splitPayFrequency == 5">Into 5</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="input-title width40" for="label">Accept Pro Rate Pay</label>
+                      <div class="per-slide width40">
+                        <label class="switch">
+                            <input type="checkbox" name="acceptProRate" value="1" id="acceptProRate" />
+                            <span class="slider round"></span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <label class="labels">Description <a href="#" data-toggle="tooltip" title="Please enter description"><i class="fa fa-question-circle"></i></a></label>
+                      <textarea id="description" name="description" cols="40" rows="4" class="form-control">#{root.activity_detail.description}</textarea>
+                    </div>
+                  </div>
+                  <div class="row mt-2">
+                    <hr>
+                  </div>
+                  <div class="row mt-2">
+                    <div class="col-md-12"><label class="labels"><b>Activity Start/End Date Time</b></label>
+                    </div>
+                    <div class="col-md-2"><label class="labels">Date From <a href="#" data-toggle="tooltip" title="Select start date for the Activity"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" id="asdp" name="activity_start_date" class="form-control" placeholder="Select Start Date" value="#{start_date}" />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="labels">Time <a href="#" data-toggle="tooltip" title="Please enter Activity Start Time"><i class="fa fa-question-circle"></i></a></label>
+                      <div class="controls" style="position: relative">
+                        <input type="text" id="start-time-picker-input" name="start_time" class="form-control" placeholder="Select Time" value="#{root.activity_detail.start_time}" />
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="labels">Date To <a href="#" data-toggle="tooltip" title="Select end date for the Activity, If the Activity is on-going without an end date, select a date which is a year out from the start date"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" id="aedp" name="activity_end_date" class="form-control" placeholder="Select End Date" value="#{end_date}" />
+                    </div>
+                    <div class="col-md-2 activity-time-picker">
+                      <label class="labels">Time <a href="#" data-toggle="tooltip" title="Please enter activity end time"><i class="fa fa-question-circle"></i></a></label>
+                      <div class="controls" style="position: relative">
+                        <input type="text" id="end-time-picker-input" name="end_time" class="form-control" placeholder="End Time" value="#{root.activity_detail.end_time}" />
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="labels">Duration <a href="#" data-toggle="tooltip" title="Please add duration of the activity in Minutes"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" class="form-control" placeholder="XXX Mins"  name="schedule_length" id="schedule_length" value="#{root.activity_detail.schedule_length}" />                      
+                    </div>
+                    <div class="col-md-2">
+                      <label class="labels">Timezone <a href="#" data-toggle="tooltip" title="Please choose activity timezone"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control" name="timezone" id="timezone">
+                        <option value="">Timezone</option>
+                        <option value="-8.0" data-attribute-selected="root.activity_detail.timezone == '-8.0'">PST</option>
+                        <option value="-7.0" data-attribute-selected="root.activity_detail.timezone == '-7.0'">MST</option>
+                        <option value="-6.0" data-attribute-selected="root.activity_detail.timezone == '-6.0'">CST</option>
+                        <option value="-5.0" data-attribute-selected="root.activity_detail.timezone == '-5.0'">EST</option>
+                      </select>
+                    </div>
+                    <div class="clearfix mb-3"></div>
+                    <div class="col-md-2">
+                      <div class=""><label class="input-title width40" for="label">Recurring <a href="#" data-toggle="tooltip" title="Select whether the activity is recurring. Example: Weekly yoga activity offered every Tuesday from 8am to 9am."><i class="fa fa-question-circle"></i></a></label></div>
+                      <div class="">
+                        <div class="form-check ">
+                          <input class="form-check-input mb-0" type="radio" name="recurrence" id="inlineRadio1" value="DAILY">
+                          <label class="form-check-label" for="inlineRadio1">Daily</label>
+                        </div>
+                        <div class="form-check ">
+                          <input class="form-check-input mb-0" type="radio" name="recurrence" id="inlineRadio2" value="WEEKLY">
+                          <label class="form-check-label" for="inlineRadio2">Weekly</label>
+                        </div>
+                        <div class="form-check ">
+                          <input class="form-check-input mb-0" type="radio" name="recurrence" id="inlineRadio3" value="MONTHLY">
+                          <label class="form-check-label" for="inlineRadio3">Monthly</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input mb-0" type="radio" name="recurrence" id="inlineRadio4" value="YEARLY">
+                          <label class="form-check-label" for="inlineRadio4">Yearly</label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="input-title width40" for="label">Recur Every <input type="number" style="display:inline-block; width:70px; height:30px;" class="recurringNumber" name="recurringFrequency" value="#{root.activity_detail.recurringFrequency}" /> <span id="recurringUnit">Week(s)</span>
+                    </label>
+                    </div>
+                     <div class="col-md-6">
+                      <label class="input-title width40" for="label">Week Days <a href="#" data-toggle="tooltip" title="Please select week days for activity"><i class="fa fa-question-circle"></i></a></label>
+                      <div class="weekDays-selector">
+                        <input type="checkbox" name="weekday[]" value="Monday" id="weekday-mon" class="weekday" />
+                        <label for="weekday-mon">M</label>
+                        <input type="checkbox" name="weekday[]" value="Tuesday" id="weekday-tue" class="weekday" />
+                        <label for="weekday-tue">T</label>
+                        <input type="checkbox" name="weekday[]" value="Wednesday" id="weekday-wed" class="weekday" />
+                        <label for="weekday-wed">W</label>
+                        <input type="checkbox" name="weekday[]" value="Thursday" id="weekday-thu" class="weekday" />
+                        <label for="weekday-thu">T</label>
+                        <input type="checkbox" name="weekday[]" value="Friday" id="weekday-fri" class="weekday" />
+                        <label for="weekday-fri">F</label>
+                        <input type="checkbox" name="weekday[]" value="Saturday" id="weekday-sat" class="weekday" />
+                        <label for="weekday-sat">S</label>
+                        <input type="checkbox" name="weekday[]" value="Sunday" id="weekday-sun" class="weekday" />
+                        <label for="weekday-sun">S</label>
+                      </div>
+                    </div>
+                    <div class="clearfix mb-3"></div>
+                    <div class="subscriptionDiv row no-padding" style="@{(root.activity_detail.activity_nature == 2)?'':'display:none'}">
+                      <div class="col-md-4">
+                        <label class="labels">Subscription Price* <a href="javascript:void(0)" data-toggle="tooltip" title=""><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" class="form-control" name="subscription_price" id="subscription_price" value="#{root.activity_detail.subscription_price}" placeholder="0.00" />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="labels">Subscription Interval* <a href="javascript:void(0)" data-toggle="tooltip" title=""><i class="fa fa-question-circle"></i></a></label>
+                        <select class="form-control mr_0" name="subscription_period_interval" id="subscription_period_interval">
+                          <option value="1" data-attribute-selected="root.activity_detail.subscription_period_interval === 1">Every</option>
+                          <option value="2" data-attribute-selected="root.activity_detail.subscription_period_interval === 2">Every 2nd</option>
+                          <option value="3" data-attribute-selected="root.activity_detail.subscription_period_interval === 3">Every 3rd</option>
+                          <option value="4" data-attribute-selected="root.activity_detail.subscription_period_interval === 4">Every 4th</option>
+                          <option value="5" data-attribute-selected="root.activity_detail.subscription_period_interval === 5">Every 5th</option>
+                          <option value="6" data-attribute-selected="root.activity_detail.subscription_period_interval === 6">Every 6th</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="labels">Subscription Period* <a href="#" data-toggle="tooltip" title=""><i class="fa fa-question-circle"></i></a></label>
+                        <select class="form-control" name="subscription_period" id="subscription_period">
+                          <option value="DAY" data-attribute-selected="root.activity_detail.subscription_period === 'DAY'">Day</option>
+                          <option value="WEEK" data-attribute-selected="root.activity_detail.subscription_period === 'WEEK'">Week</option>
+                          <option value="MONTH" data-attribute-selected="root.activity_detail.subscription_period === 'MONTH'">Month</option>
+                          <option value="YEAR" data-attribute-selected="root.activity_detail.subscription_period === 'YEAR'">Year</option>
+                        </select>
+                      </div>
+                    </div>
+                      <div class="clearfix mb-2"></div>
+                      <div class="col-md-2">
+                        <label class="input-title width40" for="label">Holidays</label>
+                        <div class="per-slide width40">
+                          <label class="switch">
+                              <input type="checkbox" name="isHoliday" value="1" id="isHoliday" />
+                              <span class="slider round"></span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="labels">Select Holidays <a href="#" data-toggle="tooltip" title="Please make sure “Holidays Toggle” on the left is turned on and then select the targeted holiday(s) (Example: An activity offered for Valentine’s day; you will select “Valentine’s day” from the drop-down menu). You can select as many holidays as you wish."><i class="fa fa-question-circle"></i></a></label>
+                        <select class="form-control select2" name="holidayName" id="holidayName" multiple="multiple">
+                          <option value="">Select Holidays</option>
+                          <option value="Christmas">Christmas</option>
+                          <option value="Columbus Day">Columbus Day</option>
+                          <option value="Easter">Easter</option>
+                          <option value="Fathers Day">Father’s Day</option>
+                          <option value="Halloween">Halloween</option>
+                          <option value="Hanukkah">Hanukkah</option>
+                          <option value="Independence Day">Independence Day</option>
+                          <option value="Juneteenth">Juneteenth</option>
+                          <option value="Labor Day">Labor Day</option>
+                          <option value="Martin Luther King">Martin Luther King, Jr. Day</option>
+                          <option value="Memorial Day">Memorial Day</option>
+                          <option value="Mothers Day">Mother’s Day</option>
+                          <option value="New Years Day">New Year’s Day</option>
+                          <option value="Presidents Day">Presidents Day</option>
+                          <option value="Saint Patricks Day">Saint Patrick’s Day</option>
+                          <option value="Thanksgiving">Thanksgiving</option>
+                          <option value="Valentines Day">Valentine’s Day</option>
+                          <option value="Veterans Day">Veterans Day</option>
+                        </select>
+                      </div>
+                      <div class="col-md-2">
+                        <label class="input-title width40" for="label">Occasions</label>
+                        <div class="per-slide width40">
+                          <label class="switch">
+                              <input type="checkbox" name="isOccasion" value="1" id="isOccasion" />
+                              <span class="slider round"></span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="labels">Select Occasion <a href="#" data-toggle="tooltip" title="Please make sure “Occasions Toggle” on the left is turned on and then select the targeted Occasion(s) (Example: An activity offered for Birthday; you will select “Birthday” from the drop-down menu). You can select as many Occasions as you wish."><i class="fa fa-question-circle"></i></a></label>
+                        <select class="form-control select2" name="occasionName" id="occasionName" multiple="multiple">
+                            <option value="Anniversary">Anniversary</option>
+                            <option value="Baby">Baby</option>
+                            <option value="Birthday">Birthday</option>
+                            <option value="Graduation">Graduation</option>
+                            <option value="Thank You">Thank You</option>
+                            <option value="Wedding">Wedding</option>
+                            <option value="Gift Ideas for Him">Gift Ideas for Him</option>
+                            <option value="Gift Ideas for Her">Gift Ideas for Her</option>
+                        </select>
+                      </div>
+                    <div class="col-md-12">
+                      <label class="labels">Schedule Details: <a href="#" data-toggle="tooltip" title="Please enter schedule details"><i class="fa fa-question-circle"></i></a></label>
+                      <textarea id="detailedSchedule" name="schedule" cols="40" rows="4" class="form-control">#{root.activity_detail.schedule}</textarea>
+                    </div>
+                  </div>
+                  <div class="row mt-2">
+                    <hr>
+                  </div>
+                  <div class="row mt-2">
+                    <div class="col-md-12"><label class="labels"><b>Location Details</b></label>
+                    </div>
+                    <div id="addressDiv" class="row" style="@{(root.activity_detail.activity_type == 1 || root.activity_detail.activity_type == 2)?'':'display:none'}">
+                      <div class="col-md-4"><label class="labels">Address <a href="#" data-toggle="tooltip" title="Please enter address"><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" name="address" id="address" class="form-control" placeholder="Address" value="#{root.activity_detail.address}" />
+                      </div>
+                      <div class="col-md-3"><label class="labels">City <a href="#" data-toggle="tooltip" title="Please enter city"><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" name="city" id="city" class="form-control" placeholder="City" value="#{root.activity_detail.city}" />
+                      </div>
+                      <div class="col-md-2"><label class="labels">State <a href="#" data-toggle="tooltip" title="Please enter the state"><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" name="state" id="state" class="form-control" placeholder="State" value="#{root.activity_detail.state}" />
+                      </div>
+                      <div class="col-md-3"><label class="labels">Zip <a href="#" data-toggle="tooltip" title="Please enter zip"><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" name="zip" id="zip" class="form-control" placeholder="Zip" value="#{root.activity_detail.zip}" />
+                      </div>
+                    </div>
+                    <div id="downloadURLDiv" class="row">
+                        <div class="col-md-6">
+                          <label class="labels">URL <a href="#" data-toggle="tooltip" title="You can add link to a downloadable file or link to your meeting ID (e.g: Zoom meeting link). Once a customer purchase an activity, the link will be sent to them in the purchase confirmation email."><i class="fa fa-question-circle"></i></a></label>
+                          <input type="text" name="downloadableURL" id="downloadableURL" class="form-control" placeholder="Downloadable URL" value="#{root.activity_detail.downloadableURL}"/>
+                        </div>
+                        <div class="col-md-6">
+                          <label class="labels">Upload Waiver Form <a href="#" data-toggle="tooltip" title="You can add a downloadable file (e.g: Waiver form or Art Supply List etc.). Once a customer purchase an activity, the file will be sent to them in the purchase confirmation email."><i class="fa fa-question-circle"></i></a></label>
+                          <input type="file" name="downloadableFile" id="downloadableFile" class="form-control" placeholder="Upload Waiver Form" />
+                          <span data-if="root.activity_detail.downloadableFile" style="display:inline-block">
+                            @{input = root.activity_detail.downloadableFile}
+                            @{[pluginName, fileExtension] = input.split(/\.(?=[^\.]+$)/) }
+                            @{ re = /(\jpg|\jpeg|\bmp|\gif|\png)$/i }
+                            <span data-extract data-if="re.test(fileExtension)">
+                              Download File/Form Document
+                              <img id="imageResult" style="width:150px;" src="#{'/uploads/activity/'+root.activity_detail.downloadableFile}" alt="Activity Image" class="img-fluid rounded shadow-sm mx-auto d-block">
+                            </span>
+                            <span data-extract data-if="!re.test(fileExtension)">
+                              Download File/Form Document
+                              <a target="_blank" download="#{'/uploads/activity/'+root.activity_detail.downloadableFile}" href="#{'/uploads/activity/'+root.activity_detail.downloadableFile}"><img id="imageResult" style="width:50px;" src="/images/download.png" alt="Download" class="img-fluid rounded shadow-sm mx-auto d-block"></a>
+                            </span>
+                          </span>
+                        </div>
+                    </div>
+                  </div>
+                  <div class="row mt-2">
+                    <hr>
+                  </div>
+                  <div class="row mt-2">
+                    <div class="col-md-12">
+                      <label class="labels"><b>Shipping/Pickup </b><a href="#" data-toggle="tooltip" title="If you need to ship the products to customer OR need customer to pick up the product please check the appropriate checkbox's"><i class="fa fa-question-circle"></i></a></label>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="input-title width40" for="label">This activity requires shipping</label>
+                      <div class="per-slide width40">
+                        <label class="switch">
+                            <input type="checkbox" name="isShipping" value="1" id="isShipping" class="ship-pickup">
+                            <span class="slider round"></span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="input-title width40" for="label">This activity can be pickedup</label>
+                      <div class="per-slide width40">
+                        <label class="switch">
+                            <input type="checkbox" name="isPickedUp" value="1" id="isPickedUp" class="ship-pickup">
+                            <span class="slider round"></span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="labels">Shipping Cost</label>
+                      <input type="text" name="shipping_amount" id="shipping_amount" class="form-control" placeholder="0.00" value="#{root.activity_detail.shipping_amount}"/>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="labels">Handling Cost</label>
+                      <input type="text" name="handling_amount" id="handling_amount" class="form-control" placeholder="0.00" value="#{root.activity_detail.shipping_amount}" />
+                    </div>
+                  </div>
+                  <div class="row mt-2">
+                    <hr>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <label class="labels">Requirements / Pre-Requisite <a href="#" data-toggle="tooltip" title="Please enter Requirements"><i class="fa fa-question-circle"></i></a></label>
+                      <textarea id="requirements" name="requirements" cols="40" rows="4" class="form-control">#{root.activity_detail.requirements}</textarea>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="labels">Refund Policy <a href="#" data-toggle="tooltip" title="Please enter Refund policy"><i class="fa fa-question-circle"></i></a></label>
+                      <textarea id="refundPolicy" name="refund_policy" cols="40" rows="4" class="form-control">#{root.activity_detail.refund_policy}</textarea>
+                    </div>
+                    <!--div class="col-md-12 mt-3">
+                      <label class="labels">How it Works <a href="#" data-toggle="tooltip" title="Please select one option from the choices below.This is intended to drive clarity on next steps after a purchase is completed."><i class="fa fa-question-circle"></i></a></label>
+                      <textarea id="howItWorksTextarea" cols="40" rows="4" class="form-control" disabled>#{root.activity_detail.how_it_works}</textarea-->
+                      <input type="hidden" name="how_it_works" id="howItWorks" value="#{root.activity_detail.how_it_works}" />                      
+                    <!--/div-->
+                    <div class="col-md-12 mt-3">
+                      <label class="labels">How it Works <a href="#" data-toggle="tooltip" title="Please select one option from the choices below.This is intended to drive clarity on next steps after a purchase is completed."><i class="fa fa-question-circle"></i></a></label>
+                      <div class="howItWorksDivForVirtual" style="@{(root.activity_detail.activity_type == '1' || root.activity_detail.activity_type == '2')?'':'display:none'}">
+                        <div class="form-check mb-3 mt-2">
+                          <input class="form-check-input" type="radio" name="howItWorksForVirtual" id="exampleRadios1" value="add_to_cart">
+                          <label class="form-check-label" for="exampleRadios1">
+                            Click “Add to Cart” and follow the prompt to complete your transaction. After the purchase, you will receive a purchase confirmation and an email invitation to discuss and lock in your time slot.
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="howItWorksForVirtual" id="exampleRadios2" value="book_now">
+                          <label class="form-check-label" for="exampleRadios2">
+                            Select Date and time, then Click “BOOK NOW” and follow the prompts to pay. After the purchase, you will receive a purchase confirmation.
+                          </label>
+                        </div>
+                      </div>
+                      <div class="howItWorksDivForDownloadable" style="@{(root.activity_detail.activity_type == '3')?'':'display:none'}">
+                        <div class="form-check mb-3 mt-2">
+                          <input class="form-check-input" type="radio" name="howItWorksForDownloadable" id="exampleRadios3" value="add_to_cart" checked>
+                          <label class="form-check-label" for="exampleRadios3">
+                            Click “Add to Cart” and follow the prompt to complete your transaction. After the purchase, you will receive a purchase confirmation and an email with access information for downloadable product.
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-5 text-center">
+                    <button class="btn btn-primary profile-button" type="submit" id="update-profile-btn">Update Activity</button>
+                    <a href="/host/activity-list" class="btn btn-danger" type="submit" id="cancel-profile-btn">Cancel</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+  <section data-fragment="post_js_files">
+
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-datepicker/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css">
+    <!-- ================== PAGE LEVEL VENDOR SCRIPTS ==================-->
+    <script src="/assets/vendor/moment/min/moment.min.js"></script>
+    <script src="/assets/vendor/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="https://cdn.tiny.cloud/1/742ev6wrmu4s473kc8v0tlc58lp3topp7lfaapfnhvsaaczy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="/vendor/sweetalert2/dist/sweetalert2@10.js"></script>
+  </section>
+  <script data-fragment="post_js" data-extract>
+    var selected_values3 = `!{JSON.stringify(root.activity_detail.activity_category)}`
+    var data3 = JSON.parse(selected_values3) || [];
+
+    var selectedWeekDays = `!{JSON.stringify(root.activity_detail.weekday)}`;
+    var selectedWeekDays = JSON.parse(selectedWeekDays) || [];
+
+   console.log("selectedWeekDays", selectedWeekDays)
+
+   $("input[name='weekday[]']").each(function(){
+      var checkedVal = $(this).val();
+      if(selectedWeekDays.indexOf(checkedVal)!== -1)
+        $(this).prop("checked", true);
+   })
+
+    console.log("data3", data3)
+    data3.forEach(function(element, i){
+        $("#activity_category").find('option[value="' + element + '"]').prop('selected', true);
+    })
+
+    // Select Sub Category
+    var activity_subcategory = `!{JSON.stringify(root.activity_detail.activity_subcategory)}`
+
+    var activitySubcategoryArray = JSON.parse(activity_subcategory) || [];
+    console.log("activitySubcategoryArray", activitySubcategoryArray)
+    activitySubcategoryArray.forEach(function(element, i){
+        $("#activity_subcategory").find('option[value="' + element + '"]').prop('selected', true);
+    })
+
+    var isRecurringChecked = '!{root.activity_detail.recurring}'
+    if(isRecurringChecked == "true") $("#recurring").prop('checked', true);
+
+    var isShippingChecked = '!{root.activity_detail.isShipping}'
+    if(isShippingChecked == "true") $("#isShipping").prop('checked', true);
+
+    var isPickedUpChecked = '!{root.activity_detail.isPickedUp}'
+    if(isPickedUpChecked == "true") $("#isPickedUp").prop('checked', true);
+
+    var isacceptProRate = '!{root.activity_detail.acceptProRate}'
+    if(isacceptProRate == "true") $("#acceptProRate").prop('checked', true);
+
+    var isHolidaySelected = '!{root.activity_detail.isHoliday}'
+    if(isHolidaySelected == "true") $("#isHoliday").prop('checked', true);
+
+    var isOccasionSelected = '!{root.activity_detail.isOccasion}'
+    if(isOccasionSelected == "true") $("#isOccasion").prop('checked', true);
+
+    var holidayNames = `!{JSON.stringify(root.activity_detail.holidayName)}`
+    var holidaysSelected = JSON.parse(holidayNames) || [];
+    console.log("holidaysSelected", holidaysSelected)
+    holidaysSelected.forEach(function(element, i){
+        $("#holidayName").find('option[value="' + element + '"]').prop('selected', true);
+    })
+
+    var occasionNames = `!{JSON.stringify(root.activity_detail.occasionName)}`
+    var occasionSelected = JSON.parse(occasionNames) || [];
+    console.log("occasionSelected", occasionSelected)
+    occasionSelected.forEach(function(element, i){
+        $("#occasionName").find('option[value="' + element + '"]').prop('selected', true);
+    })
+
+    // Recurring Activities
+    var recurrencePeriod = '!{root.activity_detail.recurrence}';    
+    $("input[name='recurrence']").each(function(){
+      var checkedVal = $(this).val();
+      if(recurrencePeriod.trim() === checkedVal)
+        $(this).prop("checked", true);
+    })
+
+    //Initialize Select2 Elements
+    $(".select2").select2({theme:"classic"});
+
+    $("#occasionName").select2({
+      // theme: "classic",
+      placeholder: "Select Occasion"
+    });
+
+    $("#holidayName").select2({
+      // theme: "classic",
+      placeholder: "Select Holidays"
+    });
+
+    var howItWorksForOnline = `!{root.settings.howItWorksForOnline}`
+    var howItWorksForInPerson = `!{root.settings.howItWorksForInPerson}`
+    var howItWorksForDownloadable =  `!{root.settings.howItWorksForDownloadable}`
+    var howItWorksForSubscription = `!{root.settings.howItWorksForSubscription}`
+
+    function initMCEexact(e){
+      tinymce.init({
+        selector: e,
+        menubar: false,
+        branding: false,
+        plugins: [
+          'anchor autolink',
+          'link',
+        ],
+        toolbar: 'formatselect | undo redo | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | outdent indent |  numlist bullist checklist | link anchor | a11ycheck ltr rtl',
+        content_css: "/assets/css/mycontent.css",
+        // content_style: "body { color: #444444; font-size: 1rem; font-family: 'Montserrat', sans-serif; }",
+      });
+    }
+
+    // Description
+    initMCEexact("textarea#description");
+    // detailedSchedule
+    initMCEexact("textarea#detailedSchedule");
+    // Requirements
+    initMCEexact("textarea#requirements");
+    // Refund Policy
+    initMCEexact("textarea#refundPolicy");
+
+    var demoBaseConfig = {
+      selector: 'textarea#howItWorksTextarea',
+      branding: false,
+      width: 850,
+      height: 400,
+      resize: false,
+      autosave_ask_before_unload: false,
+      powerpaste_allow_local_images: true,
+      readonly : 1,
+      templates: [
+        
+      ],
+      toolbar:
+        'insertfile a11ycheck undo redo | bold italic | forecolor backcolor | template codesample | alignleft aligncenter alignright alignjustify | bullist numlist | link image tinydrive',
+      spellchecker_dialog: true,
+      spellchecker_ignore_list: ['Ephox', 'Moxiecode'],
+      tinydrive_token_provider: function (success, failure) {
+        success({ token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJqb2huZG9lIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.Ks_BdfH4CWilyzLNk8S2gDARFhuxIauLa8PwhdEQhEo' });
+      },
+      content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
+    };
+
+    tinymce.init(demoBaseConfig);
+
+    $(function () {
+      $('#start-time-picker-input, #end-time-picker-input').datetimepicker({
+        format: 'hh:mm A',
+      });
+    });
+
+    $(document).ready(function() {
+
+      // Tooltip
+      $('[data-toggle="tooltip"]').tooltip();
+
+      // City, State, Zip should be disabled in case of Online
+
+      var activityType = !{JSON.stringify(root.activity_detail.activity_type)}
+      var how_it_works_options = `!{root.activity_detail.how_it_works_options}`
+      if(activityType.trim() == 1){
+        $("#city").attr('disabled','disabled').val('');
+        $("#state").attr('disabled','disabled').val('');
+        $("#zip").attr('disabled','disabled').val('');
+      }
+      if(activityType.trim() == 1 || activityType.trim() == 2){
+        $("input[name=howItWorksForVirtual][value='"+how_it_works_options+"']").prop("checked",true);
+      }else{
+        $("input[name=howItWorksForDownloadable][value='"+how_it_works_options+"']").prop("checked",true);
+      }
+      // set default dates
+      var start = new Date();
+      // set end date to max one year period:
+      var end = new Date(new Date().setYear(start.getFullYear()+1));
+    
+      $('#start-date-picker-input').datepicker({
+          startDate : start,
+          endDate   : end,
+          format: 'mm/dd/yyyy',
+          todayBtn: "linked",
+          clearBtn: true,
+          autoclose: true,
+          todayHighlight: true,
+          orientation: "bottom",
+      // update "toDate" defaults whenever "fromDate" changes
+      }).on('changeDate', function(){
+          // set the "toDate" start to not be later than "fromDate" ends:
+          $('#end-date-picker-input').datepicker('setStartDate', new Date($(this).val()));
+          createActivityName();
+          $('#asdp').val($(this).val());
+      }); 
+    
+      $('#end-date-picker-input').datepicker({
+          startDate : start,
+          endDate   : end,
+          format: 'mm/dd/yyyy',
+          todayBtn: "linked",
+          clearBtn: true,
+          autoclose: true,
+          todayHighlight: true,
+          orientation: "bottom",
+          // templates: {
+        //   leftArrow: '<i class="icon dripicons-chevron-left"></i>',
+        //   rightArrow: '<i class="icon dripicons-chevron-right"></i>'
+        // }
+      // update "fromDate" defaults whenever "toDate" changes
+      }).on('changeDate', function(){
+          // set the "fromDate" end to not be later than "toDate" starts:
+          $('#start-date-picker-input').datepicker('setEndDate', new Date($(this).val()));
+          createActivityName();
+          $('#aedp').val($(this).val());
+      });
+
+
+      $('#asdp').datepicker({
+          startDate : start,
+          endDate   : end,
+          format: 'mm/dd/yyyy',
+          todayBtn: "linked",
+          clearBtn: true,
+          autoclose: true,
+          todayHighlight: true,
+          orientation: "bottom",
+      // update "toDate" defaults whenever "fromDate" changes
+      }).on('changeDate', function(){
+          // set the "toDate" start to not be later than "fromDate" ends:
+          $('#aedp').datepicker('setStartDate', new Date($(this).val()));
+      }); 
+    
+      $('#aedp').datepicker({
+          startDate : start,
+          endDate   : end,
+          format: 'mm/dd/yyyy',
+          todayBtn: "linked",
+          clearBtn: true,
+          autoclose: true,
+          todayHighlight: true,
+          orientation: "bottom",
+          // templates: {
+        //   leftArrow: '<i class="icon dripicons-chevron-left"></i>',
+        //   rightArrow: '<i class="icon dripicons-chevron-right"></i>'
+        // }
+      // update "fromDate" defaults whenever "toDate" changes
+      }).on('changeDate', function(){
+          // set the "fromDate" end to not be later than "toDate" starts:
+          $('#asdp').datepicker('setEndDate', new Date($(this).val()));
+      });
+
+      
+      $('#editActivity').validate({
+          ignore:":not(:visible)",
+          errorClass: "my-error-class1",
+          validClass: "my-valid-class",
+          rules: {
+    
+              "name": {
+                  required: true,
+              },
+              "short_name": {
+                  required: true,
+              },
+              "duration": {
+                  required: true,
+              },
+              "start_date": {
+                  required: true,
+              },
+              "end_date": {
+                  required: true,
+              },
+              "activity_start_date": {
+                  required: true,
+              },
+              "activity_end_date": {
+                  required: true,
+              },
+              "start_time": {
+                  required: true,
+              },
+              "end_time": {
+                  required: true,
+              },
+              "amount": {
+                  required: true,
+                  number: true
+              },
+              "activity_type": {
+                  required: true,
+              },
+              "ageFrom":{
+                  required:true,
+              },
+              "ageTo":{
+                required: true
+              },
+              "ageGroup":{
+                required: true
+              },
+              "address":{
+                required: true
+              },
+              "city":{
+                required: false
+              },
+              "state":{
+                required: false
+              },
+              "zip":{
+                required: false
+              },
+              "downloadableURL":{
+                required: false
+              },
+              "format":{
+                required: true
+              },
+              "activity_subcategory":{
+                required: true
+              },
+              "howItWorksForVirtual":{
+                required: true
+              },
+              "howItWorksForDownloadable":{
+                required: true
+              },
+              "schedule_length":{
+                required: true
+              },
+              "subscription_price":{
+                required: true,
+              }
+          },
+          messages: {
+    
+              "name": {
+                required: "Please enter your activity name"
+              },
+              "start_date":
+              {
+                required: "Please specify activity start date",
+              },
+              "end_date":
+              {
+                required: "Please specify activity end date",
+              },
+              "amount":{
+                required: "Please enter amount "
+              },
+              "activity_type":{
+                required: "Please select activity type"
+              },
+              "ageFrom":{
+                required: "Please select age"
+              },
+              "ageTo":{
+                required: "Please select age"
+              },
+              "address":{
+                required: "Please enter address"
+              },
+              "city":{
+                required: "Please enter city"
+              },
+              "state":{
+                required: "Please enter state"
+              },
+              "zip":{
+                required: "Please enter zip"
+              },
+              "format":{
+                required: "Please select any format"
+              },
+              "activity_subcategory":{
+                required: "Please select sub category"
+              },
+              "howItWorksForVirtual":{
+                required: "Please choose an option"
+              },
+              "howItWorksForDownloadable":{
+                required: "Please choose an option"
+              },
+              "subscription_price":{
+                required: "Please enter the subscription amount",
+              }
+          },
+      });
+
+      // Create Activity Name
+      $("#duration").on("change", function(){
+        createActivityName();
+      })
+      $("#duration_type").on("change", function(){
+        createActivityName();
+      })
+      $("#activity_type").on("change", function(){
+        createActivityName();
+        $("#exampleRadios1, #exampleRadios2, #exampleRadios3").prop("checked", false);
+        $(".ship-pickup").prop('checked', false);
+        var selectedVal = $(this).val();
+        if(selectedVal==1){
+          // tinymce.get("howItWorksTextarea").setContent(howItWorksForOnline);
+          $("#howItWorks, #howItWorksTextarea").val(howItWorksForOnline)
+          $(".howItWorksDivForVirtual").show();
+          $(".howItWorksDivForDownloadable").hide();
+          $("#addressDiv").show();
+          $("#address").val("Virtual");
+          $("#city").attr('disabled','disabled').val('');
+          $("#state").attr('disabled','disabled').val('');
+          $("#zip").attr('disabled','disabled').val('');
+        } else if(selectedVal==2){
+          // tinymce.get("howItWorksTextarea").setContent(howItWorksForInPerson);
+          $("#howItWorks, #howItWorksTextarea").val(howItWorksForInPerson)
+          $(".howItWorksDivForVirtual").show();
+          $(".howItWorksDivForDownloadable").hide();
+          $("#addressDiv").show();
+          $("#address").val("");
+          $("#city").removeAttr('disabled').val('');
+          $("#state").removeAttr('disabled').val('');
+          $("#zip").removeAttr('disabled').val('');
+        }else if(selectedVal==3){
+          // tinymce.get("howItWorksTextarea").setContent(howItWorksForDownloadable);
+          $("#howItWorks, #howItWorksTextarea").val(howItWorksForDownloadable)
+          $(".howItWorksDivForVirtual").hide();
+          $(".howItWorksDivForDownloadable").show();
+          $("#addressDiv").hide();
+          $("#address").val("");
+          $("#city").removeAttr('disabled').val('');
+          $("#state").removeAttr('disabled').val('');
+          $("#zip").removeAttr('disabled').val('');
+        }else{
+          // tinymce.get("howItWorksTextarea").setContent('');
+          $("#howItWorks, #howItWorksTextarea").val('');
+          $(".howItWorksDivForVirtual, .howItWorksDivForDownloadable").hide();
+          $("#addressDiv").hide();
+          $("#address").val("");
+          $("#city").removeAttr('disabled').val('');
+          $("#state").removeAttr('disabled').val('');
+          $("#zip").removeAttr('disabled').val('');
+        }
+      })
+      $("#activityName").on("change", function(){
+        createActivityName();
+      })
+      $("#ageFrom, #ageTo").on("change", function(){
+        createActivityName();
+      })
+      $("#short_name").on("change", function(){
+        createActivityName();
+      })
+      $("#ageGroup").on("change", function(){
+        createActivityName();
+      })
+      $("#activityFormat").on("change", function(){
+        createActivityName();
+      })
+
+      /**
+        @@ Age Range 
+      **/
+
+      $("#ageGroupType").on("change", function(){
+        var selectedAgeGroupType = $(this).val();
+        $("#ageFrom, #ageTo, #ageGroup").val("");
+        if(selectedAgeGroupType=="age-range"){
+          $(".age-range").show();
+          $(".age-or-older").hide();
+        }else if( selectedAgeGroupType=="age-or-older"){
+          $(".age-range").hide();
+          $(".age-or-older").show();
+        }else{
+          if(selectedAgeGroupType=="all-ages"){
+            createActivityName();
+          }
+          $(".age-range").hide();
+          $(".age-or-older").hide();
+        }
+      });
+
+      /**
+        Activity Nature
+      **/
+      $("#activity_nature").on("change", function(){
+        var $selectedVal = $(this).val();
+        if($selectedVal==1){
+          $(".subscriptionDiv, .recurringDiv").hide();
+        }
+        else if($selectedVal==2){
+          $(".subscriptionDiv").show();
+          $(".recurringDiv").hide();
+        }
+        else if($selectedVal==3){
+          $(".recurringDiv").show();
+          $(".subscriptionDiv").hide();
+        }
+      })
+
+      $("input[name='recurrence']").on('click', function(){
+        // Do something interesting here
+        var selectedVal = $.trim($(this).val());
+        var recurrenceType = { "DAILY": " Daily", "WEEKLY": " Week(s)", "MONTHLY": " Month(s)", "YEARLY": " Year(s)"  };
+        $("#recurringUnit").html(recurrenceType[selectedVal]);
+      })
+
+      // Load Sub Categories
+      $('#activity_category').change(function(event) {
+        if($(this).val()){
+          var categoryId = $(this).val();
+          loadSubCategory(categoryId)
+        }
+      })
+
+      // Shipping/Pickup Checkbox Change
+
+      // $(".ship-pickup").on('change', function() {
+      //   var selectedActivityType = $("#activity_type").val();
+
+      //   if(selectedActivityType!=2){
+      //     Swal.fire('This feature is only available for In-Person type of activity. Please change activity type to \'In-Person\'.');
+      //     $(".ship-pickup").prop('checked', false);
+      //     return false;
+      //   }
+      //   $(".ship-pickup").not(this).prop('checked', false);
+      // });
+
+    });
+
+    function loadSubCategory(category_id){
+      if(category_id!=''){
+          var $select = $('#activity_subcategory');
+          $.ajax({
+              url:'/host/getSubCategories',
+              type:'POST',
+              data: 'category_id=' + category_id,
+              dataType: 'json',
+              success: function( response ) {
+                  if(response.error){
+                      $('#activity_subcategory option').remove();
+                      // $select.prepend("<option value=''>Select Class Category</option>").val('');
+                      return false;
+                  }
+                  
+                  $('#activity_subcategory option').remove();
+                  // $select.prepend("<option value=''>Select Class Category</option>").val('');
+                  $.each(response.sub_categories,function(key, value)
+                  {
+                      $select.append('<option value=' + value._id + '>' + value.name + '</option>');
+                  });
+                  $select.find('option[value="60ade297de6aee1a93b3a1d8"]').prop('selected', true);
+                  $select.find('option[value="60ade3dfde6aee1a93b3a1e6"]').prop('selected', true);
+                  $select.find('option[value="60ade5d6de6aee1a93b3a1fe"]').prop('selected', true);
+                  $select.find('option[value="60ade6d3de6aee1a93b3a20a"]').prop('selected', true);
+                  $select.find('option[value="60ade7b9de6aee1a93b3a216"]').prop('selected', true);
+                  $select.find('option[value="60adeb75de6aee1a93b3a24c"]').prop('selected', true);
+                  $select.find('option[value="60adec9cde6aee1a93b3a260"]').prop('selected', true);
+                  return false;
+              }
+          });
+      }
+    }
+
+    function createActivityName() {
+      var duration = $("#duration").val();
+      var duration_type = $("#duration_type").val();
+      var activity_type = $("#activity_type").val();
+      var short_name = $("#short_name").val();
+      var start_date = $("#start-date-picker-input").val();
+      var end_date = $("#end-date-picker-input").val();
+      var ageFrom = $("#ageFrom").val();
+      var ageTo = $("#ageTo").val();
+      var activityFormat = $("#activityFormat").val();
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      // Age Group
+      var ageGroup = "";
+      var selectedAgeGroupType = $("#ageGroupType").val();
+      if(selectedAgeGroupType=="age-range"){
+        ageGroup = ageFrom+ " to "+ ageTo+ " Years";
+      }else if( selectedAgeGroupType=="age-or-older"){
+        var selectedAgeGroup = $("#ageGroup").val();
+        ageGroup = selectedAgeGroup+ " plus Years";
+      }else{
+        ageGroup = "all";
+      }
+
+      if(duration && duration_type && activity_type && short_name && start_date && end_date && ageGroup && activityFormat){
+        var activityTypetext = "";
+        var $MonthSubTitle ="";
+        if(activity_type==1){
+          activityTypetext = "Virtual";
+        }
+        else if(activity_type==2){
+          activityTypetext = "In-Person";
+        }
+        else{
+          activityTypetext = "Downloadable";
+        }
+
+        if(start_date) {
+          const d = new Date(start_date);
+          startMonthName = d.getDate()+' '+monthNames[d.getMonth()];
+        }
+
+        if(end_date) {
+          const d2 = new Date(end_date);
+          endMonthName = d2.getDate() + ' '+monthNames[d2.getMonth()];
+        }
+        if(activityFormat!="OC" && activityFormat!="OOO"){
+          if(startMonthName == endMonthName)
+            $MonthSubTitle = " on "+startMonthName;
+          else
+            $MonthSubTitle = " From "+startMonthName+" to "+endMonthName;
+        }
+
+        var activityFormatNameArray = { "OOO": "One-on-One", "OTC": "One-time activity", "OC": "Ongoing activity", "SC": "Short course", "C": "Camp" };
+
+        var activityName = duration+' '+duration_type+' '+activityTypetext+' '+activityFormatNameArray[activityFormat]+' '+short_name+ $MonthSubTitle + " for "+ageGroup;
+        
+        $("#activityName, #activityHiddenName").val(activityName);
+      }
+
+    }
+
+    /*  ==========================================
+        SHOW UPLOADED IMAGE
+    * ========================================== */
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+    
+            reader.onload = function (e) {
+                $('#imageResult')
+                    .attr('src', e.target.result);
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    
+    /*  ==========================================
+        SHOW UPLOADED IMAGE NAME
+    * ========================================== */
+    var input = document.getElementById( 'upload' );
+    var infoArea = document.getElementById( 'upload-label' );
+    
+    input.addEventListener( 'change', showFileName );
+    function showFileName( event ) {
+      var input = event.srcElement;
+      var fileName = input.files[0].name;
+      infoArea.textContent = 'File name: ' + fileName.substr(0,18)+'...';
+    }
+    
+        
+  </script>
+</div>

@@ -1,0 +1,127 @@
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <main class="profile_page">
+		  <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <span class="zg-banner-text">Activingo Hosts</span>
+        </div>
+	    </section>
+      	<div class="container mydiv mb-5 mt-5">
+          <div class="mt-4 mb-4 row border-bottom pb-3 d-flex"> 
+            <div class="dropdown" style="width:100%;">
+              <form action="" method="get" name="hostListSortForm">
+                <div class="row">
+                <div class="col-sm-7 col-12">
+                  <div class="row">
+                  <select class="form-control select2 col-sm-5 mb-3 pl-0" id="hostName" name="name" data-for="value, key in root.allHostList" selected_value="@{root.searchKeyword}">
+                      <option value="#{value.name}">#{value.name}</option>
+                  </select>
+                  <div class="mb-2 d-block d-sm-none"></div>
+                  <select class="btn dropdown-toggle select2 col-sm-5 mb-3" id="categoryName" name="category" data-for="cat, key2 in root.allCategories" selected_value="@{root.searchCategory}">
+                    <option value="#{cat._id.toString()}">#{cat.name}</option>
+                  </select>
+                  <!-- <button class="btn btn-primary" style="padding:2px 15px;"><i class="fa fa-search" style="color:#fff;"></i></button> -->
+                  <div class="mb-2 d-block d-sm-none"></div>
+                  <a class="btn btn-primary ml-3 col-auto mb-3 d-block mx-auto mx-md-0" href="/host-list" style="padding:2px 15px;">Clear</a>
+                </div>
+                </div>
+                <div class="col-sm-5 text-center text-md-start">
+                  <select class="btn btn-primary dropdown-toggle float-md-right" id="sortHost" name="sort">
+                    <option value="" selected >Sort Alphabetically</option>
+                    <option value="recently-added" data-attribute-selected="root.sort_type === 'recently-added'">Sort by Recently Added</option>
+                  </select>
+                </div>
+              </div>
+              </form>           
+            </div> 
+          </div>
+          <div class="row" data-for="host, key in root.hostList">
+          	<div class="col-lg-3 col-sm-4 mb-4 d-flex align-items-stretch">
+              <article class="card blog-card border-0 rounded-0 position-relative box-shadow zindex-1">
+                <div data-extract data-if="host.uCategory && host.uCategory.name"><div class="card-type">#{host.uCategory.name}</div></div>
+                <span data-if="!host.image" data-extract>
+                  <img id="imageResult" src="/images/no-image.png" alt="" class="card-img-top rounded-0">
+                </span>
+                <span data-if="host.image">
+                <img id="imageResult" src="#{'/uploads/users/'+host.image}" alt="Image" class="card-img-top rounded-0">
+                </span>
+                <div class="card-body product-details">
+                  <div class="product-links sold_stars">
+                    <!-- <i class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i> -->
+                  </div>
+                  <div class="card-meta text-uppercase mb-2"><div class="product-catagory">#{host.city}, #{host.country} </div></div>
+                  <span class="section-title-border"></span>
+                  <h4 class="card-title"><a href="/host-profile/#{host.username}">#{host.organizationName}</a></h4>
+
+                  <p>@{hostDescription = host.bio.substr(0,50)} #{hostDescription}...</p>
+                  <p class="space"></p>
+                  <div class="product-bottom-details">
+                    <div class="product-price"><a href="/host-profile/#{host.username}">Read More</a></div>
+                  </div>
+                </div>
+    			    </article>
+            </div>
+          </div>
+
+          <div data-if="root.pages > 0">
+            <nav aria-label="Page navigation example">
+              <ul class="pagination justify-content-center">
+                  <span data-extract data-if="root.current == 1" >
+                      <li class="page-item disabled"><a class="page-link">First</a></li>
+                  </span>
+                  <span data-extract data-if="root.current != 1">
+                      <li class="page-item"><a class="page-link" href="/host-list/1?sort=#{root.sort_type}&category=#{root.searchCategory}">First</a></li>
+                  </span>
+                  @{i=(Number(root.current) > 5 ? Number(root.current) - 4 : 1)}
+                  <span data-extract data-if="i !== 1">
+                      <li class="disabled page-item"><a class="page-link">...</a></li>
+                  </span>
+                  !{root.pagination_html}
+                  <span data-extract data-if="root.current == root.pages">
+                      <li class="disabled page-item"><a class="page-link">Last</a></li>
+                  </span>
+                  <span data-extract data-if="root.current != root.pages">
+                      <li class="page-item"><a class="page-link" href="#{'/host-list/'+root.pages+'?sort='+root.sort_type+'&category='+root.searchCategory}">Last</a></li>
+                  </span>
+              </ul>
+            </nav>
+          </div>
+        </div>
+    </main>
+  </div>
+  <section data-fragment="post_js_files">
+  </section>
+  <script data-fragment="post_js" data-extract>
+    $("#hostName").prepend('<option value="" selected="selected">Select Host</option>');
+    $("#categoryName").prepend('<option value="" selected="selected">Select Category</option>');
+
+    $('#hostName').each(function() {
+        var val = $(this).attr('selected_value');
+        $(this).find('option[value="' + val + '"]').prop('selected', true);
+    });
+
+    var selectedCategory = $('#categoryName').attr('selected_value');
+    console.log("selectedCategory", selectedCategory)
+    $('#categoryName').find('option[value="' + selectedCategory + '"]').prop('selected', true);
+    
+    $("#hostName, #categoryName").select2({
+        theme: "classic",
+    });
+    $(document).ready(function() {
+      $('#sortHost').on('change', function() {
+         document.forms['hostListSortForm'].submit();
+      });
+      $('#hostName').on('change', function() {
+        $("#categoryName").val("");
+        document.forms['hostListSortForm'].submit();
+      });
+      $('#categoryName').on('change', function() {
+        $("#hostName").val("");
+        document.forms['hostListSortForm'].submit();
+      });
+    });
+  </script>
+</div>

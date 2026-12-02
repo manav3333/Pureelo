@@ -1,0 +1,272 @@
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+        <style>
+          :root {
+              --star-size: 60px;
+              --star-color: #fff;
+              --star-background: #fc0;
+            }
+
+            .Stars {
+              --percent: calc(var(--rating) / 5 * 100%);
+              display: inline-block;
+              font-size: var(--star-size);
+              font-family: Times;
+              line-height: 1;
+              font-size: 20px;
+              display: inline-block;
+              width: auto;
+            }
+            .Stars::before {
+              content: "★★★★★";
+              letter-spacing: 3px;
+              background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+            }            
+          .comments_section .media img {
+              width: 100%;
+              height: auto;
+              border-radius: 50%;
+              margin-right: 30px;
+          }
+          .profile_page .profile-side p{
+            text-align: left;
+          }
+          .profile_page .nav ul {
+              width: 100%;
+              max-width: 500px;
+              min-width: 345px;
+              padding-left: 0px;
+          }
+        </style>
+        <main class="profile_page">
+      <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+        <span class="zg-banner-text">Profile</span>
+        </div>
+      </section>
+          <div class="container mt-3">
+            <div class="profile-header">
+              <div class="profile-img">
+                <div class="product-tumb">
+                  <span data-if="!root.userProfile.image" data-extract>
+                    <img id="imageResult" src="/images/no-image.png" width="200" alt="Profile Image">
+                  </span>
+                  <span data-if="root.userProfile.image">
+                    <img id="imageResult" src="#{'/uploads/users/'+root.userProfile.image}" width="200" alt="Profile Image">
+                  </span>
+                </div>                
+              </div>
+              <div class="profile-nav-info">
+                <h3 class="user-name">#{root.userProfile.organizationName}</h3>
+                
+                <!-- <div class="user-rating">
+                    <h3 class="rating">4.5</h3>
+                    <div class="rate">
+                      <div class="star-outer">
+                        <div class="star-inner">
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                        </div>
+                      </div>
+                      <span class="no-of-user-rate"><span>123</span>&nbsp;&nbsp;reviews</span>
+                    </div>
+                  </div> -->
+              </div>
+              <div data-extract data-if="root.userinfo.user && root.userinfo.user._id == root.userProfile._id">
+                <div class="profile-option">
+                  <div class="notification">
+                    <a href="/host/account"><i class="fa fa-pencil"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="main-bd">
+              <div class="left-side">
+                <div class="profile-side">
+                  
+                  <div class="user-bio">
+                    <h3>Profile</h3>
+                    <p class="bio">
+                      #{root.userProfile.bio}
+                    </p>
+                  </div>
+                    <p class="mobile-no"><i class="fa fa-user"></i>#{root.userProfile.name}</p>
+                    <p class="mobile-no"><i class="fa fa-phone"></i>#{root.userProfile.phone}</p>
+                    <p class="user-mail"><i class="fa fa-envelope"></i>#{root.userProfile.email}</p>
+                    <p class="user-address"><i class="fa fa-map-marker"></i>#{root.userProfile.city}, #{root.userProfile.country}.</p>
+                    <h3 class="mt-5">Social Links</h3>
+                    <div class="social-links mt-3"> <a target="_blank" href="#{root.userProfile.twitter_link}" class="twitter"><i class="bx bxl-twitter"></i></a> <a target="_blank" href="#{root.userProfile.facebook_link}" class="facebook"><i class="bx bxl-facebook"></i></a> <a target="_blank" href="#{root.userProfile.insta_link}" class="instagram"><i class="bx bxl-instagram"></i></a> <a target="_blank" href="#{root.userProfile.youtube_link}" class="google-plus"><i class="bx bxl-youtube"></i></a> <a target="_blank" href="#{root.userProfile.linkedin_link}" class="linkedin"><i class="bx bxl-linkedin"></i></a> </div>
+                  <!--div class="profile-btn">
+                    <button class="chatbtn" id="chatBtn"><i class="fa fa-comment"></i> Chat</button>
+                    <button class="createbtn" id="Create-post"><i class="fa fa-plus"></i> Create</button>
+                  </div-->
+                  
+                </div>
+              </div>
+              <div class="right-side">
+                <div class="nav">
+                  <ul>
+                    <li onclick="tabs(0)" class="user-post active">Activities</li>
+                     <li onclick="tabs(1)" class="user-review">Reviews</li>
+                  </ul>
+                </div>
+                <div class="profile-body">
+                  <div class="profile-posts tab">
+                    <div class="container">
+                        <div class="row" data-if="root.userActivities && root.userActivities.length" data-for="activity_schedule, key in root.userActivities">
+                          <div class="col-lg-4 col-sm-4 mb-4 d-flex align-items-stretch text-left">
+                            <article class="card blog-card border-0 rounded-0 position-relative box-shadow zindex-1">
+                                <div data-extract data-if="activity_schedule.activity_category_data && activity_schedule.activity_category_data.name"><div class="card-type">#{activity_schedule.activity_category_data.name}</div></div>
+                                <span data-if="!activity_schedule.image" data-extract>
+                                   <img src="/images/no-image.png" alt="Activity Image">
+                                </span>
+                                <span data-if="activity_schedule.image" data-extract>
+                                  <img src="#{'/uploads/activity/'+activity_schedule.image}" alt="Activity Image">
+                                </span>
+                                <div class="card-body product-details">
+                                  <!-- <div data-extract data-if="activity_schedule.ratingAverage">
+                                    <div class="Stars" style="--rating: #{activity_schedule.ratingAverage};" aria-label="Rating of this product is #{activity_schedule.ratingAverage} out of 5."></div>
+                                  </div> -->
+                                  <div class="card-meta text-uppercase mb-2">
+                                    <div class="product-catagory ">
+                                      <div class="row">
+                                        <div class="col-sm-5 col-12 px-0">
+                                          <span data-extract data-if="activity_schedule.activity_type==1">Virtual</span>
+                                          <span data-extract data-if="activity_schedule.activity_type==2">In-Person</span>
+                                          <span data-extract data-if="activity_schedule.activity_type==3">Downloadable</span>
+                                        </div>
+                                        <div class="col-sm-7 col-12 text-right px-0"><span>#{root.userProfile.organizationName}</span></div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <span class="section-title-border"></span>
+                                  <h4 class="card-title"><a href="#{'/activity-detail/'+activity_schedule.slug}">#{activity_schedule.short_name|title}</a></h4>
+                                  <div class="activity_details">
+                                    <p data-if="activity_schedule.format!='OOO' && activity_schedule.format!='OC'"><span>Weekdays:</span> 
+                                      <span data-if="activity_schedule.weekday && activity_schedule.weekday.length" data-for="weekdays, index in activity_schedule.weekday">
+                                        @{comma = (index < activity_schedule.weekday.length-1 ? ',' : '');} #{weekdays} #{comma}
+                                      </span>
+                                    </p>
+                                    @{var d = new Date(activity_schedule.start_date)}
+                                    @{const monthNames = ["January", "February", "March", "April", "May", "June","July", "August", "September", "October", "November", "December" ] }
+                                    <p data-extract data-if="activity_schedule.activity_type!=3">
+                                      <p><span>Date of Activity:</span>
+                                        <span data-if="activity_schedule.end_date>=root.currentDateTime">#{monthNames[d.getMonth()]} #{d.getDate()}, #{d.getFullYear()}</span>
+                                        <span data-if="activity_schedule.end_date<root.currentDateTime">Activity Expired</span>
+                                      </p>
+                                      <p><span>Start time:</span> <span> #{activity_schedule.start_time}</span></p>
+                                      <p><span>Time Zone:</span> 
+                                        <span data-extract data-if="activity_schedule.timezone == '-8.0'">PST</span>
+                                        <span data-extract data-if="activity_schedule.timezone == '-7.0'">MST</span>
+                                        <span data-extract data-if="activity_schedule.timezone == '-6.0'">CST</span>
+                                        <span data-extract data-if="activity_schedule.timezone == '-5.0'">EST</span>
+                                      </p>
+                                    </p>
+                                    <p data-extract data-if="activity_schedule.activity_type==3">
+                                      <p><span>Date of Activity:</span>
+                                        <span>Not Applicable</span>
+                                      </p>
+                                      <p><span>Start time:</span> <span> Not Applicable</span></p>
+                                      <p><span>Time Zone:</span>
+                                        Not Applicable
+                                      </p>
+                                    </p>
+                                    <p>
+                                      <span>Duration of Activity:</span>
+                                      <span>#{activity_schedule.duration} #{activity_schedule.duration_type}</span>
+                                    </p>
+                                    <p><span>Age:</span> 
+                                      <span data-if="activity_schedule.ageGroupType=='age-or-older'">#{activity_schedule.ageGroup}+</span>
+                                      <span data-if="activity_schedule.ageGroupType=='all-ages'">For All</span>
+                                      <span data-if="activity_schedule.ageGroupType=='age-range'">#{activity_schedule.ageFrom} - #{activity_schedule.ageTo} Years</span>
+                                    </p>
+                                  </div>
+                                  <div class="product-bottom-details">
+                                    <div class="product-price"><a href="#{'/activity-detail/'+activity_schedule.slug}">Read More</a></div>
+                                    <div class="amount">$#{activity_schedule.amount}</div>
+                                  </div>
+                                </div>
+                            </article>
+                          </div>
+                      </div>
+                      <div class="card-deck" data-if="!root.userActivities.length">
+                        Your Activities Will Appear Here.                     
+                      </div>
+                    </div>
+                  </div>
+                  <div class="profile-reviews tab">
+                    <div class="container">
+                      <div class="row" data-if="root.myReviews && root.myReviews.length" data-for="review, key2 in root.myReviews">
+                          <div class="col-md-4 mb-4">
+                              <div class="card d-flex mx-auto">
+
+                                  <div class="card-image" data-if="review.user_id && review.user_id.image"> <img class="img-fluid d-flex mx-auto" src="#{'/uploads/users/'+review.user_id.image}"> </div>
+                                  <div class="card-text">
+                                    #{review.message}
+                                  </div>
+                                  <div class="Stars" style="--rating: #{review.rating};" aria-label="Rating of this product is #{review.rating} out of 5."></div>
+                                  <div class="footer"> <span id="name">#{review.user_id.name}<br></span> <span id="position"> <!-- <a href="#">Google.com</a> --></span> </div>
+                              </div>
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      <!-- End #main -->      
+    </div>
+    <section data-fragment="post_js_files">
+      
+    </section>
+    <script data-fragment="post_js" data-extract>
+      $(".nav ul li").click(function() {
+       $(this)
+         .addClass("active")
+         .siblings()
+         .removeClass("active");
+      });
+      
+      const tabBtn = document.querySelectorAll(".nav ul li");
+      const tab = document.querySelectorAll(".tab");
+      
+      function tabs(panelIndex) {
+       tab.forEach(function(node) {
+         node.style.display = "none";
+       });
+       tab[panelIndex].style.display = "block";
+      }
+      tabs(0);
+      
+      let bio = document.querySelector(".bio");
+      const bioMore = document.querySelector("#see-more-bio");
+      const bioLength = bio.innerText.length;
+      
+      function bioText() {
+       bio.oldText = bio.innerText;
+      
+       bio.innerText = bio.innerText.substring(0, 100) + "...";
+       bio.innerHTML += `<span onclick='addLength()' id='see-more-bio'>See More</span>`;
+      }
+      
+      bioText();
+      
+      function addLength() {
+        bio.innerText = bio.oldText;
+        bio.innerHTML += "&nbsp;" + `<span onclick='bioText()' id='see-less-bio'>See Less</span>`;
+        document.getElementById("see-less-bio").addEventListener("click", () => {
+         document.getElementById("see-less-bio").style.display = "none";
+        });
+      }      
+    </script>
+</div>

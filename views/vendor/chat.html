@@ -1,0 +1,406 @@
+<style>
+.chat ul{
+padding-left:0px;
+}
+ul li {
+    list-style-type: none;
+}
+button#sendMessageButton {
+    background: #1f73b7;
+    color: #fff;
+    border-radius: 60px;
+    font-size: 15px;
+    width:150px;
+    padding: 10px 15px;
+    border:2px solid #1f73b7;
+    transition:all 0.2s ease;
+}
+button#sendMessageButton:hover {
+    background: #fff;
+    color: #1f73b7;
+    border:2px solid #1f73b7;
+}
+textarea.form-control.type-message {
+       margin-top: 10px;
+    text-align: right;
+}
+
+.chat {
+  width: 100%;
+  max-width:600px;
+  background: #fff;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+  color: #434651;
+  margin:0 auto;
+}
+.chat .chat-header {
+    padding: 20px;
+    border-bottom: 2px solid #ccc;
+    background: #ececec;
+}
+.chat .chat-header img {
+  float: left;
+}
+.chat .chat-header .chat-about {
+  float: left;
+  padding-left: 10px;
+  margin-top: 6px;
+}
+.chat .chat-header .chat-with {
+  font-weight: bold;
+  font-size: 16px;
+}
+.chat .chat-header .chat-num-messages {
+  color: #92959E;
+}
+.chat .chat-header .fa-star {
+  float: right;
+  color: #ccc;
+  font-size: 20px;
+  margin-top: 12px;
+}
+.chat .chat-history {
+  padding: 30px 30px 20px;
+  border-bottom: 2px solid white;
+  overflow-y: scroll;
+  height: 575px;
+}
+.chat .chat-history .message-data {
+  margin-bottom: 15px;
+}
+.chat .chat-history .message-data-time {
+  color: #a8aab1;
+  padding-left: 6px;
+}
+.chat .chat-history .message {
+  color: white;
+  padding: 18px 20px;
+  line-height: 26px;
+  font-size: 16px;
+  border-radius: 7px;
+  margin-bottom: 30px;
+  width: 90%;
+  position: relative;
+}
+.chat .chat-history .message:after {
+  bottom: 100%;
+  left: 7%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+  border-bottom-color: #86BB71;
+  border-width: 10px;
+  margin-left: -10px;
+}
+.chat .chat-history .my-message {
+  background: #86BB71;
+}
+.chat .chat-history .other-message {
+  background: #42a5f5;
+}
+.chat .chat-history .other-message:after {
+  border-bottom-color: #42a5f5;
+  left: 93%;
+}
+.chat .chat-message {
+  padding: 30px;
+   border-top: 2px solid #ccc;
+    background: #ececec;
+}
+.chat .chat-message textarea {
+  width: 100%;
+  border: none;
+  padding: 10px 20px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  resize: none;
+}
+.chat .chat-message .fa-file-o, .chat .chat-message .fa-file-image-o {
+  font-size: 16px;
+  color: gray;
+  cursor: pointer;
+}
+.chat .chat-message button {
+  float: right;
+  color: #94C2ED;
+  font-size: 16px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: #F2F5F8;
+}
+.chat .chat-message button:hover {
+  color: #75b1e8;
+}
+
+.online, .offline, .me {
+  margin-right: 3px;
+  font-size: 10px;
+}
+
+.online {
+  color: #86BB71;
+}
+
+.offline {
+  color: #E38968;
+}
+
+.me {
+  color: #42a5f5;
+}
+
+.align-left {
+  text-align: left;
+}
+
+.align-right {
+  text-align: right;
+}
+
+.float-right {
+  float: right;
+}
+
+.clearfix:after {
+  visibility: hidden;
+  display: block;
+  font-size: 0;
+  content: " ";
+  clear: both;
+  height: 0;
+}
+  </style>
+  <div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+        <main class="page payment-page">
+          <section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+              <span class="zg-banner-text">
+              Message
+              </span>
+            </div>
+          </section>
+            <div class="container clearfix pt-5">
+              
+              
+    
+    <div class="chat shadow">
+      <div class="chat-header clearfix">
+      
+        
+        <div class="chat-about">
+          <div class="chat-with">#{root.userdata.name}</div>
+          
+        </div>
+       
+      </div> <!-- end chat-header -->
+      
+      <div class="chat-history" id="messageBody" data-for="item, key in root.message_data">
+        <ul>
+          @{var messageHost = item.user_type == 2;}
+
+         
+          
+          <li class="clearfix" data-if="messageHost">
+            <div class="message-data align-right">
+              
+              <span class="message-data-name" >#{root.hostdata.firstname}</span> <i class="fa fa-circle me"></i>
+              
+            </div>
+            <div class="message other-message float-right">
+              #{item.message}
+            </div>
+          </li>
+          @{var messageUser = item.user_type == 1;}
+
+          
+          @{var date = item.created_at;}
+                      
+          @{var timeForCustomer = date.toLocaleTimeString()}
+          <li data-if="messageUser">
+            <div class="message-data">
+              <span class="message-data-name"><i class="fa fa-circle online"></i>#{root.userdata.firstname}</span>
+            </div>
+            <div class="message my-message">
+              #{item.message}
+            </div>
+          </li>
+          
+        </ul>
+        
+      </div> <!-- end chat-history -->
+      
+      <div class="chat-message clearfix">
+        <form action="/host/message" method="post" name="sentMessage" id="contactForm">
+          <input type="hidden" class="form-control" id="customer"   name="customer"  value="#{item.user_id}"/>
+          <input type="hidden" class="form-control" id="host"   name="host"  value="#{root.userinfo.user._id}"/>
+          <input type="hidden" name="testmessage" value="2">
+        <textarea name="message" id="message" placeholder ="Type your message" rows="3"></textarea>
+        <button class="btn" type="submit" id="sendMessageButton">Send</button>
+      </form>
+      </div> <!-- end chat-message -->
+      
+    </div> <!-- end chat -->
+    
+  </div> <!-- end container -->
+
+    <section data-fragment="post_js_files">
+      
+    </section>
+    <script data-fragment="post_js" data-extract>
+        $('#contactForm').validate({
+            ignore: '.ignore',
+            errorClass: "my-error-class1",
+            validClass: "my-valid-class",
+            rules: {
+  
+                
+                "message": {
+                    required: true,
+                },
+  
+            },
+            messages: {
+  
+                
+                "message":{
+                  required: "Please enter your message"
+                }
+            },
+        });
+        var messageBody = document.querySelector('#messageBody');
+messageBody.scrollTop = messageBody.scrollHeight - messageBody.clientHeight;
+    </script>
+  </div>
+  </div>
+
+
+
+
+
+
+<!-- <style>
+  .darker {
+    border-color: #ccc;
+    background: #0d216d;
+    padding: 10px;
+  }
+  .container.message-box.mt-5.mb-5 {
+  width: 700px;
+}
+ul li {
+    list-style-type: none;
+}
+li.left-msg {
+    background: #fff;
+    padding: 10px;
+    border-radius: 30px;
+    width: 50%;
+}
+li.right-msg {
+    background: #78e08f;
+    padding: 10px;
+    border-radius: 30px;
+    width: 50%;
+    float: right;
+    margin-bottom: 15px;
+  }
+    button#sendMessageButton {
+    background: #1f73b7;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 15px;
+}
+textarea.form-control.type-message {
+       margin-top: 10px;
+    text-align: right;
+}
+    </style>
+    <div data-include="layout" data-extract>
+      <div data-fragment="title">
+          #{root.title}
+      </div>
+      <div data-fragment="content" data-extract>
+          <main class="page payment-page">
+            <section id="breadcrumbs" class="breadcrumbs">
+              <div class="container">
+                <span class="zg-banner-text">
+                Message
+                </span>
+              </div>
+            </section>
+            
+            <div class="container message-box mt-5 mb-5" >
+              <h3>#{root.userdata.name}</h3>
+                <div class="row" id="messageBody" data-for="item, key in root.message_data" style="height:500px;width:669px;overflow:auto;">
+               
+                    <div class="container darker" >
+                     <ul>
+                     
+                    @{var messageUser = item.user_type == 1;}
+                    <span data-if="messageUser">
+                       
+                       <li class="left-msg">#{item.message} #{root.userdata.name} #{timeForHost}</li>
+                      </span>
+                      @{var messageHost = item.user_type == 2;}
+                  <span data-if="messageHost">
+                        
+                        <li class="right-msg" style="text-align: right">#{item.message} #{root.hostdata.name}</li>
+                      </span>
+                     </ul> 
+                    </div>
+                </div>
+                
+                <form action="/host/message" method="post" name="sentMessage" id="contactForm">
+                  <input type="hidden" class="form-control" id="customer"   name="customer"  value="#{item.user_id}"/>
+                  <input type="hidden" class="form-control" id="host"   name="host"  value="#{root.userinfo.user._id}"/>
+                  <input type="hidden" name="testmessage" value="2">
+                  <div class="control-group">
+                    <textarea class="form-control type-message" name="message" id="message" placeholder="Type Your Message..." required=""></textarea>
+                    <p class="help-block text-danger"></p>
+                  </div>
+                  <div>
+                    <button class="btn" type="submit" id="sendMessageButton">Send Message</button>
+                  </div>
+                </form>
+            </div>
+     
+          </main>
+        </div>
+      <section data-fragment="post_js_files">
+        
+      </section>
+      <script data-fragment="post_js" data-extract>
+          $('#contactForm').validate({
+              ignore: '.ignore',
+              errorClass: "my-error-class1",
+              validClass: "my-valid-class",
+              rules: {
+    
+                  
+                  "message": {
+                      required: true,
+                  },
+    
+              },
+              messages: {
+    
+                  
+                  "message":{
+                    required: "Please enter your message"
+                  }
+              },
+          });
+          var messageBody = document.querySelector('#messageBody');
+messageBody.scrollTop = messageBody.scrollHeight - messageBody.clientHeight;
+      </script>
+    </div> -->

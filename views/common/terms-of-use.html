@@ -1,0 +1,33 @@
+<style>
+  #breadcrumbs{display: none;}
+  .profile_page{border-top: 1px solid #cfcfcf;}
+</style>
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <span class="zg-banner-text">
+          Terms of Use
+          </span>
+        </div>
+      </section>
+    <main class="profile_page">
+      <div class="container">
+        <h1 class="text-center mb-3"></h1>  
+        <div class="row">
+          <p></p>
+          !{root.termsConditions.description}
+        </div>
+      </div>
+    </main>
+  </div>
+  <section data-fragment="post_js_files">
+    
+  </section>
+  <script data-fragment="post_js" data-extract>
+        
+  </script>
+</div>

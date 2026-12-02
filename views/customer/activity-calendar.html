@@ -1,0 +1,157 @@
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+      <main class="profile_page">
+        <section id="breadcrumbs" class="breadcrumbs">
+          <div class="container">
+            <span class="zg-banner-text">Activity Calendar</span>
+          </div>
+        </section>
+        <div class="container">
+          <div id='calendar'></div> 
+        </div>
+        <div class="modal fade" id="bookingDetailModal" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static" data-keyboard="false">
+          <div class="modal-dialog">
+              <div class="modal-content">
+                  <div class="modal-header">
+                      <h5 class="modal-title">Booking Detail</h5>
+                      <button type="button" class="close closeBookingModal" data-dismiss="modal">
+                          <span>&times;</span>
+                      </button>
+                  </div>
+                  <div class="modal-body">
+                      <p><b>Booking Id: </b> <span id="bookingId"></span></p>
+                      <p><b>Activity Name: </b><span id="bookingName"></span></p>
+                      <p><b>Host Name: </b><span id="hostName"></span></p>
+                      <p><b>Date: </b><span id="bookingDate"></span></p>
+                      <p><b>Time: </b><span id="bookingTime"></span></p>
+                      <p><b>Timezone: </b><span id="timezone"></span></p>
+                      <p><b>Activity Type: </b><span id="activityType"></span></p>
+                      <div title="Add to Calendar" class="addeventatc">
+                        Add to Calendar
+                        <span class="start"></span>
+                        <span class="end"></span>
+                        <span class="timezone" id="eventTimezone"></span>
+                        <span class="title" id="eventName"></span>
+                        <span class="description" id="eventDescription">Description of the event</span>
+                        <span class="location">Virtual</span>
+                      </div>
+                  </div>
+                  <div class="modal-footer">
+                      <!-- <button type="button" class="btn btn-primary">Done</button> -->
+                      <button type="button" class="btn btn-secondary closeBookingModal btn-danger" data-dismiss="modal">Close</button>
+                  </div>
+              </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <section data-fragment="post_js_files">
+      <script src="/assets/vendor/moment/min/moment.min.js"></script>
+      <link rel="stylesheet" href="/plugins/fullcalendar/fullcalendar.min.css">
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.js"></script>
+      <script type="text/javascript" src="https://addevent.com/libs/atc/1.6.1/atc.min.js" async defer></script>
+            
+    </section>
+    <script data-fragment="post_js" data-extract>
+
+      window.addeventasync = function(){
+          addeventatc.settings({
+              appleical  : {show:false, text:"Apple Calendar"},
+              google     : {show:true, text:"Google <em>(online)</em>"},
+              office365  : {show:true, text:"Office 365 <em>(online)</em>"},
+              outlook    : {show:false, text:"Outlook"},
+              outlookcom : {show:false, text:"Outlook.com <em>(online)</em>"},
+              yahoo      : {show:false, text:"Yahoo <em>(online)</em>"}
+          });
+      };
+      $(document).ready(function() {
+        var activityBookingData = `!{JSON.stringify(root.allBookings)}`; // store all Bookings
+        var objectJSON = JSON.parse(activityBookingData);
+        console.log("activityBookingData === ",objectJSON)
+        
+        $('#calendar').fullCalendar({
+          header: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'month,agendaWeek,agendaDay, listWeek'
+          },
+          defaultDate: new Date(),
+          defaultView: 'month',
+          titleRangeSeparator: ' - ',
+          editable: true,
+          selectable: true,
+          selectHelper: true,
+          events: objectJSON,
+          timezone: 'local',
+          dayClick: function( date, jsEvent, view) {
+            if (moment().format('YYYY-MM-DD') === date.format('YYYY-MM-DD') || date.isAfter(moment())) {
+              // This allows today and future date
+            } else {
+              // Else part is for past dates
+            }
+
+          },
+          eventRender: function (event, element) {
+            var eventDate = event.start;
+            var calendarDate = $('#calendar').fullCalendar('getDate');
+            if (eventDate.get('month') !== calendarDate.get('month')) {
+              return false;
+            }
+          },   
+          showNonCurrentDates: false,
+          fixedWeekCount: false,
+          weekMode: 'liquid',
+          eventClick: function(event) {
+            var timezoneName = '';
+            var activityType = '';
+
+            if(event.activity_type==1){
+                activityType = "Virtual"
+            }else if(event.activity_type==2){
+                activityType = "In-Person"
+            }else if(event.activity_type==3){
+                activityType = "Downloadable"
+            }
+            var eventTimezone = "";
+            if(event.timezone==-8.0){
+                timezoneName = "PST";
+                eventTimezone = 'America/Los Angeles';
+            }else if(event.timezone==-7.0){
+                timezoneName = "MST";
+                eventTimezone = 'America/Denver';
+            }else if(event.timezone==-6.0){
+                timezoneName = "CST";
+                eventTimezone = 'America/Chicago';
+            }else if(event.timezone==-5.0){
+                timezoneName = "EST";
+                eventTimezone = 'America/New York';
+            }
+
+            let eventDate = event.booking_date.substr(0, 10);
+            let splitEventDate = eventDate.split("-");
+            eventDate = splitEventDate[1]+"/"+splitEventDate[2]+'/'+splitEventDate[0]+' '+event.timeSlot;
+
+            $("#eventTimezone").html(eventTimezone);
+            $(".start").html(eventDate);
+            $("#eventName, #eventDescription").html(event.title);
+
+            $("#bookingId").html(event.booking_id)
+            $("#bookingName").html(event.title)
+            $("#hostName").html(event.host_name)
+            $("#bookingDate").html(event.booking_date.substr(0,10))
+            $("#bookingTime").html(event.timeSlot);
+            $("#timezone").html(timezoneName)
+            $("#activityType").html(activityType)
+            $("#bookingDetailModal").modal("show");
+          }
+        });
+
+        $(".closeBookingModal").on("click", function(){
+          $("#bookingDetailModal").modal("hide");
+        })
+      });
+    </script>
+</div>

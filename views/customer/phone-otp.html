@@ -1,0 +1,250 @@
+<style>
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 14px;
+  }
+  header,footer{display: none;}
+  .wrapper{height: 100%; background-color: #fff !important;}
+  .form-width{max-width: 550px !important;}
+  .max_w_550 {
+    max-width: 500px !important;
+}
+.arrow_icon{right: 7px;top: 7px;background-color: #198754;width: 45px;height: 41px;display: flex;align-items: center;justify-content: center;border-radius: 5px; cursor: pointer;}
+</style>
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <div class="wrapper">
+      <div class="container py-sm-5 py-0">
+        <div class="max_w_550 m-auto py-4">
+          <div class="bg-white rounded-10 my-4 pt-5 pb-4">
+            <a class="d-flex justify-content-center pb-4 mb-4" href="/">
+              <img class="logo_login" src="/assets/imgs/dryfruit/logo/logo-white.svg" alt="logo"/>
+            </a>
+            <h3 class="p_0 mb-2 fw-semibold">Enter Code</h3>
+            <!-- <div class="d-flex gap-3">
+              <span class="d-block mb-4 text-secondary">Sent to de.tarsem@gmail.com</span> <span>Change</span>
+            </div> -->
+            <span class="d-block mb-4 text-secondary">OTP Sent on your mobile number</span>
+            <form class="login_forms pt-4" name="customerLogin" id="customerLogin" role="form" method="post"
+              action="/customer_login" enctype="multipart/form-data" autocomplete="off">
+              <div class="bg_white form-width mx-auto mb-5">
+
+                <div id="error-login">
+                  <!-- error will be shown here ! -->
+                </div>
+                <div class="d-flex justify-content-center gap-2" id="otp">
+                  <input type="text" class="form-control text-center otp-input" maxlength="1">
+                  <input type="text" class="form-control text-center otp-input" maxlength="1">
+                  <input type="text" class="form-control text-center otp-input" maxlength="1">
+                  <input type="text" class="form-control text-center otp-input" maxlength="1">
+                  <input type="text" class="form-control text-center otp-input" maxlength="1">
+                  <input type="text" class="form-control text-center otp-input" maxlength="1">
+              </div>
+                </div>
+                <input type="hidden" name="redirect_url" id="redirectURL" value="#{root.redirect_url}">
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section data-fragment="post_js_files">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="vendor/jquery-validation/jquery.validate.min.js"></script>
+  </section>
+  <script data-fragment="post_js" data-extract>
+    var recaptcha_response = '';
+    function verifyCaptcha(token) {
+      recaptcha_response = token;
+      document.getElementById('g-recaptcha-error').innerHTML = '';
+    }
+
+    $(document).ready(function () {
+      var isRememberChecked = '!{root.remember_me}';
+      if (isRememberChecked == 1) $(".rememberMeCheckBox").prop("checked", true);
+
+      $('#customerLogin').validate({
+        ignore: '.ignore',
+        errorClass: "my-error-class1",
+        validClass: "my-valid-class",
+        rules: {
+
+          "username": {
+            required: true,
+          },
+
+          "password": {
+            required: true,
+            minlength: 6
+          },
+        },
+        messages: {
+          "username": {
+            required: "Please enter your username or email",
+          },
+          "password": {
+            required: "Please enter your password",
+            minlength: "Password should be 6 character long"
+          },
+        },
+
+        submitHandler: submitForm
+
+      });
+    });
+
+    /* login submit */
+    function submitForm() {
+      // grecaptcha.ready(function() {
+      // do request for recaptcha token
+      // response is promise with passed token
+      // grecaptcha.execute('6LdkEEIcAAAAALRv303pNW3l8jfFl0AOqcFAnEdx', {action: 'create_comment'}).then(function(token) {
+      // add token to form
+      // $('#customerLogin').prepend('<input type="hidden" name="g-recaptcha-response" value="' + token + '">');
+      var redirectURL = $("#redirectURL").val();
+      var data = $("#customerLogin").serialize();
+      $.ajax({
+        dataType: 'json',
+        type: 'POST',
+        url: '/customer_login',
+        data: data,
+        beforeSend: function () {
+          $("#error-login").fadeOut();
+          $("#btn-login").html('<i class="fa fa-exchange" aria-hidden="true"></i> &nbsp; SENDING ...');
+        },
+        success: function (response) {
+          if (response.html == undefined || response.html == null) {
+            var responsecode = response.responseCode;
+            var message = response.message;
+          }
+          if (responsecode == 1) {
+
+            $("#btn-login").html('SIGNING IN ...');
+            if (response.user_type == 1) {
+              if (redirectURL)
+                setTimeout(' window.location.href = "/cart"; ', 2000);
+              else
+                setTimeout(' window.location.href = "/"; ', 2000);
+            }
+            else {
+              if (redirectURL)
+                setTimeout(' window.location.href = "/cart"; ', 2000);
+              else
+                setTimeout(' window.location.href = "/host/dashboard"; ', 2000);
+            }
+          } else {
+
+            $("#error-login").fadeIn(1000, function () {
+              $("#error-login").html('<div class="alert alert-danger error-loginMSG text-center errorMSG"> <i class="fa fa-exclamation-triangle"></i> &nbsp; ' + message + '</div>');
+              $("#btn-login").html('Login');
+              document.customerLogin.reset();
+              $('#customerLogin :input[name="username"]').focus();
+              $('div.my-error-class1').hide();
+              $(this).fadeOut(5000);
+              setTimeout(' location.reload(); ', 1000);
+            });
+          }
+        }
+      });
+      // return false;
+
+      // });
+      // });
+    }
+
+    $(document).ready(function (e) {
+
+      // Swiper: Slider
+      new Swiper('.swiper-container', {
+        loop: false,
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        slidesPerView: 13,
+        paginationClickable: true,
+
+        breakpoints: {
+          1080: {
+            slidesPerView: 1
+
+          },
+          480: {
+            slidesPerView: 1
+
+          }
+        }
+      });
+      $('.search-toggle').addClass('closed');
+
+      $('.search-toggle .search-icon').click(function (e) {
+        if ($('.search-toggle').hasClass('closed')) {
+          $('.search-toggle').removeClass('closed').addClass('opened');
+          $('.search-toggle, .search-container').addClass('opened');
+          $('#search-terms').focus();
+        } else {
+          $('.search-toggle').removeClass('opened').addClass('closed');
+          $('.search-toggle, .search-container').removeClass('opened');
+        }
+      });
+      $('.search-panel .dropdown-menu').find('a').click(function (e) {
+        e.preventDefault();
+        var param = $(this).attr("href").replace("#", "");
+        var concept = $(this).text();
+        $('.search-panel span#search_concept').text(concept);
+        $('.input-group #search_param').val(param);
+      });
+
+    });
+
+    $(document).ready(function () {
+      // Show hide popover
+      $(".dropdown").click(function () {
+        $(this).find(".dropdown-menu").slideToggle("fast");
+      });
+    });
+    $(document).on("click", function (event) {
+      var $trigger = $(".dropdown");
+      if ($trigger !== event.target && !$trigger.has(event.target).length) {
+        $(".dropdown-menu").slideUp("fast");
+      }
+    });
+  </script>
+  <script>
+
+    const inputs = document.querySelectorAll('.otp-input');
+
+    inputs.forEach((input, index) => {
+
+        // Move to next input
+
+        input.addEventListener('input', (e) => {
+
+            input.value = input.value.replace(/[^0-9]/g, '');
+
+            if (input.value && index < inputs.length - 1) {
+
+                inputs[index + 1].focus();
+
+            }
+
+        });
+
+        // Backspace support
+
+        input.addEventListener('keydown', (e) => {
+
+            if (e.key === 'Backspace' && !input.value && index > 0) {
+
+                inputs[index - 1].focus();
+
+            }
+
+        });
+
+    });
+
+</script>
+</div>

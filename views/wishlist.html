@@ -1,0 +1,97 @@
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+      <main>
+
+         <!-- Breadcrumb area start  -->
+         <div class="breadcrumb__area theme-bg-1 p-relative z-index-11 pt-95 pb-95">
+            <div class="breadcrumb__thumb" data-background="assets/imgs/bg/breadcrumb-bg-dryfruits.jpg"></div>
+            <div class="container">
+               <div class="row justify-content-center">
+                  <div class="col-xxl-12">
+                     <div class="breadcrumb__wrapper text-center">
+                        <h2 class="breadcrumb__title">Wishlist</h2>
+                        <div class="breadcrumb__menu">
+                           <nav>
+                              <ul>
+                                 <li><span><a href="index.html">Home</a></span></li>
+                                 <li><span>wishlist</span></li>
+                              </ul>
+                           </nav>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!-- Breadcrumb area start  -->
+
+         <!-- Cart area start  -->
+         <div class="cart-area section-space">
+            <div class="container">
+               <div class="row">
+                  <div class="col-12">
+                     <div class="table-content table-responsive">
+                        <table class="table">
+                           <thead>
+                              <tr>
+                                 <th class="product-thumbnail">Images</th>
+                                 <th class="cart-product-name">Product</th>
+                                 <th class="product-subtotal">Price</th>
+                                 <th class="product-remove">Remove</th>
+                              </tr>
+                           </thead>
+                           <tbody   data-if="root.wishlistActivities && root.wishlistActivities.length" data-for="item, key in root.wishlistActivities">
+                              <tr class="product">
+                                 <td data-th="Product" class="product-thumbnail"><a data-extract data-if="item.image"><img width="100" src="#{'/uploads/activity/'+item.image|h300}" alt="..." class="img-responsive w-100" /></a>
+                                 <div data-extract data-if="!item.image">
+                                    <div class="col-sm-2 hidden-xs"><img src="http://placehold.it/100x100" alt="..." class="img-responsive" /></div>
+                                 </div>
+                                 </td>
+                                 <td class="product-name"><a class="text-dark" href="/activity-detail/#{item.slug}">#{item.name}</a></td>
+                                 <td class="product-subtotal"><span class="amount">#{item.amount}</span></td>
+                                 <td class="product-remove">
+                                 <a class="deleteCartItem cursor-pointer text-danger" activity_id="#{item._id}" onclick="addWishlist('#{item._id}','#{root.userinfo.user._id}')"><i class="fa fa-times"></i></a>
+                                 </td>
+                              </tr>
+                           
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!-- Cart area end  -->
+
+      </main>
+    </div>
+    <section data-fragment="post_js_files">
+     
+    </section>
+    <script data-fragment="post_js" data-extract>
+         function addWishlist(id,userId){
+            let userResponse = confirm("Do you want to remove this product from wishlist?");
+            if (userResponse) {
+               const posted_data={
+                  user_id:userId,
+                  activity_id:id
+               }
+               $.ajax({
+                  type: "POST",
+                  url: "/create_wishList",
+                  data: posted_data,
+               }).done(function (data) {
+                  if(data.success){
+                  window.location.reload();
+
+                  }else{
+                     alert("Something went wrong on server side.");
+                  }
+               });
+            }
+         }
+    </script>
+</div>

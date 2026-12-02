@@ -1,0 +1,546 @@
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <style>
+      :root {
+        --star-size: 60px;
+        --star-color: #fff;
+        --star-background: #fc0;
+      }
+
+      .Stars {
+        --percent: calc(var(--rating) / 5 * 100%);
+        display: inline-block;
+        font-size: var(--star-size);
+        font-family: Times;
+        line-height: 1;
+        font-size: 20px;
+        display: inline-block;
+        width: auto;
+      }
+
+      .Stars::before {
+        content: "★★★★★";
+        letter-spacing: 3px;
+        background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+
+      .comments_section .media img {
+        width: 100%;
+        height: auto;
+        border-radius: 50%;
+        margin-right: 30px;
+      }
+
+      .datepicker-calendar {
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+        padding: 0px;
+        margin: 10px 0 15px;
+      }
+
+      .datepicker-calendar .datepicker-inline,
+      .datepicker table {
+        width: 100%;
+      }
+
+      .day {
+        font-weight: bold;
+      }
+
+      .datepicker table tr td.disabled,
+      .datepicker table tr td.disabled:hover {
+        color: #ddd !important;
+      }
+      .product-old-price,.product-new-price {font-size: 18px;}
+    </style>
+    <main class="profile_page">
+      <section id="breadcrumbs" class="breadcrumbs theme-bg-1 p-relative z-index-11 pt-95 pb-95">
+        <div class="breadcrumb__thumb" data-background="/assets/imgs/bg/breadcrumb-bg-dryfruits.jpg"
+          style="background-image: url('/assets/imgs/bg/breadcrumb-bg-dryfruits.jpg')"></div>
+        <div class="container">
+          <h2 class="breadcrumb__title proDetail">
+            Product Detail
+          </h2>
+        </div>
+      </section>
+      <div class="container">
+        <section class="services">
+          <div class="container">
+            <div class="row row-sm">
+              <div data-extract data-if="root.success_messages.length">
+                <div class="alert alert-success successMSG text-center">
+                  <i class="fa fa-check-square-o"></i> #{root.success_messages}
+                </div>
+              </div>
+              <div data-extract data-if="root.error_messages.length">
+                <div class="alert alert-danger errorMSG text-center">
+                  <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> #{root.error_messages}
+                </div>
+              </div>
+              <div class="col-md-6 _boxzoom">
+                <div class="_product-images">
+                  <div data-if="root.activity_detail.image" data-extract>
+                    <div class="picZoomer">
+                      <img class="my_img" src="#{'/uploads/activity/'+root.activity_detail.image}"
+                        alt="#{root.activity_detail.name}">
+                    </div>
+                  </div>
+                  <div data-if="!root.activity_detail.image" data-extract>
+                    <div class="picZoomer">
+                      <img class="my_img" src="/images/no-image.png" alt="Activingo-Image">
+                    </div>
+                  </div>
+                </div>
+                <div class="zoom-thumb">
+                  <ul class="piclist">
+                    <li data-if="root.activity_detail.image" data-extract>
+                    <li><img src="#{'/uploads/activity/'+root.activity_detail.image}" alt=""></li>
+                    </li>
+                    <li data-if="!root.activity_detail.image" data-extract>
+                    <li><img src="/images/no-image.png" alt=""></li>
+                    </li>
+                    <span data-extract data-if="root.activity_detail.images && root.activity_detail.images.length"
+                      data-for="im, index in root.activity_detail.images">
+                      <li><img src="#{'/uploads/activity/'+im}" alt=""></li>
+                    </span>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="_product-detail-content pt-md-0 pt-70">
+                  <div class="product-links sold_stars pb-2">
+                    <p class="_p-name"> #{root.activity_detail.short_name} </p>
+                    <!-- Review Rating -->
+                    <div data-extract data-if="root.avgRating && root.avgRating.averageRating">
+                      <div class="Stars" style="--rating: #{root.avgRating.averageRating};"
+                        aria-label="Rating of this product is 2.3 out of 5."></div>
+                      <a class="text-muted" href="#reviews-comment"><span data-extract
+                          data-if="root.activity_detail.reviews && root.activity_detail.reviews.length">#{root.activity_detail.reviews.length}
+                          Reviews </span></a>
+                    </div>
+                    <!-- <div>
+				          <span class="_p-name mr-10 fw-bold" data-if="root.activity_detail.user_id"> #{root.activity_detail.user_id.name} </span>
+                  <a class="btn btn-sm btn-primary" href="/host-profile/#{root.activity_detail.user_id.username}">View Host</a>
+                  </div> -->
+                  </div>
+                  <div class="_p-price-box">
+                    <form action="/create_booking" name="buyActivityForm" id="buyActivityForm" method="post"
+                      accept-charset="utf-8">
+                      <input type="hidden" name="activity_id" value="#{root.activity_detail._id}" />
+                      <input type="hidden" name="host_id" value="#{root.activity_detail.user_id._id}" />
+                      <input type="hidden" name="price" value="#{root.activity_detail.amount}" />
+                      <input type="hidden" name="activityUrl" value="#{root.activity_detail.slug}" />
+                      <!-- <div class="p-list">
+                        <span class="price">MRP: ₹ #{root.activity_detail.amount} </span>
+                      </div> -->
+                      <div class="product-price mb-4 d-flex flex-column">
+                            <!-- <span class="product-old-price text-muted me-2"><del><span class="me-2">MRP:</span> ₹#{root.activity_detail.amount}</del> <span class="text-dark fw-normal small ps-2">Incl. of taxes</span></span> -->
+                         
+                          <span class="text-success"><span class="text-muted">Price:</span> ₹#{root.activity_detail.amount} <span class="text-dark fw-normal small ps-2">Incl. of taxes</span></span>
+                      </div>
+                      <!-- <div class="p-list">
+                      <span data-extract data-if="root.activity_detail.start_date">       
+                      @{date = new Date(root.activity_detail.start_date)}
+                      @{start_date = date.getMonth() + 1 + '/' + date.getDate() + '/' + date.getFullYear()} 
+                      </span>
+                      @{end_date=''}
+                      <span  data-extract data-if="root.activity_detail.end_date"> 
+                      @{edate = new Date(root.activity_detail.end_date)}
+                      @{end_date = edate.getMonth() + 1 + '/' + edate.getDate() + '/' + edate.getFullYear()} 
+                      </span>
+                      <p> <b>Activity Date: </b> <span data-extract data-if="root.activity_detail.end_date>=root.currentDateTime">#{start_date}</span> <span data-extract data-if="root.activity_detail.end_date<root.currentDateTime">Activity Expired</span></p>
+                      <p> <b>Start Time:</b> #{root.activity_detail.start_time}</p>
+                      <p class=""> <b>Week Days:</b> <span data-extract data-if="root.activity_detail.weekday" data-for="value, index in root.activity_detail.weekday">@{comma_after_ct = (index < root.activity_detail.weekday.length-1 ? ',' : '');} #{value|title} #{comma_after_ct}</span> </p>
+                      <p class=""> <b>Time Zone: </b>
+                        <span data-extract data-if="root.activity_detail.timezone==-8.0"> PST </span>
+                        <span data-extract data-if="root.activity_detail.timezone==-7.0"> MST </span>
+                        <span data-extract data-if="root.activity_detail.timezone==-6.0"> CST </span>
+                        <span data-extract data-if="root.activity_detail.timezone==-5.0"> EST </span>
+                      </p>
+                      <p> <b>Duration of Activity: </b>#{root.activity_detail.duration} #{root.activity_detail.duration_type}</p>
+                    </div> -->
+
+                      <div data-extract data-if="root.activity_detail.how_it_works_options=='add_to_cart'">
+                        <div class="_p-qty-and-cart">
+                          <div class="_p-add-cart">
+                            <button class="btn dryfruit-bg solid-btn btn-lg w-100 text-white rounded m-0" tabindex="0">
+                              <i class="fa fa-shopping-cart"></i> Add
+                              to Cart</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="_p-add-cart my-4 py-4">
+                        <b class="d-block mb-2">Quantity</b>
+                        <div class="_p-qty d-inline-flex justify-content-start align-items-center border">
+                          <div class="value-button decrease_" id="" value="Decrease Value">-</div>
+                          <input type="number" name="quantity" id="quantity" class="quantity-box" value="1" min="1" />
+                          <div class="value-button increase_" id="" value="Increase Value">+</div>
+                        </div>
+                      </div>
+                      <!-- <div class="_p-features">
+                      <span> <b>Location:</b></span>
+                      <span data-extract data-if="root.activity_detail.address">#{root.activity_detail.address}</span>
+                      <span data-extract data-if="root.activity_detail.city">, #{root.activity_detail.city}</span>
+                      <span data-extract data-if="root.activity_detail.state">, #{root.activity_detail.state}</span>
+                    </div> -->
+                      <div class="accordion" id="activityAccordion">
+
+                        <!-- Description -->
+                        <div class="accordion-item">
+                          <h2 class="accordion-header" id="headingDesc">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                              data-bs-target="#collapseDesc">
+                              Description
+                            </button>
+                          </h2>
+                          <div id="collapseDesc" class="accordion-collapse collapse show"
+                            data-bs-parent="#activityAccordion">
+                            <div class="accordion-body">
+                              !{root.activity_detail.description}
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- How it Works -->
+                        <div class="accordion-item"
+                          data-if="root.activity_detail.how_it_works && root.activity_detail.how_it_works!='null'">
+
+                          <h2 class="accordion-header" id="headingHow">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                              data-bs-target="#collapseHow">
+                              How it Works
+                            </button>
+                          </h2>
+
+                          <div id="collapseHow" class="accordion-collapse collapse" data-bs-parent="#activityAccordion">
+                            <div class="accordion-body">
+
+                              <div
+                                data-if="root.activity_detail.activity_type==1 || root.activity_detail.activity_type==2">
+                                <p data-if="root.activity_detail.how_it_works_options=='add_to_cart'">
+                                  Click “Add to Cart” and follow the prompt to complete your transaction...
+                                </p>
+
+                                <p data-if="root.activity_detail.how_it_works_options=='book_now'">
+                                  Select Date and time, then Click “BOOK NOW”...
+                                </p>
+                              </div>
+
+                              <div data-if="root.activity_detail.activity_type==3">
+                                <p>
+                                  Click “Add to Cart” and follow the prompt...
+                                </p>
+                              </div>
+
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Refund Policy -->
+                        <div class="accordion-item">
+                          <h2 class="accordion-header" id="headingRefund">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                              data-bs-target="#collapseRefund">
+                              Refund Policy
+                            </button>
+                          </h2>
+                          <div id="collapseRefund" class="accordion-collapse collapse"
+                            data-bs-parent="#activityAccordion">
+                            <div class="accordion-body">
+                              !{root.activity_detail.refund_policy}
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Coupon -->
+                        <div class="accordion-item" data-if="root.couponExists">
+                          <h2 class="accordion-header" id="headingCoupon">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                              data-bs-target="#collapseCoupon">
+                              Coupon Code
+                            </button>
+                          </h2>
+                          <div id="collapseCoupon" class="accordion-collapse collapse"
+                            data-bs-parent="#activityAccordion">
+                            <div class="accordion-body">
+                              #{root.couponExists.title}
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Rating Section -->
+          </div>
+        </section>
+
+        <section class="sec border-top border-light d-none">
+          <div class="container">
+            <div class="row">
+              <div class="section-title mb-3">
+                <p>Related Products</p>
+              </div>
+            </div>
+            <div class="row prow-crousel  d-flex align-items-stretch">
+              <div class="col-md-12 list-slider mt-4 d-flex">
+                <div class="owl-carousel common_wd  owl-theme d-flex align-items-stretch" id="recent_post"
+                  data-for="activity_schedule, key in root.similarActivities">
+                  <div class="item d-flex align-items-stretch">
+                    <article class="card blog-card position-relative zindex-1 pb-3 d-flex align-items-stretch">
+
+                      <div data-if="!activity_schedule.image" data-extract>
+                        <a href="javascript:void(0);">
+                          <img src="/images/no-image.png">
+                        </a>
+                      </div>
+                      <div data-if="activity_schedule.image" data-extract>
+                        <a href="javascript:void(0);">
+                          <img src="#{'/uploads/activity/'+activity_schedule.image|h300}" alt="#{activity_schedule.short_name}">
+                        </a>
+                      </div>
+                      <div class="card-body  product-details">
+                        <h4 class="card-title"> <a
+                            href="#{'/activity-detail/'+activity_schedule.slug}">#{activity_schedule.short_name|title}</a>
+                        </h4>
+                        <span class="section-title-border"></span>
+                        <div class="offer-price">Price <i class="fa fa-inr"></i>#{activity_schedule.amount}</div>
+                      </div>
+                      <div class="btn-box text-center">
+                        <a class="btn btn-primary" href="#{'/activity-detail/'+activity_schedule.slug}">Read More </a>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- related products -->
+        <section class="discount-area p-relative section-space">
+          <div class="container">
+            <div class="section-title-wrapper-4 mb-40">
+              <h2 class="section-title-4">Related Product</h2>
+            </div>
+            <div class="discount-main p-relative">
+              <div class="discount-slider-navigation dryfruit__navigation">
+                <button type="button" class="discount-slider-button-prev"><i class="fa-regular fa-angle-left"></i>
+                </button>
+                <button type="button" class="discount-slider-button-next"><i
+                    class="fa-regular fa-angle-right"></i></button>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-xxl-12">
+                  <div class="swiper furuniture-active">
+                    <div class="swiper-wrapper" id="recent_post"
+                      data-for="activity_schedule, key in root.similarActivities">
+                      <div class="swiper-slide">
+                        <div class="product-item dryfruit__product">
+                          <div data-if="activity_schedule.image" data-extract>
+                            <div class="product-thumb theme-bg-2">
+                              <a href="#{'/activity-detail/'+activity_schedule.slug}" target="_blank"><img
+                                  src="#{'/uploads/activity/'+activity_schedule.image|h300}" alt="#{activity_schedule.short_name}"
+                                  height="220px"></a>
+                            </div>
+                          </div>
+                          <div class="product-content">
+                            <h4 class="product-title"><a href="#{'/activity-detail/'+activity_schedule.slug}"
+                                target="_blank">#{activity_schedule.short_name|title}</a></h4>
+
+                            <div class="product-price">
+                              <span class="product-new-price">Price <i
+                                  class="fa fa-inr"></i>#{activity_schedule.amount}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- related products -->
+      </div>
+    </main>
+  </div>
+  <section data-fragment="post_js_files">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-zoom/1.7.21/jquery.zoom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-datepicker/bootstrap-datepicker.min.css">
+    <!-- ================== PAGE LEVEL VENDOR SCRIPTS ==================-->
+    <script src="/assets/vendor/moment/min/moment.min.js"></script>
+    <script src="/assets/vendor/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+  </section>
+  <script data-fragment="post_js" data-extract>
+
+    // Get user Detail
+    var loggedInUser = `!{root.user_detail._id}`;
+    var loggedInUserAddress = '!{root.user_detail.address}';
+    var loggedInUserCity = '!{root.user_detail.city}';
+    var loggedInUserState = '!{root.user_detail.state}';
+    var loggedInUserZip = '!{root.user_detail.zip}';
+
+
+    (function ($) {
+      $.fn.picZoomer = function (options) {
+        var opts = $.extend({}, $.fn.picZoomer.defaults, options),
+          $this = this,
+          $picBD = $('<div class="picZoomer-pic-wp"></div>').css({ 'width': opts.picWidth + 'px', 'height': opts.picHeight + 'px' }).appendTo($this),
+          $pic = $this.children('img').addClass('picZoomer-pic').appendTo($picBD),
+          // $cursor = $('<div class="picZoomer-cursor"><i class="f-is picZoomCursor-ico"></i></div>').appendTo($picBD),
+          // cursorSizeHalf = {w:$cursor.width()/2 ,h:$cursor.height()/2},
+          $zoomWP = $('<div class="picZoomer-zoom-wp"><img src="" alt="" class="picZoomer-zoom-pic"></div>').appendTo($this),
+          $zoomPic = $zoomWP.find('.picZoomer-zoom-pic'),
+          picBDOffset = { x: $picBD.offset().left, y: $picBD.offset().top };
+
+
+        opts.zoomWidth = opts.zoomWidth || opts.picWidth;
+        opts.zoomHeight = opts.zoomHeight || opts.picHeight;
+        var zoomWPSizeHalf = { w: opts.zoomWidth / 2, h: opts.zoomHeight / 2 };
+
+        //zoom
+        // $zoomWP.css({'width':opts.zoomWidth+'px', 'height':opts.zoomHeight+'px'});
+        // $zoomWP.css(opts.zoomerPosition || {top: 0, left: opts.picWidth+30+'px'});
+        //zoom
+        // $zoomPic.css({'width':opts.picWidth*opts.scale+'px', 'height':opts.picHeight*opts.scale+'px'});
+
+        //
+        // $picBD.on('mouseenter',function(event){
+        // 	$cursor.show();
+        // 	$zoomWP.show();
+        // 	$zoomPic.attr('src',$pic.attr('src'))
+        // }).on('mouseleave',function(event){
+        // 	$cursor.hide();
+        // 	$zoomWP.hide();
+        // }).on('mousemove', function(event){
+        // 	var x = event.pageX-picBDOffset.x,
+        // 		y = event.pageY-picBDOffset.y;
+
+        // 	$cursor.css({'left':x-cursorSizeHalf.w+'px', 'top':y-cursorSizeHalf.h+'px'});
+        // 	$zoomPic.css({'left':-(x*opts.scale-zoomWPSizeHalf.w)+'px', 'top':-(y*opts.scale-zoomWPSizeHalf.h)+'px'});
+
+        // });
+        return $this;
+
+      };
+      $.fn.picZoomer.defaults = {
+        picHeight: 460,
+        scale: 2.5,
+        zoomerPosition: { top: '0', left: '380px' },
+
+        zoomWidth: 400,
+        zoomHeight: 460
+      };
+    })(jQuery);
+
+    $(document).ready(function () {
+
+      // Timeslot select
+
+
+      $('.picZoomer').picZoomer();
+      $('.piclist li').on('click', function (event) {
+        var $pic = $(this).find('img');
+        $('.picZoomer-pic').attr('src', $pic.attr('src'));
+      });
+
+      var owl = $('#recent_post');
+      owl.owlCarousel({
+        margin: 20,
+        dots: false,
+        nav: true,
+        navText: [
+          "<i class='fa fa-chevron-left'></i>",
+          "<i class='fa fa-chevron-right'></i>"
+        ],
+        autoplay: true,
+        autoplayHoverPause: true,
+        responsive: {
+          0: {
+            items: 2
+          },
+          600: {
+            items: 3
+          },
+          1000: {
+            items: 5
+          },
+          1200: {
+            items: 4
+          }
+        }
+      });
+      // Add Class
+      $('.prow-crousel .owl-stage-outer').addClass('d-flex align-items-stretch');
+      $('.prow-crousel .owl-stage').addClass('d-flex align-items-stretch');
+      $('.prow-crousel .owl-item').addClass('d-flex align-items-stretch');
+
+      $('.decrease_').click(function () {
+        decreaseValue(this);
+      });
+      $('.increase_').click(function () {
+        increaseValue(this);
+      });
+      function increaseValue(_this) {
+        var value = parseInt($(_this).siblings('input#quantity').val(), 10);
+        value = isNaN(value) ? 0 : value;
+        value++;
+        $(_this).siblings('input#quantity').val(value);
+      }
+
+      function decreaseValue(_this) {
+        var value = parseInt($(_this).siblings('input#quantity').val(), 10);
+        value = isNaN(value) ? 0 : value;
+        value < 1 ? value = 1 : '';
+        value--;
+        $(_this).siblings('input#quantity').val(value);
+      }
+
+      $('#review-form').validate({
+        ignore: '.ignore',
+        errorClass: "my-error-class1",
+        validClass: "my-valid-class",
+        rules: {
+
+          "rating": {
+            required: true,
+          },
+          "review_message": {
+            required: true,
+          },
+        },
+        messages: {
+
+          "rating": {
+            required: "Please provide a rating",
+          },
+          "review_message": {
+            required: "Please enter your message",
+          },
+        }
+      });
+      // Rating Checkbox Functionality
+      $(".rating-checkbox").on("click", function () {
+        var selectedReviewVal = $(this).val();
+        $(".rating-checkbox").prop('checked', false);
+        $("input[name='rating']").each(function () {
+          var checkedVal = $(this).val();
+          if (checkedVal <= selectedReviewVal)
+            $(this).prop('checked', true);
+        });
+      })
+    }); 
+  </script>
+</div>

@@ -1,0 +1,103 @@
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+      <main class="bg_blue">
+        <div class="main-section categories-view1-full">
+          <span class="light-transparent"></span>
+          <div class="container">
+            <div class="row">
+
+              <div class="col-md-12">
+
+                <!-- FancyTitle -->
+                <div class="fancy-title-view1 fancy-title-view1-color">
+                  <h2>Welcome #{root.userinfo.user.username|title} to Customer Dashboard</h2>
+                </div>
+                <!-- FancyTitle -->
+
+                <!-- Categories List -->
+                <div class="categories categories-view1">
+                  <ul class="row">
+                    <li class="col-md-4">
+              				<a href="/customer/account">
+              					<div class="categories-view1-wrap">
+              						<i class="fa fa-lock text-success"></i>
+              						<p class="mb-0">Profile, Login & security</p>
+              						<small>Edit name, address, and mobile number</small>
+              						<span>01</span>
+              					</div>
+              				</a>
+                    </li>
+                    <li class="col-md-4">
+              				<a href="/customer/order-history">
+              					<div class="categories-view1-wrap">
+              					  <i class="fa fa-shopping-cart text-success" aria-hidden="true"></i>
+              						<p class="mb-0">Orders History</p>
+              						<small>Product Orders</small>
+              						<span>02</span>
+              					</div>
+              				</a>
+                    </li>
+                    <!-- <li class="col-md-4">
+                      <a href="/customer/activity-calendar">
+                        <div class="categories-view1-wrap">
+                           <i class="fa fa-calendar"></i>
+                          <p class="mb-0">Calendar</p>
+                          <small>Product Calendar</small>
+                          <span>03</span>
+                        </div>
+                      </a>
+                    </li> -->
+                    <!-- <li class="col-md-4">
+                      <a href="#"><div class="categories-view1-wrap">
+                        <i class="fa fa-address-card"></i>
+                        <p class="mb-0">Manage Requests</p>
+                        <small>Refunds & Requests</small>
+                        <span>04</span>
+                      </div>
+        			       </a>
+                    </li> -->
+                    <!-- <li class="col-md-4">
+                      <a href="/customer/contact-support"><div class="categories-view1-wrap">
+                        <i class="fa fa-address-card" aria-hidden="true"></i>
+                        <p class="mb-0">Contact Support</p>
+                        <small>Contact The Mini Trunk Support</small>
+                        <span>04</span>
+                      </div>
+                     </a>
+                    </li> -->
+                    <!-- <li class="col-md-4">
+                      <a href="/customer/customerLoyalty"><div class="categories-view1-wrap">
+                        <i class="fa fa-address-card" aria-hidden="true"></i>
+                        <p class="mb-0">Customer Loyalty Program</p>
+                        <small>Birthday Gifts, Offers etc.</small>
+                        <span>05</span>
+                      </div>
+                     </a>
+                    </li> -->
+                    <!-- <li class="col-md-4">
+                      <a href="/customer/message"><div class="categories-view1-wrap">
+                        <i class="fa fa-address-card" aria-hidden="true"></i>
+                        <p class="mb-0">Messages</p>
+                        <small>Send Messages To Host </small>
+                        <span>06</span>
+                      </div>
+                     </a>
+                    </li> -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <section data-fragment="post_js_files">
+      
+    </section>
+    <script data-fragment="post_js" data-extract>
+        
+    </script>
+</div>

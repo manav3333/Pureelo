@@ -1,0 +1,179 @@
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <style>
+      .box_subs{
+        position:relative;
+      }
+      .box_subs .card::after,
+      .box_subs .card img {
+        border-radius: 50%;
+      }
+
+      .box_subs .card{
+        display: flex;
+        color:#fff;
+      }
+      .box_subs .card {
+          padding: 35px;
+          border-radius: 10px;
+          /* background: linear-gradient(135deg, #3e3e3e, #736cc7);*/
+          /* max-width: 500px; */
+          box-shadow: 0 0 30px rgb(0 0 0 / 15%);
+          /* margin: 1rem; */
+          position: relative;
+          transform-style: preserve-3d;
+          overflow: hidden;
+          background: #0d216d;
+      }
+      .box_subs .card:before,
+      .box_subs .card:after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+      }
+      .box_subs .card:before {
+        width: 100%;
+        height: 100%;
+        border: 1px solid #FFF;
+        border-radius: 10px;
+        top: -.7rem;
+        left: -.7rem;
+      }
+      .box_subs .card:after {
+        height: 15rem;
+        width: 15rem;
+        background-color: #1592cd;
+        top: -8rem;
+        right: -8rem;
+        box-shadow: 2rem 6rem 0 -3rem #FFF
+      }
+      .box_subs:before{
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          filter: blur(50px);
+      }
+      .box_subsox:nth-child(3),.box_subs:nth-child(3)::before{
+          background: linear-gradient(135deg, #00b09b, #96c93d);
+      }
+      .box_subs h2 label {
+          font-size: 25px !important;
+          color: #fff;
+          font-weight: bold;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          border-bottom: 1px solid #797790;
+          padding-bottom: 10px;
+      }
+      @media screen and (max-width: 450px) {
+        .box_subs .card {
+          display: block;
+        }
+        .subscription-button{
+          display: block;
+        }
+      }
+      
+      .subscription-button {
+    display: flex;
+      }
+      .form-group.mb-0.mt-2.Add-Subscription {
+    margin-left: 30px;
+}
+@media screen and (max-width: 1500px) {
+                .subscription-button{
+          display: block;
+        }
+        .form-group.mb-0.mt-2.Add-Subscription {
+         margin-left: 0px;
+        }
+      }
+    </style>
+    <main class="page payment-page">
+      <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <span class="zg-banner-text">
+          My Subscription
+          </span>
+        </div>
+      </section>
+      <!-- end of order-container -->    
+      <div class="container mt-5 mb-5">
+          <div class="col-sm-4 box_subs">
+            <div data-if="root.user_detail.subscriptionPlanId" data-extract>
+              <div class="card">
+                <div class="form-group mb-0">
+                  <h2><label for="inputName">Subscription</label></h2>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="inputName"><b>Plan:</b> #{root.user_detail.subscriptionPlanName}</label>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="inputName"><b>Amount:</b> $#{root.user_detail.subscriptionPlanPrice}</label>
+                </div>
+                <div class="form-group mb-0">
+                  @{nextDueDate=""}
+                  <span data-extract data-if="root.user_detail.subscriptionPlanEndDate">
+                    @{expiredAt = root.user_detail.subscriptionPlanEndDate?new Date(root.user_detail.subscriptionPlanEndDate):''}
+                    @{m_names = new Array("January", "February", "March","April", "May", "June", "July", "August", "September", "October", "November", "December")}
+                    @{curr_date = expiredAt.getDate()}
+                    @{curr_month = expiredAt.getMonth()}
+                    @{curr_year = expiredAt.getFullYear()}
+                    @{nextDueDate = curr_date+" "+m_names[curr_month]+", " +curr_year }
+                  </span>
+                  <label for="inputName"><b>Next Due Date:</b> #{nextDueDate} </label>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="inputName"><b>Status:</b> <span data-extract data-if="root.user_detail.subscriptionPlanStatus==1">Active</span></label>
+                </div>
+                <div class="subscription-button">
+                  <div class="form-group mb-0 mt-2">
+                    <!-- <a href="javascript:void(0)" id="cancelSubscription" class="btn btn-danger">Cancel Subscription</a> -->
+                  </div>
+                  <div class="form-group mb-0 mt-2 Add-Subscription" data-if="root.user_detail.subscriptionPlanId!='P-2AR75963L3129274UMEI2S2Q'">
+                    <a href="/host/subscription" class="btn btn-primary">Upgrade Now</a>
+                  </div>
+                </div>
+              </div>
+              </div>
+              <div data-if="!root.user_detail.subscriptionPlanId" data-extract>
+                <div class="card">
+                <div class="form-group mb-0">
+                  <h2><label for="inputName">Subscription</label></h2>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="inputName"><b>Plan:</b> HOSTS ESSENTIALS PLAN</label>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="inputName"><b>Amount:</b> $0.00</label>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="inputName"><b>Status:</b> Active </label>
+                </div>
+                <div class="subscription-button">
+                  <div class="form-group mb-0 mt-2 Add-Subscription">
+                    <a href="/host/subscription" class="btn btn-primary">Upgrade Now</a>
+                  </div>
+                </div>
+                </div>
+              </div>
+          </div>
+      </div>
+    </main>
+  </div>
+  <section data-fragment="post_js_files">
+  </section>
+  <script data-fragment="post_js" data-extract>
+    $(document).ready(function(){
+      $("#cancelSubscription").on("click", function(){
+        
+      });
+    });
+  </script>
+</div>

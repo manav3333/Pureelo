@@ -1,0 +1,116 @@
+
+
+            <table data-if="cartItems && cartItems.items && cartItems.items.length" id="cart" class="table table-hover table-condensed bg-white">
+              <thead>
+                <tr>
+                  <th style="width:50%">Product</th>
+                  <th style="width:10%">Price</th>
+                  <th style="width:8%">Quantity</th>
+                  <th style="width:22%" class="text-center">Subtotal</th>
+                  <th style="width:10%">Action</th>
+                </tr>
+              </thead>
+              <tbody data-for="item, key in cartItems.items">
+                <tr class="product">
+                  <td data-th="Product">
+                    <div class="row align-items-center">
+                      <div data-extract data-if="item.activityId.image">
+                        <div class="col-sm-2 hidden-xs"><img src="#{'/uploads/activity/'+item.activityId.image|h300}" alt="..." class="img-responsive w-100" /></div>
+                      </div>
+                      <div data-extract data-if="!item.activityId.image">
+                        <div class="col-sm-2 hidden-xs"><img src="http://placehold.it/100x100" alt="..." class="img-responsive" /></div>
+                      </div>
+                      <div class="col-sm-10">
+                        <h4 class="nomargin"><a class="text-dark" href="/activity-detail/#{item.activityId.slug}">#{item.activityId.name}</a></h4>
+                        <p class="mb-0">Sold By: #{item.activityId.user_id.name}</p>
+                        <p data-if="item.howItWorks=='book_now'">Date: <span data-if="item.bookingExpired==1" class="text-danger"><b>Expired</b></span>
+                          <span data-if="item.bookingExpired==false">
+                            @{bookingDate = new Date(item.booking_date)}
+                            @{bookingDate = bookingDate.getMonth() + 1 + '/' + bookingDate.getDate() + '/' + bookingDate.getFullYear()}#{bookingDate} #{item.timeSlot}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-th="Price" class="product-price dryfruit-clr">#{item.price}</td>
+                  <td data-th="Quantity" class="product-quantity-col">
+                    <input type="number" class="form-control text-center product-quantity" id="#{item.activityId._id}" value="#{item.quantity}">
+                    <input type="hidden" class="product-taxrate" id="#{'gst_'+item.activityId._id}" value="0.00">
+                  </td>
+                  <td data-th="Subtotal" class="text-center product-line-price">#{item.total}</td>
+                  <td class="actions" data-th="">
+                    <!-- <button class="btn btn-info btn-sm"><i class="fa fa-refresh"></i></button> -->
+                    <a class="deleteCartItem cursor-pointer text-danger" activity_id="#{item.activityId._id}"><i class="fa fa-trash"></i></a>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="visible-xs">
+
+                  <td class="text-left" colspan="2">
+                    <div class="d-flex align-items-center gap-2">
+                      <div><input type="text" id="couponCode" class="form-control mb-0" placeholder="COUPON CODE" /></div>
+                      <div><button type="button" class="btn btn-secondary btn-lg" id="apply-coupon">Apply Coupon</button></div>
+                    </div>
+                  </td>
+
+                  <td class="text-right" colspan="5"> 
+                    <div class="totals">
+                      <div class="totals-item">
+                        <label>Subtotal</label>
+                        <div class="totals-value" id="cart-subtotal">#{root.cart_detail.subTotal}</div>
+                      </div>
+                      <!-- <div class="totals-item">
+                        <label>GST / SGST Tax</label>
+                        <div class="totals-value" id="cart-tax">0.00</div>
+                      </div> -->
+                      <div class="totals-item">
+                        <label>Discount</label>
+                        <div class="totals-value" id="cart-discount">0.00</div>
+                      </div>
+                      <!-- <div class="totals-item">
+                        <label>Shipping</label>
+                        <div class="totals-value" id="cart-shipping">15.00</div>
+                      </div> -->
+                      <!-- <div class="totals-item totals-item-total">
+                        <label>Grand Total</label>
+                        <div class="totals-value" id="cart-total">90.57</div>
+                      </div> -->
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-left hidden-xs" colspan="2">
+                    <div class="row">
+                      <div class="col-md-5"></div>
+                      <div class="col-md-4"></div>
+                    </div>
+                  </td>
+                  <td class="hidden-xs text-right" colspan="5">
+                    <div class="totals"><div class="totals-item totals-item-total">
+                      <label><strong>Grand Total</strong></label>
+                      <div class="totals-value" id="cart-total"><strong> </strong></div>
+                      <input type="hidden" name="cartTotal" id="cartTotal" value="" />
+                      <input type="hidden" name="cartSubTotal" id="cartSubTotal" value="" />
+                      <input type="hidden" name="cartTax" id="cartTax" value="0" />
+                      <input type="hidden" name="discountAmount" id="discountAmount" value="0" />
+                    </div>
+                    </div>
+                  </td>
+                </tr>
+              <tr>
+                  <td><a href="/" class="btn btn-dark btn-lg"><i class="fa fa-angle-left"></i> Continue Shopping</a></td>
+                  <td colspan="2" class="hidden-xs"></td>
+
+                  <td colspan="2" class="text-end">
+                      <!-- <span data-extract data-if="root.cart_detail.subTotal>0 && root.paymentOption=='PAYPAL'"><div id="paypal-button"></div></span>
+                      <span data-extract data-if="root.cart_detail.subTotal<=0"><button type="button" class="btn btn-primary btn-md" id="cartPay">Pay With Paypal</button></span>
+                      <span data-extract data-if="root.cart_detail.subTotal>0 && root.paymentOption=='NEXT_CHECKOUT'">
+                        <a onclick="return checkExpiredBookingDate(event, #{cartItems.items[0].bookingExpired}, '!{cartItems.items[0].checkoutUrl}')" href="#{cartItems.items[0].checkoutUrl}" class="btn btn-primary btn-md" id="proceedToCheckoutBtn">Proceed to Checkout <i class="fa fa-angle-right"></i></a>
+                      </span> -->
+                      <!-- Add a button to trigger Razorpay Checkout -->
+                      <button type="button" class="btn btn-primary  btn-lg" id="payment-button">Proceed to Checkout</button>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>

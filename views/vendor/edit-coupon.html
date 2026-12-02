@@ -1,0 +1,147 @@
+<style>
+  form#couponForm {
+    max-width: 600px;
+}
+</style>
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+      <main class="profile_page ">
+		<section id="breadcrumbs" class="breadcrumbs">
+              <div class="container">
+                <nav aria-label="breadcrumb " class="zg-banner-text">
+          <ol class="breadcrumb pl-0 mb-0 d-flex justify-content-center">
+            
+            <li class="breadcrumb-item" aria-current="page">Edit Coupon</li>
+          </ol>
+        </nav>
+              </div>
+        </section>
+         <div class="container d-flex align-items-center rounded  mt-5 mb-5 justify-content-center">
+            <div class="bg-white row">
+      				<div class="col-md-12">
+        				<form class="row" name="couponForm" id="couponForm" method="POST" action="" enctype="multipart/form-data" autocomplete="off">
+        				
+    				          <div class="col-md-12">
+                        
+                        <div class="p-3 py-5">
+                            <input type="hidden" name="user_id" value="#{root.user_detail._id}" />
+                            
+                            
+                            <div class="row mt-3">
+                                <div class="col-md-12 mb-3"><label class="labels">Coupon Title </label><input type="text" class="form-control" value="#{root.edit_info.title}" placeholder="Coupon Title" name="title" id="title"></div>
+                                <div class="col-md-12 mb-3"><label class="labels">Description</label><input type="text" class="form-control" placeholder="Description" value="#{root.edit_info.title}" name="description" id="description"></div>
+                                <div class="col-md-12 mb-3">
+                                  <label class="labels">Discount Type</label>
+                                  <select class="form-control" id="discountType" name="discountType" data-for="" selected_value="">
+                                    <option value="">Select A State</option>
+                                    
+                                    <option value="PD" data-attribute-selected="root.edit_info.discountType === 'PD'">Percentage Discount</option>
+                                    <option value="FCD" data-attribute-selected="root.edit_info.discountType === 'FCD'">Fixed Cart Discount</option>
+                                    <option value="FPD" data-attribute-selected="root.edit_info.discountType === 'FPD'">Fixed Product Discount</option>
+                                    <option value="RAD" data-attribute-selected="root.edit_info.discountType === 'RAD'">Recurring Activity Discount</option>
+                                </select>
+                                </div>
+                                <div class="col-md-12 mb-3"><label class="labels">Amount</label><input type="number" class="form-control" placeholder="Amount" value="#{root.edit_info.amount}" name="amount" name="amount" ></div>
+
+                                @{expireAt = root.edit_info.expireDate.toJSON()} 
+                                @{expire_date = expireAt.substring(0,10)}
+ 
+                                <div class="col-md-12 mb-3"><label class="labels">Expire Date</label><input type="date" class="form-control" placeholder="Expire Date" value="#{expire_date}" name="expireDate" name="expireDate" ></div>
+                                
+                                <div class="col-md-12 mb-3">
+                                  <label class="labels">Activity <a href="javascript:void(0)" data-toggle="tooltip" title="You can choose multiple Activities"><i class="fa fa-question-circle"></i></a></label>
+                                  <select class="form-control select2" id="forActivity" name="forActivity" data-for="value, key in root.activity" multiple="multiple" selected_value="@{root.edit_info.forActivity}">
+                                    <option value="#{value._id}">#{value.name}</option>
+                                  </select>
+                                </div>
+                            </div>
+                           
+                            <div class="mt-5 text-center">
+                              <button class="btn btn-primary profile-button mr-2" type="submit">Update Coupon</button>
+                              <a href="/host/coupons" class="btn btn-danger" type="submit" id="cancel-profile-btn">Cancel</a>
+                            </div>
+                        </div>
+                    </div>
+  				        </form>
+  				      </div>
+               
+                
+            </div>
+         </div>
+      </main>
+    </div>
+    <section data-fragment="post_js_files">
+      <!-- ================== PAGE LEVEL VENDOR SCRIPTS ==================-->
+      <script src="/assets/vendor/select2/select2.min.js"></script>
+      <script src="/assets/js/jquery.mask.min.js"></script>
+      <link rel="stylesheet" href="/vendor/select2/select2.min.css">
+      <script src="/vendor/sweetalert2/dist/sweetalert2@10.js"></script>
+    </section>  
+    <script data-fragment="post_js" data-extract>
+      // Tooltip
+      // $('[data-toggle="tooltip"]').tooltip();
+      var selected_values = `!{JSON.stringify(root.edit_info.forActivity)}`;
+      var data = JSON.parse(selected_values);
+      data.forEach(function(element, i){
+        $("#forActivity").find('option[value="' + element + '"]').prop('selected', true);
+      })
+
+      // Restricts input for each element in the set of matched elements to the given inputFilter.
+      //Initialize Select2 Elements
+      // Form Validation
+      $("#forActivity").select2({
+          placeholder: "Select Activity",
+      });
+      $('#couponForm').validate({
+        ignore: '.ignore',
+        errorClass: "my-error-class1",
+        validClass: "my-valid-class",
+        rules: {
+
+            "title": {
+                required: true,
+            },
+            "description": {
+                required: true,
+            },
+            "discountType": {
+                required: true,
+            },
+            "amount": {
+                required: true,
+            },
+            "expireDate": {
+                required: true,
+            },
+            "forActivity": {
+                required: true,
+            },
+          
+        },
+        messages: {
+
+            "title": {
+                required: "Please enter Title"
+            },
+            "description": {
+                required: "Please enter Description"
+            },
+            "discountType":{
+              required: "Please enter Discount Type"
+            },
+            "amount":{
+              required: "Please enter Amount"
+            },
+            "expireDate": {
+                required: "Please enter Expire Date",
+            },
+            "forActivity": {
+                required: "Please Select activity",
+            }
+        },
+      });
+    </script>
+</div>

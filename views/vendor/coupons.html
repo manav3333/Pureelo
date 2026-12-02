@@ -1,0 +1,177 @@
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous"/>
+<style>
+    .order-container {
+        font-weight: 300;
+        font-size: 14px;
+        border: 1px solid #ddd;
+        background: #fff;
+        margin-bottom: 15px;
+        max-width: 1000px;
+        width:100%;
+        font-family: 'Roboto', sans-serif;
+    }
+      .order-container .header {
+      padding: 10px 15px;
+      background: #f6f6f6;
+      border-bottom: 1px solid #ddd;
+      }
+      .order-container .header span {
+      display: inline-block;
+      width: 100%;
+      font-weight:bold;
+      }
+    .order-container .box:last-child {
+        border-bottom: none;
+    }
+    .order-container .box {
+        background: #fff;
+        padding: 10px 15px;
+        border-bottom: 1px solid #ddd;
+    }
+    .order-container a.btn-default {
+        display: block;
+        border: 1px solid #ddd;
+        text-align: center;
+        margin-bottom: 7px;
+        padding: 7px;
+        font-size: 15px;
+    }
+    .order-container a.btn-default i {
+        margin-right: 10px;
+    }
+    .bg-gradient-danger{
+        border: 1px solid red;
+        padding: 7px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    .order-container span.product-title {
+        font-size: 18px;
+        font-weight: bold;
+        display: inline-block;
+        margin-bottom: 10px;
+        font-family: 'Roboto', sans-serif;
+    }
+    .order-container p {
+       margin-bottom:5px;
+       font-size:14px;
+       font-family: 'Roboto', sans-serif;
+    }
+    .order-container p span {
+        display: inline-block;
+        margin-right: 20px;
+    }
+    .border-line {
+        border-right: 1px solid rgb(226, 206, 226)
+    }
+    
+    .card-footer img {
+        opacity: 0.3
+    }
+    
+    .card-footer h5 {
+        font-size: 1.1em;
+        color: #8C9EFF;
+        cursor: pointer
+    }
+    i.far.fa-plus.add-button {
+    position: absolute;
+    background: #1f73b7;
+    height: 40px;
+    width: 40px;
+    padding: 11px;
+    font-size: 22px;
+    border-radius: 20px;
+    color: white;
+    top: 217px;
+    right: 111px;
+}
+    </style>
+    <div data-include="layout" data-extract>
+      <div data-fragment="title">
+        #{root.title}
+      </div>
+      <div data-fragment="content" data-extract>
+        <main class="page payment-page">
+          <section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+              <span class="zg-banner-text">Coupons</span>
+            </div>
+          </section>
+          <!-- end of order-container -->   
+          
+           <div class="container mt-5 mb-5">
+            <div class="mt-4 mb-4 row border-bottom pb-3 d-flex justify-content-end">
+                <a href="/host/addCoupon" class="btn btn-primary btn-sm cus-rounded" style="width:auto;"><i class="fa fa-plus ml-2"></i>  Create New </a>
+            </div>
+            </div>
+            <div data-extract data-if="root.success_messages.length">
+                <div class="alert alert-success successMSG text-center">
+                    <i class="fa fa-check-square-o"></i> #{root.success_messages}
+                </div>
+              </div>
+              <div data-extract data-if="root.error_messages.length">
+                <div class="alert alert-danger errorMSG text-center">
+                    <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> #{root.error_messages}
+                </div>
+              </div>
+          <div class="container mt-5 mb-5">
+            <div class="row">
+              <div class="table-responsive">
+                <table class="table table-striped table-sm bg-white">
+                  <thead>
+                    <tr>
+                      <th scope="col" >#</th>
+                      <th scope="col" >Coupon Title</th>
+                      <th scope="col" >Discount Type</th>
+                      <th scope="col" >Amount</th>
+                      <th scope="col" >Expire Date</th>
+                      <th scope="col" >Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody data-for="item, key in root.coupon_info">
+                    <tr>
+                      <th class="align-middle" scope="row">#{key+1}</th>
+                     
+                      <td class="align-middle">
+                        #{item.title}
+                      </td>
+                    
+                      
+                      
+                      <td class="align-middle">
+                        <span data-extract data-if="item.discountType == 'PD'">Percentage Discount</span>
+                        <span data-extract data-if="item.discountType == 'FCD'">Fixed Cart Discount</span>
+                        <span data-extract data-if="item.discountType == 'FPD'">Fixed Product Discount</span>
+                        <span data-extract data-if="item.discountType == 'RAD'">Recurring Activity Discount</span>
+
+                      </td>
+                      <td class="align-middle">₹#{item.amount}</td>
+                      <td class="align-middle">
+                        <span data-if="item.expireDate">
+                          @{expireAt = item.expireDate.toJSON()} 
+                          @{expire_date = expireAt.substring(0,10)}
+                          #{expire_date}
+                        </span>
+                      </td>
+                     
+                      <td class="align-middle">
+                        <div class="btn-group btn-group-sm mb-3 b2b-action-btn" role="group" aria-label="Basic example">
+                          <a class="btn btn-default" href="#{'/host/coupon/'+item._id+'/edit'}"><i class="fas fa-edit"></i></a> | 
+                          <a title="Remove Coupon" onclick="return confirm('Are you sure you want to delete this Coupon?');" class="control_action" href="#{'/host/coupon/'+item._id+'/delete'}"><span><i class="far fa-trash-alt"></i></span></a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <section data-fragment="post_js_files">
+      </section>
+      <script data-fragment="post_js" data-extract></script>
+    </div>

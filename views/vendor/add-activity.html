@@ -1,0 +1,730 @@
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <style type="text/css">
+
+    </style>
+    <main class="profile_page">
+  		<section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <nav aria-label="breadcrumb " class="zg-banner-text">
+            <ol class="breadcrumb pl-0 mb-0 d-flex justify-content-center">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item"><a href="/host/activity-list">My Products</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Add Product</li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+      <div class="container rounded">
+        
+        <div class="row d-flex justify-content-center">
+          <form role="form" name="addActivity" method="POST" id="addActivity" action="" enctype="multipart/form-data" autocomplete="off" class="no-padding mb-5">
+            <div  class="row d-flex justify-content-center">
+              <div class="col-xl-4 col-lg-5 col-md-5 border-right bg-white">
+                <div class="d-flex flex-column align-items-center text-center p-3 py-5">
+                  <div class="mt-2 mb-2">
+                    <div class="image-area mt-4"><img id="imageResult" src="#" alt="" class="img-fluid rounded shadow-sm mx-auto d-block"></div>
+                    <div class="input-group mb-1 px-2 py-2 rounded-pill bg-white shadow-sm border">
+                      <input type="file" name="image" id="upload" onchange="readURL(this);" class="form-control border-0" accept="image/*">
+                      <label id="upload-label" for="upload" class="font-weight-light text-muted">Activity Image</label>
+                      <div class="input-group-append">
+                        <label for="upload" class="btn btn-light m-0 rounded-pill px-4"> <i class="fa fa-cloud-upload mr-2 text-muted"></i><small class="text-uppercase font-weight-bold text-muted">Choose file</small></label>
+                      </div>
+                    </div>
+                    <p class="text-center" style="font-size:12px;">The image uploaded will be rendered inside the box above</p>
+                    <p class="text-left" style="font-size:12px;font-weight:bold;">Note: For best results of the uploaded image recommended size 500X330 px.</p>
+                  </div>
+                  <div class="mt-2 mb-2">
+                    <div class="multiple_image_error text-danger"></div>
+                    <div class="image-area1 mt-4"></div>
+                    <div class="input-group mb-1 px-2 py-2 rounded-pill bg-white shadow-sm border">
+                      <input type="file" id="files_multiple" name="images"  onchange="readURL1(this);" class="form-control border-0"  accept="image/*" multiple>
+                      <label id="files-label" for="files_multiple" class="font-weight-light text-muted">Add Gallery Images</label>
+                      <div class="input-group-append">
+                        <label for="files_multiple" class="btn btn-light m-0 rounded-pill px-4"> <i class="fa fa-cloud-upload mr-2 text-muted"></i><small class="text-uppercase font-weight-bold text-muted">Choose file</small></label>
+                      </div>
+                    </div>
+                    <p class="text-left" style="font-size:12px;font-weight:bold;">Note: For best results of the uploaded image recommended size 500X330 px.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-8 col-lg-7 col-md-7  bg-white">
+                <div data-extract data-if="root.success_messages.length">
+                  <div class="col-sm-6 col-md-offset-3">
+                    <div class="alert alert-success successMSG text-center">
+                      <i class="fas fa-check-square"></i> #{root.success_messages}
+                    </div>
+                  </div>
+                </div>
+                <div data-extract data-if="root.error_messages.length">
+                  <div class="col-sm-6 col-md-offset-3">
+                    <div class="alert alert-danger errorMSG text-center">
+                      <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> #{root.error_messages}
+                    </div>
+                  </div>
+                </div>
+                <div class="py-5">
+                  <input type="hidden" name="user_id" id="user_id" value="#{root.userProfile._id}" />
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-right">Add Product</h4>
+                  </div>
+                  <div class="row mt-2 border-bottom mb-3 pb-3">
+                    <div class="col-md-12"><label class="labels">Product Title <a href="#" data-toggle="tooltip" title="Product Title is automatically generated based on Define Product title Input"><i class="fa fa-question-circle"></i></a></label>
+                      <input disabled type="text" class="form-control" placeholder="Title Auto Fill" value="" id="activityName" >
+                      <input type="hidden" name="name" value="" id="activityHiddenName">
+                    </div>
+                  </div>
+   
+                  <div class="row border-bottom mb-3 pb-3">
+                    <div class="col-md-12"><label class="labels"><b>Define Product Title Below</b></label>
+                    </div>
+                    <!-- <div class="col-xl-2 col-lg-4 col-md-4">
+                      <label class="labels">Duration* <a href="#" data-toggle="tooltip" title="Insert a leading number for unit for example: insert 12 for 12 Weeks"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="number" class="form-control" name="duration" id="duration" placeholder="Number" min="1">
+                    </div> -->
+                    <!-- <div class="col-xl-2 col-lg-4 col-md-4">
+                      <label class="labels" >Unit* <a href="#" data-toggle="tooltip" title="Select Unit from the dropdown for example: Minutes, Hours, Weeks etc."><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control mr_0"  name="duration_type" id="duration_type">
+                        <option value="">Select</option>
+                        <option value="Minutes">Minutes</option>
+                        <option value="Hours">Hours</option>
+                        <option value="Days">Days</option>
+                        <option value="Weeks">Weeks</option>
+                        <option value="Months">Months</option>
+                        <option value="Years">Years</option>
+                      </select>
+                    </div> -->
+                    <div class="col-xl-4 col-lg-4 col-md-4">
+                      <label class="labels">Type* <a href="#" data-toggle="tooltip" title="Select whether the product is Virtual (delivered online), In-person (delivered in a physical location) or Downloadable (delivered through a pre-recorded session)"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control" name="activity_type" id="activity_type">
+                        <option value="">Select Type</option>
+                        <!-- <option value="1">Virtual</option> -->
+                        <option value="2">In-Person</option>
+                        <!-- <option value="3">Downloadable</option> -->
+                      </select>
+                    </div>
+                    <div class="col-xl-4 col-lg-4 col-md-4"><label class="labels">Product Name* <a href="#" data-toggle="tooltip" title="Enter a short name (example: Yoga, One-on-One French for Beginners, Introductory self-defense, Small Group Activity – Clarinet (Level 1, 2 & 3)"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" class="form-control" name="short_name" id="short_name" placeholder="Short Name">
+                    </div>
+                    <!-- <div class="col-xl-2 col-lg-4 col-md-4"><label class="labels">Date From* <a href="#" data-toggle="tooltip" title="Select start date for the Activity"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" id="start-date-picker-input" name="start_date" class="form-control" placeholder="Select Start Date" />
+                    </div> -->
+                    <!-- <div class="col-md-3"><label class="labels">Date To* <a href="#" data-toggle="tooltip" title="Select end date for the Activity, If the Activity is on-going without an end date, select a date which is a year out from the start date"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" id="end-date-picker-input" name="end_date" class="form-control" placeholder="Select End Date" />
+                    </div> -->
+                    <div class="col-md-3">
+                      <label class="labels">Age Group* <a href="#" data-toggle="tooltip" title="Please select an age group"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control" name="ageGroupType" id="ageGroupType">
+                        <option value="">Select One</option>
+                        <option value="age-or-older">Age or Older</option>
+                        <option value="all-ages">All Ages</option>
+                        <option value="age-range">Age Range</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6 age-range" style="display:none">
+                      <label class="labels">Age Range* <a href="#" data-toggle="tooltip" title="Please enter an age range"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="number" class="form-control half_input" name="ageFrom" id="ageFrom" placeholder="From">
+                      <input type="number" class="form-control half_input mr_0" name="ageTo" id="ageTo" placeholder="To">
+                    </div>
+                    <div class="col-md-6 age-or-older" style="display:none">
+                      <label class="labels">Age or Older* <a href="#" data-toggle="tooltip" title="Please enter age"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" class="form-control half_input" name="ageGroup" id="ageGroup" placeholder="Age">
+                    </div>
+                  </div>
+                  
+                  <div class="row mt-2 mb-4 border-bottom mb-3 pb-3">
+                    <div class="col-lg-6 col-md-6 mb-3">
+                      <label class="labels">Product Category* <a href="#" data-toggle="tooltip" title="Please choose any category"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control select2" id="activity_category" name="activity_category" data-for="value, key in root.classCategoryList" data-placeholder="Select Category">
+                        <option value="#{value._id}">#{value.name}</option>
+                      </select>
+                    </div>
+                    <div class="col-lg-6 col-md-6 mb-3">
+                      <label class="labels">Sub Category* <a href="javascript:void(0)" data-toggle="tooltip" title="You can choose multiple sub category"><i class="fa fa-question-circle"></i></a></label>
+                      <select class="form-control select2" id="activity_subcategory" name="activity_subcategory" multiple="multiple" data-placeholder="Select Sub Category" style="width:100%">
+                          
+                      </select>
+                    </div>
+                    <div class="col-lg-4 col-md-4 mb-3"><label class="labels">Amount <a href="#" data-toggle="tooltip" title="Please enter activity amount"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" class="form-control" placeholder="Amount"  name="amount" id="amount" />
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 mb-3"><label class="labels">Quantity <a href="#" data-toggle="tooltip" title="Please enter activity qty"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="number" class="form-control" placeholder="Quantity"  name="quantity" id="quantity" value="" />
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 mb-3"><label class="labels">HSN Code <a href="#" data-toggle="tooltip" title="Please enter HSN Code"><i class="fa fa-question-circle"></i></a></label>
+                      <input type="text" class="form-control" placeholder="HSN CODE"  name="HSN_CODE" id="HSN_CODE" value="" />
+                    </div>
+                    
+                    <div class="col-md-12 mt-3">
+                      <label class="labels">Description <a href="#" data-toggle="tooltip" title="Please enter description"><i class="fa fa-question-circle"></i></a></label>
+                      <textarea id="description" name="description" cols="40" rows="4" class="form-control"></textarea>
+                    </div>
+                  </div>
+                 
+                  <div class="row mt-2 border-bottom mb-3 pb-3">
+                    <div class="col-md-12">
+                      <label class="labels"><b>Location Details </b></label>
+                    </div>
+                    <div id="addressDiv" class="row" style="display:none;">
+                      <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 mb-3">
+                        <label class="labels">Address <a href="#" data-toggle="tooltip" title="Please enter address"><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" name="address" id="address" class="form-control" placeholder="Address" />
+                      </div>
+                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 mb-3"><label class="labels">City <a href="#" data-toggle="tooltip" title="Please enter city"><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" name="city" id="city" class="form-control" placeholder="City" />
+                      </div>
+                      <div class="col-xl-2 col-lg-6 col-md-12 col-sm-12 mb-3"><label class="labels">State <a href="#" data-toggle="tooltip" title="Please enter the state"><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" name="state" id="state" class="form-control" placeholder="State" />
+                      </div>
+                      <div class="col-xl-2 col-lg-6 col-md-12 col-sm-12 mb-3"><label class="labels">Zip <a href="#" data-toggle="tooltip" title="Please enter zip"><i class="fa fa-question-circle"></i></a></label>
+                        <input type="text" name="zip" id="zip" class="form-control" placeholder="Zip" />
+                      </div>
+                    </div> 
+                  </div>
+                  <div class="row mt-2">
+                    <div class="col-md-12">
+                      <label class="labels"><b>Shipping/Pickup </b><a href="#" data-toggle="tooltip" title="If you need to ship the products to customer OR need customer to pick up the product please check the appropriate checkbox's"><i class="fa fa-question-circle"></i></a></label>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 mb-3">
+                      <label class="input-title width40" for="label">This product requires shipping</label>
+                      <div class="per-slide width40">
+                        <label class="switch">
+                            <input type="checkbox" name="isShipping" value="1" id="isShipping" class="ship-pickup">
+                            <span class="slider round"></span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 mb-3">
+                      <label class="input-title width40" for="label">This product can be pickedup</label>
+                      <div class="per-slide width40">
+                        <label class="switch">
+                            <input type="checkbox" name="isPickedUp" value="1" id="isPickedUp" class="ship-pickup">
+                            <span class="slider round"></span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 mb-3">
+                      <label class="labels">Shipping Cost</label>
+                      <input type="text" name="shipping_amount" id="shipping_amount" class="form-control" placeholder="0.00" value=""/>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 mb-3">
+                      <label class="labels">Handling Cost</label>
+                      <input type="text" name="handling_amount" id="handling_amount" class="form-control" placeholder="0.00" value=""/>
+                    </div>
+                  </div>
+                  <div class="row border-bottom mb-3 pb-3">
+                    <!-- <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                      <label class="labels">Requirements / Pre-Requisite <a href="#" data-toggle="tooltip" title="Please enter Requirements"><i class="fa fa-question-circle"></i></a></label>
+                      <textarea id="requirements" name="requirements" cols="40" rows="4" class="form-control"></textarea>
+                    </div> -->
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                      <label class="labels">Refund Policy <a href="#" data-toggle="tooltip" title="Please enter Refund policy"><i class="fa fa-question-circle"></i></a></label>
+                      <textarea id="refundPolicy" name="refund_policy" cols="40" rows="4" class="form-control"></textarea>
+                    </div>
+                    <input type="hidden" name="how_it_works" id="howItWorks" value="" />
+                    <div class="col-md-12 mt-3">
+                      <label class="labels">How it Works <a href="#" data-toggle="tooltip" title="Please select one option from the choices below.This is intended to drive clarity on next steps after a purchase is completed."><i class="fa fa-question-circle"></i></a></label>
+                      <div class="howItWorksDivForVirtual">
+                        <div class="form-check mb-3 mt-2">
+                          <input class="form-check-input" type="radio" name="howItWorksForVirtual" id="exampleRadios1" value="add_to_cart">
+                          <label class="form-check-label" for="exampleRadios1">
+                            Click “Add to Cart” and follow the prompt to complete your transaction. After the purchase, you will receive a purchase confirmation.
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-5 text-center">
+                    <button class="btn btn-primary profile-button" type="submit" id="update-profile-btn">Add Activity</button>
+                    <a href="/host/activity-list" class="btn btn-danger" type="submit" id="cancel-profile-btn">Cancel</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+  <section data-fragment="post_js_files">
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-datepicker/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css">
+    <!-- ================== PAGE LEVEL VENDOR SCRIPTS ==================-->
+    <script src="/assets/vendor/moment/min/moment.min.js"></script>
+    <script src="/assets/vendor/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="https://cdn.tiny.cloud/1/742ev6wrmu4s473kc8v0tlc58lp3topp7lfaapfnhvsaaczy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="/vendor/sweetalert2/dist/sweetalert2@10.js"></script>
+  </section>
+  <script data-fragment="post_js" data-extract>
+
+    //Initialize Select2 Elements
+    $(".select2").select2({theme:"classic"});
+    $("#activity_subcategory").select2({
+        placeholder: "Select Sub Category",
+        // allowClear: true
+    });
+
+    var howItWorksForOnline = `!{root.settings.howItWorksForOnline}`
+    var howItWorksForInPerson = `!{root.settings.howItWorksForInPerson}`
+    var howItWorksForDownloadable =  `!{root.settings.howItWorksForDownloadable}`
+    var howItWorksForSubscription = `!{root.settings.howItWorksForSubscription}`
+
+    function initMCEexact(e){
+      tinymce.init({
+        selector: e,
+        menubar: false,
+        branding: false,
+        plugins: [
+          'anchor autolink',
+          'link',
+        ],
+        toolbar: 'formatselect | undo redo | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | outdent indent |  numlist bullist checklist | link anchor | a11ycheck ltr rtl',
+        content_css: "/assets/css/mycontent.css",
+        // content_style: "body { color: #444444; font-size: 1rem; font-family: 'Montserrat', sans-serif; }",
+      });
+    }
+
+    // Description
+    initMCEexact("textarea#description");
+    // detailedSchedule
+    initMCEexact("textarea#detailedSchedule");
+    // Requirements
+    initMCEexact("textarea#requirements");
+    // Refund Policy
+    initMCEexact("textarea#refundPolicy");
+
+
+    $(document).ready(function() {
+
+      $("#activity_category").prepend("<option value=''>Select Category</option>").val('');
+    
+      $('#addActivity').validate({
+          ignore:":not(:visible)",
+          errorClass: "my-error-class1",
+          validClass: "my-valid-class",
+          rules: {
+    
+              "name": {
+                  required: true,
+              },
+              "short_name": {
+                  required: true,
+              },
+              "description":{
+                required: true,
+              },
+              "amount": {
+                  required: true,
+                  number: true
+              },
+              "activity_type": {
+                  required: true,
+              },
+              "ageFrom":{
+                  required:true,
+              },
+              "ageTo":{
+                required: true
+              },
+              "ageGroup":{
+                required: true
+              },
+              "address":{
+                required: true
+              },
+              "city":{
+                required: false
+              },
+              "state":{
+                required: false
+              },
+              "zip":{
+                required: false
+              },
+              "downloadableURL":{
+                required: false
+              },
+              "howItWorksType":{
+                required: true
+              },
+              "ageGroupType":{
+                required: true
+              },
+              
+              "howItWorksForVirtual":{
+                required: true
+              },
+          },
+          messages: {
+
+            "name": {
+              required: "Please enter your product name"
+            },
+            "description":{
+              required: "Please enter your product description"
+            },
+            "amount":{
+              required: "Please enter amount "
+            },
+            "activity_type":{
+              required: "Please select product type"
+            },
+            "ageFrom":{
+              required: "Please select age"
+            },
+            "ageTo":{
+              required: "Please select age"
+            },
+            "address":{
+              required: "Please enter address"
+            },
+            "city":{
+              required: "Please enter city"
+            },
+            "state":{
+              required: "Please enter state"
+            },
+            "zip":{
+              required: "Please enter zip"
+            },
+            "ageGroupType":{
+              required: "Please select one option"
+            },
+            "activity_subcategory":{
+              required: "Please select sub category"
+            },
+            "howItWorksForVirtual":{
+              required: "Please choose an option"
+            },
+          },
+      });
+
+
+      $("#activity_type").on("change", function(){
+        $(".form-check-input").prop("checked", false);
+        createActivityName();
+        var selectedVal = $(this).val();
+        if(selectedVal==1){
+          // tinymce.get("howItWorksTextarea").setContent(howItWorksForOnline);
+          $("#howItWorks, #howItWorksTextarea").val(howItWorksForOnline)
+          $(".howItWorksDivForVirtual").show();
+          $(".howItWorksDivForDownloadable").hide();
+          $("#addressDiv").show();
+          $("#address").val("Virtual");
+          $("#city").attr('disabled','disabled').val('');
+          $("#state").attr('disabled','disabled').val('');
+          $("#zip").attr('disabled','disabled').val('');
+        } else if(selectedVal==2){
+          // tinymce.get("howItWorksTextarea").setContent(howItWorksForInPerson);
+          $("#howItWorks, #howItWorksTextarea").val(howItWorksForInPerson)
+          $(".howItWorksDivForVirtual").show();
+          $(".howItWorksDivForDownloadable").hide();
+          $("#addressDiv").show();
+          $("#address").val("");
+          $("#city").removeAttr('disabled').val('');
+          $("#state").removeAttr('disabled').val('');
+          $("#zip").removeAttr('disabled').val('');
+        }else if(selectedVal==3){
+          // tinymce.get("howItWorksTextarea").setContent(howItWorksForDownloadable);
+          $("#howItWorks, #howItWorksTextarea").val(howItWorksForDownloadable)
+          $(".howItWorksDivForVirtual").hide();
+          $(".howItWorksDivForDownloadable").show();
+          $("#addressDiv").hide();
+          $("#address").val("");
+          $("#city").removeAttr('disabled').val('');
+          $("#state").removeAttr('disabled').val('');
+          $("#zip").removeAttr('disabled').val('');
+        }else{
+          // tinymce.get("howItWorksTextarea").setContent('');
+          $("#howItWorks, #howItWorksTextarea").val('');
+          $(".howItWorksDivForVirtual, .howItWorksDivForDownloadable").hide();
+          $("#addressDiv").hide();
+          $("#address").val("");
+          $("#city").removeAttr('disabled').val('');
+          $("#state").removeAttr('disabled').val('');
+          $("#zip").removeAttr('disabled').val('');
+        }
+      })
+      $("#activityName").on("change", function(){
+        createActivityName();
+      })
+      $("#ageFrom, #ageTo").on("change", function(){
+        createActivityName();
+      })
+      $("#short_name").on("change", function(){
+        createActivityName();
+      })
+      $("#ageGroup").on("change", function(){
+        createActivityName();
+      })
+
+      /**
+        @@ Age Range 
+      **/
+
+      $("#ageGroupType").on("change", function(){
+        var selectedAgeGroupType = $(this).val();
+        $("#ageFrom, #ageTo, #ageGroup").val("");
+        if(selectedAgeGroupType=="age-range"){
+          $(".age-range").show();
+          $(".age-or-older").hide();
+        }else if( selectedAgeGroupType=="age-or-older"){
+          $(".age-range").hide();
+          $(".age-or-older").show();
+        }else{
+          if(selectedAgeGroupType=="all-ages"){
+            createActivityName();
+          }
+          $(".age-range").hide();
+          $(".age-or-older").hide();
+        }
+      });
+
+      $('#activity_category').change(function(event) {
+          if($(this).val()){
+            var categoryId = $(this).val();
+            loadSubCategory(categoryId)
+          }
+      })
+    
+    });
+  
+    function loadSubCategory(category_id){
+      if(category_id!=''){
+          var $select = $('#activity_subcategory');
+          $.ajax({
+              url:'/host/getSubCategories',
+              type:'POST',
+              data: 'category_id=' + category_id,
+              dataType: 'json',
+              success: function( response ) {
+                  if(response.error){
+                      $('#activity_subcategory option').remove();
+                      // $select.prepend("<option value=''>Select Class Category</option>").val('');
+                      return false;
+                  }
+                  
+                  $('#activity_subcategory option').remove();
+                  // $select.prepend("<option value=''>Select Class Category</option>").val('');
+                  $.each(response.sub_categories,function(key, value)
+                  {
+                      $select.append('<option value=' + value._id + '>' + value.name + '</option>');
+                  });
+                  $select.find('option[value="60ade297de6aee1a93b3a1d8"]').prop('selected', true);
+                  $select.find('option[value="60ade3dfde6aee1a93b3a1e6"]').prop('selected', true);
+                  $select.find('option[value="60ade5d6de6aee1a93b3a1fe"]').prop('selected', true);
+                  $select.find('option[value="60ade6d3de6aee1a93b3a20a"]').prop('selected', true);
+                  $select.find('option[value="60ade7b9de6aee1a93b3a216"]').prop('selected', true);
+                  $select.find('option[value="60adeb75de6aee1a93b3a24c"]').prop('selected', true);
+                  $select.find('option[value="60adec9cde6aee1a93b3a260"]').prop('selected', true);
+                  return false;
+              }
+          });
+      }
+    }
+
+    function createActivityName() {
+      var activity_type = $("#activity_type").val();
+      var short_name = $("#short_name").val();
+      var ageFrom = $("#ageFrom").val();
+      var ageTo = $("#ageTo").val();
+      
+      // Age Group
+      var ageGroup = "";
+      var selectedAgeGroupType = $("#ageGroupType").val();
+      if(selectedAgeGroupType=="age-range"){
+          ageGroup = ageFrom+ " to "+ ageTo+ " Years";
+        }else if( selectedAgeGroupType=="age-or-older"){
+          var selectedAgeGroup = $("#ageGroup").val();
+          ageGroup = selectedAgeGroup+ " plus Years";
+        }else{
+          ageGroup = "all";
+        }
+
+      if(short_name && ageGroup){
+        var activityTypetext = "";
+        var $MonthSubTitle ="";
+        if(activity_type==1){
+          activityTypetext = "Virtual";
+        }
+        else if(activity_type==2){
+          activityTypetext = "In-Person";
+        }
+        else{
+          activityTypetext = "Downloadable";
+        }
+
+        var activityName = short_name+ " for "+ageGroup;
+        $("#activityName, #activityHiddenName").val(activityName);
+      }
+
+    }
+    
+    /*  ==========================================
+        SHOW UPLOADED IMAGE
+    * ========================================== */
+    var _URL = window.URL || window.webkitURL;
+    function readURL(input) {
+
+        var reader = new FileReader();
+
+        //Read the contents of Image File.
+        reader.readAsDataURL(input.files[0]);
+        reader.onload = function (e) {
+
+          //Initiate the JavaScript Image object.
+          var image = new Image();
+
+          //Set the Base64 string return from FileReader as source.
+          image.src = e.target.result;
+          $('#imageResult')
+                    .attr('src', e.target.result);
+          //Validate the File Height and Width.
+          image.onload = function () {
+            var height = this.height;
+            var width = this.width;
+            if (height < 330 || width < 500) {
+              Swal.fire('Please upload an image with size 500X330 px.');
+              $('#imageResult').attr('src', '');
+              document.getElementById("upload").value = null;
+              document.getElementById( 'upload-label' ).textContent = '';
+              return false;
+            }
+          };
+        };
+
+
+        // if (input.files && input.files[0]) {
+        //     var file, img;
+        //     if ((file = input.files[0])) {
+        //         img = new Image();
+        //         var objectUrl = _URL.createObjectURL(file);
+        //         img.onload = function () {
+        //             alert(this.width + " " + this.height);
+        //             _URL.revokeObjectURL(objectUrl);
+        //         };
+        //         $('#imageResult')
+        //             .attr('src', objectUrl);
+        //     }
+        // }
+    }
+
+    function checkWidthHeightofImage(file, cb) {
+
+      var reader = new FileReader();
+
+      //Read the contents of Image File.
+      reader.readAsDataURL(file);
+      function mainFunction(reader, callback) {
+
+        reader.onload = onReaderLoad;
+
+        function onReaderLoad (e) {
+          callback("shivam");
+        };
+      }
+      return mainFunction(reader, function(dbres){
+        cb(dbres)
+      });
+    }
+    
+    /*  ==========================================
+        SHOW UPLOADED IMAGE NAME
+    * ========================================== */
+    var input = document.getElementById( 'upload' );
+    var infoArea = document.getElementById( 'upload-label' );
+    
+    input.addEventListener( 'change', showFileName );
+    function showFileName( event ) {
+      var input = event.srcElement;
+      var fileName = input.files[0].name;
+      infoArea.textContent = 'File name: ' + fileName.substr(0,18)+'...';
+    }
+    $(document).ready(function(){
+      $('[data-toggle="tooltip"]').tooltip();   
+    });
+
+    /*  ==========================================
+        SHOW multiple UPLOADED IMAGE
+    * ========================================== */
+    var upload_images=[];
+    function readURL1(input)
+    {
+        var multipleFiles = document.getElementById('files_multiple').files;
+        if(multipleFiles.length>5)
+        {
+          $(".multiple_image_error").html('* You Can Select Upto 5 Options Only.');
+
+            $("#files_multiple").val('');
+            $(".image-area1").html('');
+        }
+        else
+        {
+          for (i = 0; i < multipleFiles.length; i++) {
+              if (check_duplicate(multipleFiles[i].name)) {
+                upload_images.push({
+                    "name" : multipleFiles[i].name,
+                    "url" : URL.createObjectURL(multipleFiles[i]),
+                    "file" : multipleFiles[i],
+                })
+              } else 
+              {
+                $(".multiple_image_error").html(multipleFiles[i].name + " is already added to the list");
+              }
+          }
+          $(".image-area1").html(show_images());
+        }
+          
+    }
+
+    /*  ==========================================
+        Check Duplicate images
+    * ========================================== */
+
+    function check_duplicate(name) {
+        var image = true;
+        if (upload_images.length > 0) {
+          for (e = 0; e < upload_images.length; e++) {
+            if (upload_images[e].name == name) {
+              image = false;
+              break;
+            }
+          }
+        }
+        return image;
+    }
+
+      /*  ==========================================
+        show multiple Image from array
+    * ========================================== */
+
+    function show_images()
+    {
+      var imageHTML = "";
+      upload_images.forEach((i) => {
+        imageHTML += `<div class="image_container d-flex justify-content-center position-relative mb-3">
+              <img src="`+ i.url +`" alt="Image" class="img-fluid rounded shadow-sm mx-auto d-block" style="width:200px;height:200px;">
+              <span class="position-absolute dlt_mulitple_img" onclick="delete_image(`+ upload_images.indexOf(i) +`)">X</span>
+            </div>`;
+      })
+      console.log(imageHTML);
+      return imageHTML;
+    }
+    /*  ==========================================
+        Delete Image from array
+    * ========================================== */
+    function delete_image(e) {
+      upload_images.splice(e, 1);
+      $(".image-area1").html(show_images());
+    }
+
+        
+  </script>
+
+</div>

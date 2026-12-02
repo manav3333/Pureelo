@@ -1,0 +1,172 @@
+
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <style>
+.moreless-button{
+      display: inline-block;
+    width: 140px;
+}
+</style>
+    <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <span class="zg-banner-text">
+          About Us
+          </span>
+        </div>
+      </section>
+    <main class="profile_page">
+  
+
+
+<div class="bg-light py-5 row" style="position:relative; overflow:hidden;">
+<div class="elementor-background-overlay" style="background-position:center;"></div>
+  <div class="container">
+     <div class="row align-items-center mb-5">
+      <div class="col-lg-12 order-2 order-lg-1">
+        <h2 class="font-weight-light"><i class="fa fa-question-circle  mb-3 text-primary"></i> WHAT IS THE MINITRUNK?</h2>
+        <p class="text-muted mb-4">#{root.aboutUs.WhatIsActivingo}</p>
+      </div>
+      
+    </div>
+  <div class="row align-items-center mb-5">
+      <div class="col-lg-12 order-2 order-lg-1">
+        <h2 class="font-weight-light"><i class="fa fa-history  mb-3 text-primary"></i> OUR STORY</h2>
+        <p class="text-muted mb-4">!{root.aboutUs.OurStory} <!--a href="javascript:void(0)"  class="btn btn-sm btn-primary" data-toggle="modal" data-target="#aboutUsVideoModal" class="more-btn">Click Here for Video</a--> </p>
+        <!-- <div class="col-sm-6 border text-center d-flex align-items-center pb-4 pt-4 shadow mx-auto bg-white"><iframe id="aboutUsVideo" width="700" height="350" src="#{root.adminBaseURL+'uploads/activingoForVideo/aboutUs/'+root.aboutUs.aboutUsVideo}" frameborder="0" allowfullscreen></iframe></div> -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+<div class="bg-white ">
+  <div class="container">
+   
+  <div class="row align-items-center mb-5 border-bottom">
+      <div class="col-lg-6 order-2 order-lg-1">
+        <h2 class="font-weight-light">OUR MISSION</h2>
+        <p class="text-muted mb-4">#{root.aboutUs.OurMission}</p>
+      </div>
+      <div class="col-lg-5 px-5 mx-auto order-1 order-lg-2"><img src="assets/img/our_mission.png" alt="" class="img-fluid mb-4 mb-lg-0"></div>
+    </div>
+    <div class="row align-items-center border-bottom mb-5">
+      <div class="col-lg-5 px-5 mx-auto"><img src="assets/img/helping_hands.png" style="width:100%;" alt="" class="mb-4 mb-lg-0"></div>
+      <div class="col-lg-6">
+        <h2 class="font-weight-light">WE ARE HERE TO HELP</h2>
+        <p class="text-muted mb-4">!{root.aboutUs.help}</p>
+      </div>
+    </div>
+  <div class="row align-items-center">
+      <div class="col-lg-6 order-2 order-lg-1">
+        <h2 class="font-weight-light">YOU CARE, AND SO DO WE</h2>
+        <p class="text-muted mb-4">!{root.aboutUs.youCare}</p>
+      </div>
+      <div class="col-lg-5 px-5 mx-auto order-1 order-lg-2"><img src="assets/img/our_care.png" style="width:100%;" class="img-fluid mb-4 mb-lg-0"></div>
+    </div>
+  </div>
+</div>
+
+  <!-- div class="bg-light py-5">
+    <div class="container py-5">
+      <div class="row mb-4">
+        <div class="col-lg-5">
+          <h2 class="display-4 font-weight-light">The Team</h2>
+          <p class="text-muted">That work together but bring in different expertise.</p>
+        </div>
+      </div>
+
+      <div class="row text-justify">
+        <div class="col-xl-4 col-sm-6 mb-5 d-flex align-items-stretch">
+          <div class="bg-white rounded shadow-sm py-5 px-4 col-sm-12 text-center"><img src="/assets/img/cyrus1.jpg" alt="" width="100" class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm">
+            <h5 class="mb-0">Cyrus Safavi</h5><span class="small text-uppercase text-muted">The Visionary</span><br>
+       
+        
+        <p class="moretext text-muted text-left" id="content-m1">Cyrus is our Bay Area native. Born and raised in San Francisco, he loves all things related to the Bay, from the 49ers to the Giants and Warriors. Yet somehow the Raiders were lucky to escape his clutch.<br><br>
+  Activingo is Cyrus’ brainchild and he built the team through LinkedIn connections, proving out his ability to find uniqueness in places others see the mundane. Cyrus has a passion for connecting and helping others, which led to his launch of Activingo, and his ongoing affection for his rescue dogs Daisy (a 3-legged Boxer Pitbull) and Jackie (a Chihuahua).<br>
+  <br>
+  His year of school in Spain and his one-way, two-month backpacking, solo trip to Europe qualifies Cyrus as the second-most senior international on the team, and created his affinity for Barcelona’s football team…err, soccer as we say here in the States.</p>
+  <a class="moreless-button btn-sm btn-primary mt-4 text-center" href="javascript:void(0);" id="m1">Read more</a>
+          </div>
+        </div>
+        <div class="col-xl-4 col-sm-6 mb-5 d-flex align-items-stretch">
+          <div class="bg-white rounded shadow-sm py-5 px-4 col-sm-12 text-center"><img src="/assets/img/Lokesh.jpg" alt="" width="100" class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm">
+            <h5 class="mb-0">Lokesh Garg</h5><span class="small text-uppercase text-muted">The Operator</span><br><p class="text-muted moretext text-left" id="content-m2"> Born in India and transplanted to the US via the Illinois Institute of Technology in Chicago, Lokesh is Activingo’s “Chief Problem Solver”. He is responsible for designing and implementing business strategies, plans and procedures for all to follow. If you have a problem or need some help (outside of therapy), Lokesh is your guy.<br><br> Upon graduating from IIT, Lokesh needed more schooling and thus attended the University of Wisconsin, Eau-Claire to obtain his MBA. Some would say he ate his fair share of eclairs while in Eau-Claire, but that’s a different introduction. Lokesh brings a host of experience including global commercial and operations experience, reminding us all that he is the one, true international on the team. In leading business transformations, Lokesh instills his LEAN and six sigma black belt and process-driven spirit into others. Despite what Nate may say, Lokesh’s Black Belt proves he is the athlete on the team. <br><br>When Lokesh is not working, he is spending time with his family. He is big on creating unique experiences with his family and enjoys going on family vacation, kid’s sport events and is always ready to try new foods.</p>
+            <a class="moreless-button btn-sm btn-primary mt-4 text-center" href="javascript:void(0);" id="m2">Read more</a>
+          </div>
+        </div>
+        <div class="col-xl-4 col-sm-6 mb-5 d-flex align-items-stretch">
+          <div class="bg-white rounded shadow-sm py-5 px-4 col-sm-12 text-center"><img src="/assets/img/Nathan.jpg" alt="" width="100" class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm text-center">
+            <h5 class="mb-0 text-center">Nathan Hayner</h5><span class="small text-uppercase text-muted text-center">The Connector</span> <br><p class="text-muted moretext text-left" id="content-m3"> Nathan Hayner was born in Normal, Illinois in the 1980's. He has heard the joke about his birthplace being ironic, as he is "anything but Normal" at least five dozen times. <br><br>After graduating from the Universityof Wisconsin, he began his career in sales, which lead to him traveling all across the United States to build and support new territories. After moving to “the Big Apple” in 2014, Nate began working in the SaaS arena, and gaining experience in customer loyalty, staffing, telecommunications and artificial intelligence driven platforms.<br><br>Nate loves bridging the gap between technology and people and excels at bringing new and exciting ideas into the marketplace. When not in the office, Nate is an ardent podcast listener, alternating between the genres of comedy and mystery. He placed highly in a Badminton tournament in the early 2000's at the Badger State Games and is convinced this achievement alone is enough to warrant his belief that he's a top tier athlete.</p>
+            <a class="moreless-button btn-sm btn-primary mt-4 text-center" href="javascript:void(0);" id="m3">Read more</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div> -->
+<!-- How Activingo Works Video Popup -->
+    <div id="aboutUsVideoModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="aboutUsVideoLabel" aria-hidden="true">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h4 class="modal-title" id="aboutUsVideoLabel">About Us</h4>
+                  <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+              </div>
+              <div class="modal-body">
+                  <iframe id="aboutUsVideo" width="450" height="350" src="" frameborder="0" allowfullscreen></iframe>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    </main>
+  </div>
+  <section data-fragment="post_js_files">
+    <script>
+    $('#m1').click(function() {
+      $("#content-m1").slideToggle();
+      if ($('#m1').text() == "Read more") {
+        $(this).text("Read less")
+      } else {
+        $(this).text("Read more")
+      }
+    });
+    $('#m2').click(function() {
+      $("#content-m2").slideToggle();
+      if ($('#m2').text() == "Read more") {
+        $(this).text("Read less")
+      } else {
+        $(this).text("Read more")
+      }
+    });
+    $('#m3').click(function() {
+      $("#content-m3").slideToggle();
+      if ($('#m3').text() == "Read more") {
+        $(this).text("Read less")
+      } else {
+        $(this).text("Read more")
+      }
+    });
+  </script>
+  </section>
+  <script data-fragment="post_js" data-extract>
+        $(document).ready(function () {
+     
+        // Stop Video after closing popup
+        var howItWorksVideoURL = `!{root.adminBaseURL+'uploads/activingoForVideo/aboutUs/'+root.aboutUs.aboutUsVideo}`;
+        $('#aboutUsVideoModal').on('hidden.bs.modal', function() {
+          var $this = $(this).find('iframe');
+          // var tempSrc = $this.attr('src');
+          $this.attr('src', "");
+          // $this.attr('src', tempSrc);
+        });
+
+        $("#aboutUsVideoModal").on('show.bs.modal', function() {
+            $("#aboutUsVideo").attr('src', howItWorksVideoURL);
+        });
+
+    });
+  </script>
+</div>

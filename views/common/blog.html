@@ -1,0 +1,84 @@
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+    <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <span class="zg-banner-text">
+          Blogs
+          </span>
+        </div>
+      </section>
+      <main class="profile_page space">
+    		<div class="container">
+    		<div class="row ">
+			<div class="accordion mb-5 blog_filters" id="faq">
+                    <div class="card">
+                        <div class="card-header" id="faqhead1">
+                            <a href="#" class="btn btn-header-link btn-block text-left" data-toggle="collapse" data-target="#faq1"
+                            aria-expanded="true" aria-controls="faq1"><i class="fa fa-filter mr-2"></i>Filters
+                              <span data-if="root.categoryslug == 'arts'"> by Category: Arts</span>
+                              <span data-if="root.categoryslug == 'coding-tech'">by Category: Coding &amp; Tech</span>
+                              <span data-if="root.categoryslug == 'education'"> by Category: Education</span>
+                              <span data-if="root.categoryslug == 'health-wellness'"> by Category: Health & Wellness </span>
+                              <span data-if="root.categoryslug == 'learner-favourites'"> by Category: Learner Favourites</span>
+                              <span data-if="root.categoryslug == 'life-skills'"> by Category: Life Skills</span>
+                              <span data-if="root.categoryslug == 'music'"> by Category: Music</span>
+                              <span data-if="root.categoryslug == 'world-languages'"> by Category: World Languages</span>
+                          </a>
+                        </div>
+
+                        <div id="faq1" class="collapse" aria-labelledby="faqhead1" data-parent="#faq">
+                            <div class="card-body">
+                               <div class="widget-body">
+                                  <div class="nav tag-cloud">
+                                      <a href="/blog">All</a>
+                                      <span data-for="classType, key in root.classCategoryList" data-extract><a href="#{'/blog/'+classType.slug}">#{classType.name}</a></span>
+                                  </div>
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+          </div>
+    		  <div class="row" data-if="root.blogList && root.blogList.length" data-for="blog_detail, key in root.blogList">
+            <div class="col-lg-4 col-sm-6 mb-4 d-flex align-items-stretch">
+              <article class="card blog-card border-0 rounded-0 position-relative box-shadow zindex-1">
+                    <span data-extract data-if="blog_detail.image">
+                      <img class="lozad card-img-top rounded-0" data-src="#{root.adminBaseURL+'/uploads/blogs-images/'+blog_detail.image}" alt="" data-placeholder-background="#ffffff">
+                    </span>
+                    <span data-extract data-if="!blog_detail.image">
+                      <img class="lozad card-img-top rounded-0" data-src="/images/no-image.png" alt="" />
+                    </span>
+                    <div class="card-body">
+                      @{monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUNE", "JULY", "AUG", "SEP", "OCT", "NOV", "DEC"] }
+                      @{ d = blog_detail.created_at }
+                      @{ dateMonthName = d.getDate()+' '+monthNames[d.getMonth()]+ ', '+d.getFullYear() }
+                      <div class="card-meta text-uppercase mb-2">by <strong class="text-dark">admin</strong>/ on <strong class="text-dark">#{dateMonthName}</strong></div>
+                      <h4 class="card-title"><a href="#{'/blog-detail/'+blog_detail._id}" class="text-dark">#{blog_detail.title}</a></h4>
+                      <span class="section-title-border"></span>
+                      <p class="card-text">@{blogDescription = blog_detail.description.substr(0,500)} !{blogDescription}...</p><p class="space"></p>
+        			       <a href="#{'/blog-detail/'+blog_detail._id}" class="view_more">Read More</a>
+                    </div>
+              </article>
+            </div>
+          </div>
+          <div class="row" data-if="!root.blogList || !root.blogList.length">
+            <div class="col-lg-4 col-sm-6 mb-4 d-flex align-items-stretch">
+              No Data Found.
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  <section data-fragment="post_js_files">
+    <script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+  </section>
+  <script data-fragment="post_js" data-extract>
+    const observer = lozad();
+    observer.observe();
+  </script>
+</div>

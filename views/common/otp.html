@@ -1,0 +1,55 @@
+<style>
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 14px;
+  }
+  header,footer{display: none;}
+  .wrapper{height: 100%;}
+</style>
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <div data-fragment="content" data-extract>
+
+    <div class="wrapper">
+      <div class="container py-sm-5 py-0">
+        <div class="max_w_550 m-auto py-4">
+          <div class="bg-white rounded-10 my-4 p-5">
+            <a class="d-flex justify-content-center pb-4 mb-4" href="/">
+              <img class="logo_login" src="/assets/imgs/dryfruit/logo/logo-white.svg" alt="logo"/>
+            </a>
+            <div class="container Forgot-Password">
+              <h3 class="p_0 text-center mb-4">Enter OTP</h3>
+              <form class="login_forms" name="sendOtp" id="sendOtp" role="form" method="post" action="/sendotp"
+                autocomplete="off">
+                <div class="bg_white">
+                  <div id="error-login-otp">
+                    <div data-extract data-if="root.success_messages.length">
+                      <div class="alert alert-success successMSG text-center">
+                        <i class="fa fa-check-square-o"></i> #{root.success_messages}
+                      </div>
+                    </div>
+                    <div data-extract data-if="root.error_messages.length">
+                      <div class="alert alert-danger errorMSG text-center">
+                        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> #{root.error_messages}
+                      </div>
+                    </div>
+                    <!-- error will be shown here ! -->
+                  </div>
+                  <div class="input-group input-group-icon">
+                    <input type="text" placeholder="Enter OTP" name="otp" id="otp" value="" />
+                  </div>
+                  <button type="submit" id="btn-login-otp" class="btn dryfruit-bg solid-btn btn-lg w-100 text-white">Submit</button>
+                </div>
+                <div class="new_sect Forgot-Password-login d-flex justify-content-center mt-1">
+                  <p><a href="/login" class="link_acc">Back to Login</a></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

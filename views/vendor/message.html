@@ -1,0 +1,214 @@
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+      <style>
+             
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 6px solid #1f73b7;
+    max-width: 600px;
+    margin-top: 20px;
+}
+button#myBtn {
+    /* position: initial; */
+    /* bottom: -9px; */
+    margin-top: 0px;
+    float: right;
+    background: #1f73b7e0;
+    color: #fff;
+    padding: 10px;
+    border-radius: 23px;
+}
+button#myBtn:hover {
+    
+    margin-top: 0px;
+    float: right;
+    background: skyblue;
+    color: #fff;
+    padding: 10px;
+    border-radius: 23px;
+}
+/* The Close Button */
+.close {
+  color: #aaaaaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+button#sendMessageButton {
+    background: #1f73b7;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 15px;
+}
+      </style>
+        <main class="page payment-page">
+          <section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+              <span class="zg-banner-text">
+              Message
+              </span>
+            </div>
+          </section>
+          
+          <!-- end of order-container -->    
+          <div class="container mt-2 mb-5">
+            <div class="row">
+              <div class="mt-4 mb-4 row border-bottom pb-3 d-flex">
+                <a href="javascript:void(0)" class="btn btn-primary btn-sm cus-rounded ml-auto" id="myBtn" style="width:auto;"><i class="fa fa-plus ml-2"></i>  Message to Customer </a>
+            </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm bg-white">
+                  <thead>
+                    <tr>
+                      <th scope="col" >#</th>
+                      <th scope="col" >Customer Name</th>
+                      <th scope="col" >Message</th>
+                      <th scope="col" >Date</th>
+                      <th scope="col" >Status</th>
+                      <th scope="col" >Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody data-for="item, key in root.chat_info">
+                    <tr>
+                      <th class="align-middle" scope="row">#{key+1}</th>
+                      <td class="align-middle">#{item.user_id.name}</td>
+                      <td class="align-middle">
+                       #{item.message}
+                      </td>
+                     
+                      <td class="align-middle">
+                        @{createdAt = item.created_at.toJSON()} 
+                        @{created_date = createdAt.substring(0,10)}
+                        #{created_date}
+                      </td>
+                      <td class="align-middle">
+                       
+                       <span data-if="root.userinfo.user._id == item.sender_id "><label class="badge badge-success">Sent</label></span>
+                       <span data-if="root.userinfo.user._id != item.sender_id "><label class="badge badge-primary">Received</label></span>
+                      
+                    </td>
+                      <td class="align-middle">
+                          <a title="view message" class="btn btn-default" href="#{'/host/message/'+item.user_id._id+'/view'}"><i class="fa fa-eye"></i></a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          
+          </div>
+           <!-- The Modal -->
+           <div id="myModal" class="modal">
+            
+            <!-- Modal content -->
+            <div class="modal-content">
+              <span class="close">&times;</span>
+              <form action="/host/message" method="post" name="sentMessage" id="contactForm">
+                <input type="hidden" class="form-control" id="host"   name="host"  value="#{root.userinfo.user._id}"/>
+                <div class="control-group pb-3">
+               
+              <select class="form-control" id="customer" name="customer" data-for="value, key in root.customerData">		                                        
+                <option value="" disabled selected hidden>Select Customer</option>
+                <option value="#{value._id}">#{value.name}</option>
+            </select>
+                </div>
+               
+                <div class="control-group">
+                  <textarea class="form-control" name="message" id="message" placeholder="Type Your Message..." required=""></textarea>
+                  <p class="help-block text-danger"></p>
+                </div>
+                <div>
+                  <button class="btn" type="submit" id="sendMessageButton">Send Message</button>
+                </div>
+              </form>
+            </div>
+          
+          </div>
+        </main>
+      </div>
+    <section data-fragment="post_js_files">
+      
+    </section>
+    <script data-fragment="post_js" data-extract>
+  
+           // Get the modal
+var modal = document.getElementById("myModal");
+
+// Get the button that opens the modal
+var btn = document.getElementById("myBtn");
+
+// Get the <span> element that closes the modal
+var span = document.getElementsByClassName("close")[0];
+
+// When the user clicks the button, open the modal 
+btn.onclick = function() {
+  modal.style.display = "block";
+}
+
+// When the user clicks on <span> (x), close the modal
+span.onclick = function() {
+  modal.style.display = "none";
+}
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+$('#contactForm').validate({
+            ignore: '.ignore',
+            errorClass: "my-error-class1",
+            validClass: "my-valid-class",
+            rules: {
+  
+                
+                "customer": {
+                    required: true,
+                },
+                "message": {
+                    required: true,
+                },
+  
+            },
+            messages: {
+  
+                
+                "customer":{
+                  required: "Please Select customer"
+                },
+                "message":{
+                  required: "Please enter your message"
+                }
+            },
+        });
+    </script>
+</div>

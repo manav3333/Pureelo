@@ -1,0 +1,447 @@
+
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+      #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+    	<style>
+			.contact-form {
+				position: relative;
+				padding: 45px 0 45px 60px;
+			}
+
+			.contact-form input.form-control,
+			.contact-form textarea.form-control {
+				border: none;
+				border: 1px solid #ccc;
+				background: #ddd;
+				border-radius: 30px;
+				padding-left: 30px;
+				box-shadow: none !important;
+			}
+
+			.contact-form input {
+				border: 0;
+				background: transparent;
+				display: block;
+				width: 100%;
+				min-height: 50px;
+				padding: 11px 0;
+				font-size: 16px;
+				font-weight: 600;
+				line-height: 27px;
+				background-color: transparent;
+				background-image: none;
+				border-radius: 0;
+				-webkit-appearance: none;
+				transition: .3s ease-in-out;
+				border: 2px solid transparent;
+				border-bottom-color: rgba(0, 0, 0, .1);
+			}
+
+			.contact-form textarea {
+				border: 0;
+				background: transparent;
+				display: block;
+				width: 100%;
+				min-height: 50px;
+				padding: 11px 0;
+				font-size: 16px;
+				font-weight: 600;
+				line-height: 27px;
+				background-color: transparent;
+				background-image: none;
+				border-radius: 0;
+				-webkit-appearance: none;
+				transition: .3s ease-in-out;
+				border: 2px solid transparent;
+				border-bottom-color: rgba(0, 0, 0, .1);
+			}
+
+			.contact-form input::placeholder {
+				color: #222;
+			}
+
+			.contact-form textarea::placeholder {
+				color: #222;
+			}
+
+			.contact-form input {
+				margin-bottom: 30px;
+				font-size: 16px;
+				font-weight: 600;
+				height: 55px;
+			}
+
+			.contact-form input:hover,
+			.contact-form input:focus {
+				outline: none;
+				background: transparent;
+				border-bottom-color: rgb(254, 132, 111);
+			}
+
+			.contact-form textarea:hover,
+			.contact-form textarea:focus {
+				background: transparent;
+				outline: none;
+				box-shadow: none;
+				border-bottom-color: rgb(254, 132, 111);
+			}
+
+			.contact-info {
+				padding: 0 30px 0px 0;
+			}
+
+			ul.contact-info {
+				margin-top: 30px;
+			}
+
+			ul.contact-info li {
+				margin-bottom: 22px;
+			}
+
+			ul.contact-info span {
+				font-size: 20px;
+				line-height: 26px;
+			}
+
+			ul.contact-info li {
+				display: flex;
+				width: 100%;
+			}
+
+			.info-left {
+				width: 10%;
+			}
+
+			.info-left i {
+				width: 30px;
+				height: 30px;
+				line-height: 22px;
+				font-size: 18px;
+				color: #333;
+			}
+
+			.info-right h4 {
+				color: #333;
+				font-size: 18px;
+			}
+
+			.contact-page .info-left i {
+				color: #FE846F;
+			}
+
+			@media only screen and (max-width: 767px) {
+				.contact-form {
+					padding: 30px;
+				}
+
+				.contact-form:before {
+					width: 100%;
+				}
+			}
+
+			dd {
+				background: #e4e5e6;
+			}
+
+			.weekDays-selector input[type=checkbox]+label {
+				display: inline-block;
+				border-radius: 30px;
+				background: #dddddd;
+				height: 40px;
+				width: auto;
+				margin-right: 3px;
+				line-height: 40px;
+				text-align: center;
+				padding: 0px 20px;
+				cursor: pointer;
+				margin-bottom: 10px;
+			}
+
+			.datepicker table,
+			.datepicker-inline {
+				width: 100% !important;
+			}
+		</style>
+      <section id="breadcrumbs" class="breadcrumbs">
+          <div class="container">
+            <span class="zg-banner-text">
+				Get In Touch
+            </span>
+          </div>
+        </section>
+      <main class="profile_page">
+    
+        <div class="container-fluid">
+			<div data-extract data-if="root.success_messages.length">
+				<div class="alert alert-success successMSG text-center">
+					<i class="fa fa-check-square-o"></i>
+					#{root.success_messages}
+				</div>
+			</div>
+			<div data-extract data-if="root.error_messages.length">
+				<div class="alert alert-danger errorMSG text-center">
+					<i class="fa fa-exclamation-triangle"
+						aria-hidden="true"></i> #{root.error_messages}
+				</div>
+			</div>
+            <div class="row mt-3">
+                <form action="/saveBooking" method="post" name="saveSupportBooking"
+                    id="saveSupportBooking" style="width:100%;" class="contactForm row" onsubmit="return validation();">
+                    <div class="col-sm-6 bg-white pt-3 pb-3 text-center">
+
+                        <input type="hidden" id="bookingTime" name="bookingTime[]">
+						<input type="hidden" name="bookingPage" value="1">
+                        <div class="row">
+                            <div class="control-group col-sm-6 pl-0">
+                                <input type="text" class="form-control" name="bookingName"
+                                    id="bookingName" placeholder="Your Name" value="">
+                                <p class="help-block text-danger"></p>
+                            </div>
+                            <div class="control-group col-sm-6 pl-0">
+                                <input type="text" class="form-control" name="bookingEmail"
+                                    id="bookingEmail" placeholder="Your Email" value="">
+                                <p class="help-block text-danger"></p>
+                            </div>
+                        </div>
+                        <div class="control-group py-0 px-0">
+                            <div id="datepicker-calendar"></div>
+                            <input type="hidden" name="date" id="hidden_date" value="">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 bg-white pt-3 pb-3">
+                        <label class="input-title width40 pb-3" for="label">Time <a href="#"
+                                data-toggle="tooltip" title="Please select Appointment Time"><i
+                                    class="fa fa-question-circle"></i></a>
+                        </label>
+                        <div class="weekDays-selector">
+							<div id ="errors" class="my-error-class1">
+							</div>
+
+                            <input type="checkbox" name="weekday" value="09:00am" id="weekday-mon"
+                                class="weekday nineam" />
+                            <label for="weekday-mon" class="nineam">09:00am</label>
+                            <input type="checkbox" name="weekday" value="09:30am" id="weekday-tue"
+                                class="weekday nineHam" />
+                            <label for="weekday-tue" class="nineHam">09:30am</label>
+                            <input type="checkbox" name="weekday" value="10:00am" id="weekday-wed"
+                                class="weekday tenam" />
+                            <label for="weekday-wed" class="tenam">10:00am</label>
+                            <input type="checkbox" name="weekday" value="10:30am" id="weekday-thu"
+                                class="weekday tenHam" />
+                            <label for="weekday-thu" class="tenHam">10:30am</label>
+                            <input type="checkbox" name="weekday" value="11:00am" id="weekday-fri"
+                                class="weekday elevenam" />
+                            <label for="weekday-fri" class="elevenam">11:00am</label>
+                            <input type="checkbox" name="weekday" value="11:30am" id="weekday-sat"
+                                class="weekday elevenHam" />
+                            <label for="weekday-sat" class="elevenHam">11:30am</label>
+                            <input type="checkbox" name="weekday" value="12:00pm" id="weekday-sun"
+                                class="weekday twelvepm" />
+                            <label for="weekday-sun" class="twelvepm">12:00pm</label>
+                            <input type="checkbox" name="weekday" value="12:30pm" id="weekday-mon1"
+                                class="weekday twelveHpm" />
+                            <label for="weekday-mon1" class="twelveHpm">12:30pm</label>
+                            <input type="checkbox" name="weekday" value="01:00pm" id="weekday_tue1"
+                                class="weekday onepm" />
+                            <label for="weekday_tue1" class="onepm">01:00pm</label>
+                            <input type="checkbox" name="weekday" value="01:30pm" id="weekday_wed1"
+                                class="weekday oneHpm" />
+                            <label for="weekday_wed1" class="oneHpm">01:30pm</label>
+                            <input type="checkbox" name="weekday" value="02:00pm" id="weekday-thu1"
+                                class="weekday twopm" />
+                            <label for="weekday-thu1" class="twopm">02:00pm</label>
+                            <input type="checkbox" name="weekday" value="02:30pm" id="weekday-fri1"
+                                class="weekday twoHpm" />
+                            <label for="weekday-fri1" class="twoHpm">02:30pm</label>
+                            <input type="checkbox" name="weekday" value="03:00pm" id="weekday-sat1"
+                                class="weekday threepm" />
+                            <label for="weekday-sat1" class="threepm">03:00pm</label>
+                            <input type="checkbox" name="weekday" value="03:30pm" id="weekday-sun1"
+                                class="weekday threeHpm" />
+                            <label for="weekday-sun1" class="threeHpm">03:30pm</label>
+                            <input type="checkbox" name="weekday" value="04:00pm" id="weekday-sun2"
+                                class="weekday fourpm" />
+                            <label for="weekday-sun2" class="fourpm">04:00pm</label>
+                            <input type="checkbox" name="weekday" value="04:30pm" id="weekday-mon2"
+                                class="weekday fourHpm" />
+                            <label for="weekday-mon2" class="fourHpm">04:30pm</label>
+                            <input type="checkbox" name="weekday" value="05:00pm" id="weekday-tue2"
+                                class="weekday fivepm" />
+                            <label for="weekday-tue2" class="fivepm">05:00pm</label>
+                            <input type="checkbox" name="weekday" value="05:30pm" id="weekday-wed2"
+                                class="weekday fiveHpm" />
+                            <label for="weekday-wed2" class="fiveHpm">05:30pm</label>
+                            <input type="checkbox" name="weekday" value="06:00pm" id="weekday-thu2"
+                                class="weekday sixpm" />
+                            <label for="weekday-thu2" class="sixpm">06:00pm</label>
+
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary mt-5" type="submit" id="sendMessageButton">Make Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+  
+      </main>
+    </div>
+    <section data-fragment="post_js_files">
+		<link rel="stylesheet" href="/assets/vendor/bootstrap-datepicker/bootstrap-datepicker.min.css">
+		<!-- ================== PAGE LEVEL VENDOR SCRIPTS ==================-->
+		<script src="/assets/vendor/moment/min/moment.min.js"></script>
+		<script src="/assets/vendor/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/axe-core/2.4.2/axe.min.js"></script>
+	</section>
+	<script data-fragment="post_js" data-extract>
+// 
+		function validation(){ 
+			var checkedValue = null; 
+			var inputElements = document.getElementsByClassName('weekday');
+			for(var i=0; inputElements[i]; ++i){
+				if(inputElements[i].checked){
+					checkedValue = inputElements[i].value;
+					break;
+				}
+			}
+			console.log("week",checkedValue)			
+			if (checkedValue == null) {
+				document.getElementById('errors').innerHTML="*Please Select Time*";
+				return false;
+			}else{
+				document.getElementById('errors').innerHTML="";
+			}
+		}
+		$(function () {
+			$('#sendMessageButton').click(function () {
+				var val = [];
+				$(':checkbox:checked').each(function (i) {
+					val[i] = $(this).val();
+				});
+				console.log(val)
+				$('#bookingTime').val(val);
+			});
+			// \
+			$(".weekday").on("click", function () {
+				$(".weekday").not(this).prop('checked', false);
+			})
+			// date
+		});
+		// set default dates
+		var start = new Date();
+		// set end date to max one year period:
+		var end = new Date(new Date().setYear(start.getFullYear() + 1));
+		$('#datepicker-calendar').datepicker({
+			inline: true,
+			startDate: start,
+			endDate: end,
+			format: 'mm/dd/yyyy',
+			todayBtn: "linked",
+			todayHighlight: true,
+			beforeShowDay: function (date) {
+
+			}
+		}).on('changeDate', function (ev) {
+			console.log("ev", ev.date)
+	        var MyDate = ev.date;
+	        var MyDateString = ('0' + (MyDate.getMonth()+1)).slice(-2) + '/'
+	           + ('0' + MyDate.getDate()).slice(-2) + '/'
+	           + MyDate.getFullYear();	        
+	        $("#hidden_date").val(MyDateString);			
+
+			checkDate(MyDateString);
+		});
+		function checkDate(date) {
+			$.ajax({
+				type: "POST",
+				url: "/getBooking",
+				data: { date: date },
+				beforeSend: function() {
+	              // Code
+	              $("#sendMessageButton").attr("disabled", 'disabled');
+	            },
+				success: function (result) {
+					console.log(result);
+					var arr = result.map(e => {
+			            return e.bookingtime;
+			        });
+					$("#sendMessageButton").removeAttr('disabled');
+					console.log("Array", arr);
+					var inArrnine = arr.includes("09:00am"); var inArrnineH = arr.includes("09:30am");
+					var inArrten = arr.includes("10:00am"); var inArrtenH = arr.includes("10:30am");
+					var inArreleven = arr.includes("11:00am"); var inArrelevenH = arr.includes("11:30am");
+					var inArrtwelve = arr.includes("12:00pm"); var inArrtwelveH = arr.includes("12:30pm");
+					var inArrone = arr.includes("01:00pm"); var inArroneH = arr.includes("01:30pm");
+					var inArrtwo = arr.includes("02:00pm"); var inArrtwoH = arr.includes("02:30pm");
+					var inArrthree = arr.includes("03:00pm"); var inArrthreeH = arr.includes("03:30pm");
+					var inArrfour = arr.includes("04:00pm"); var inArrfourH = arr.includes("04:30pm");
+					var inArrfive = arr.includes("05:00pm"); var inArrfiveH = arr.includes("05:30pm");
+					var inArrsix = arr.includes("06:00pm");
+					//
+					if (inArrnine) { $('.nineam').css("display", "none"); } else { $('.nineam').css("display", ""); }
+					if (inArrnineH) { $('.nineHam').css("display", "none"); } else { $('.nineHam').css("display", ""); }
+					if (inArrten) { $('.tenam').css("display", "none"); } else { $('.tenam').css("display", ""); }
+					if (inArrtenH) { $('.tenHam').css("display", "none"); } else { $('.tenHam').css("display", ""); }
+					if (inArreleven) { $('.elevenam').css("display", "none"); } else { $('.elevenam').css("display", ""); }
+					if (inArrelevenH) { $('.elevenHam').css("display", "none"); } else { $('.elevenHam').css("display", ""); }
+					if (inArrtwelve) { $('.twelvepm').css("display", "none"); } else { $('.twelvepm').css("display", ""); }
+					if (inArrtwelveH) { $('.twelveHpm').css("display", "none"); } else { $('.twelveHpm').css("display", ""); }
+					if (inArrone) { $('.onepm').css("display", "none"); } else { $('.onepm').css("display", ""); }
+					if (inArroneH) { $('.oneHpm').css("display", "none"); } else { $('.oneHpm').css("display", ""); }
+					if (inArrtwo) { $('.twopm').css("display", "none"); } else { $('.twopm').css("display", ""); }
+					if (inArrtwoH) { $('.twoHpm').css("display", "none"); } else { $('.twoHpm').css("display", ""); }
+					if (inArrthree) { $('.threepm').css("display", "none"); } else { $('.threepm').css("display", ""); }
+					if (inArrthreeH) { $('.threeHpm').css("display", "none"); } else { $('.threeHpm').css("display", ""); }
+					if (inArrfour) { $('.fourpm').css("display", "none"); } else { $('.fourpm').css("display", ""); }
+					if (inArrfourH) { $('.fourHpm').css("display", "none"); } else { $('.fourHpm').css("display", ""); }
+					if (inArrfive) { $('.fivepm').css("display", "none"); } else { $('.fivepm').css("display", ""); }
+					if (inArrfiveH) { $('.fiveHpm').css("display", "none"); } else { $('.fiveHpm').css("display", ""); }
+					if (inArrsix) { $('.sixpm').css("display", "none"); } else { $('.sixpm').css("display", ""); }
+
+
+				}
+			});
+		}
+        $('#saveSupportBooking').validate({
+			ignore: '.ignore',
+			errorClass: "my-error-class1",
+			validClass: "my-valid-class",
+			rules: {
+
+				"bookingName": {
+					required: true,
+				},
+				"bookingEmail": {
+					required: true,
+				},
+
+				"bookingMessage": {
+					required: true,
+				},
+				"date": {
+					required: true,
+				},	
+			},
+			messages: {
+
+				"bookingName": {
+					required: "Please enter your name"
+				},
+				"bookingEmail": {
+					required: "Please enter your email"
+				},
+
+				"bookingMessage": {
+					required: "Please enter your message"
+				},
+				"date": {
+					required: "Please select Date"
+				},
+				
+			},
+		});
+		
+    </script>
+  </div>

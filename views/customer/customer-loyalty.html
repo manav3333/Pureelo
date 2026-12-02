@@ -1,0 +1,335 @@
+<div data-include="layout" data-extract>
+  <div data-fragment="title">
+    #{root.title}
+  </div>
+  <style data-fragment="pre_css">
+    .gr-1 {
+      background: linear-gradient(170deg, #01E4F8 0%, #1D3EDE 100%);
+    }
+
+    .gr-2 {
+      background: linear-gradient(170deg, #B4EC51 0%, #429321 100%);
+    }
+
+    .gr-3 {
+      background: linear-gradient(170deg, #C86DD7 0%, #3023AE 100%);
+    }
+
+    .gr-4 {
+      /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#febbbb+0,fe9090+45,ff5c5c+100;Red+3D+%231 */
+      background: #febbbb;
+      /* Old browsers */
+      background: -moz-linear-gradient(top, #febbbb 0%, #fe9090 45%, #ff5c5c 100%);
+      /* FF3.6-15 */
+      background: -webkit-linear-gradient(top, #febbbb 0%, #fe9090 45%, #ff5c5c 100%);
+      /* Chrome10-25,Safari5.1-6 */
+      background: linear-gradient(to bottom, #febbbb 0%, #fe9090 45%, #ff5c5c 100%);
+      /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+      filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#febbbb', endColorstr='#ff5c5c', GradientType=0);
+      /* IE6-9 */
+
+    }
+
+    .gr-5 {
+      /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#e4efc0+0,abbd73+100;Olive+3D+%232 */
+      background: #e4efc0;
+      /* Old browsers */
+      background: -moz-linear-gradient(top, #e4efc0 0%, #abbd73 100%);
+      /* FF3.6-15 */
+      background: -webkit-linear-gradient(top, #e4efc0 0%, #abbd73 100%);
+      /* Chrome10-25,Safari5.1-6 */
+      background: linear-gradient(to bottom, #e4efc0 0%, #abbd73 100%);
+      /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+      filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#e4efc0', endColorstr='#abbd73', GradientType=0);
+      /* IE6-9 */
+
+    }
+
+    .gr-6 {
+      /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#a9e4f7+0,0fb4e7+100;Ble+3D+%235 */
+      background: #a9e4f7;
+      /* Old browsers */
+      background: -moz-linear-gradient(top, #a9e4f7 0%, #0fb4e7 100%);
+      /* FF3.6-15 */
+      background: -webkit-linear-gradient(top, #a9e4f7 0%, #0fb4e7 100%);
+      /* Chrome10-25,Safari5.1-6 */
+      background: linear-gradient(to bottom, #a9e4f7 0%, #0fb4e7 100%);
+      /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+      filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#a9e4f7', endColorstr='#0fb4e7', GradientType=0);
+      /* IE6-9 */
+    }
+
+    .column {
+      margin-top: 3rem;
+      transition: 0.5s ease;
+    }
+
+    .column:hover {
+      padding-left: 0;
+    }
+
+    .column:hover .card .txt {
+      margin-left: 1rem;
+    }
+
+    .column:hover .card .txt h1,
+    .column:hover .card .txt p {
+      color: white;
+      opacity: 1;
+    }
+
+    .column:hover button {
+      color: white;
+    }
+
+    .column:hover button:after {
+      width: 10%;
+    }
+
+    .card {
+      min-height: 170px;
+      margin: 0;
+      padding: 1.7rem 1.2rem;
+      border: none;
+      border-radius: 0;
+      color: black;
+      letter-spacing: 0.05rem;
+      box-shadow: 0 0 33px rgba(0, 0, 0, 0.5);
+    }
+
+    .card .txt {
+      z-index: 1;
+    }
+
+    .card .txt h1 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #333;
+    }
+
+    .card .txt p {
+      font-size: 0.7rem;
+      letter-spacing: 0rem;
+      margin-top: 33px;
+      opacity: 0;
+      color: white;
+    }
+  .card button {
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font-size: 15px;
+}
+    .card button {
+      z-index: 3;
+      font-size: 0.7rem;
+      color: black;
+      margin-left: 1rem;
+      position: relative;
+      bottom: -0.5rem;
+      text-transform: uppercase;
+    }
+
+    .card button:after {
+      content: "";
+      display: inline-block;
+      height: 0.5em;
+      width: 0;
+      margin-right: -100%;
+      margin-left: 10px;
+      border-top: 1px solid white;
+      transition: 0.5s;
+    }
+
+    .card .ico-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card i {
+      position: relative;
+      right: -50%;
+      top: 60%;
+      font-size: 12rem;
+      line-height: 0;
+      opacity: 0.2;
+      color: white;
+      z-index: 0;
+    }
+.card .modal-header .close {
+    color: #333;
+    font-size: 28px;
+    background: linear-gradient( 
+170deg, #01E4F8 0%, #1D3EDE 100%);
+    color: #fff;
+    opacity: 1;
+    /* margin: 0; */
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 30px;
+    right: 23px;
+    border-radius: 30px;
+}
+  .card .modal-header .close span{
+        line-height: 10px;
+      position: absolute;
+      left: 25%;
+      top: 11px;
+
+  }
+  .card .modal{
+  top:30%;
+  }
+  </style>
+
+  <div data-fragment="content" data-extract>
+    <main class="page payment-page">
+      <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <span class="zg-banner-text">
+            Customer Loyalty Program
+          </span>
+        </div>
+      </section>
+     
+      <div class="container mt-5 mb-5">
+      
+        <div class="row">
+          <h3> Your current Points: #{parseFloat(root.purchasedInfo.rewardPoints).toFixed(2)} <span class="text-left ml-3" style="font-size:15px;"><b>Note:</b> In order to get full benefits of the loyalty program, make sure to update DOB and Address in your profile.</span></h3>
+		  
+		 </div>
+          <div class="row align-middle mt-5">
+            <div class="col-md-6 col-lg-4 column mt-0 mb-5">
+              <div class="card gr-1">
+                <div class="txt">
+                  <h1>1 Point per $10 spent</h1>
+                </div>
+                <button type="button" class="" data-toggle="modal" data-target="#myModal1"> More</button>
+                <div class="modal fade" id="myModal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header pb-1">
+                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title" id="myModalLabel">1 Point per $10 spent </h4>
+                      </div>
+                      <div class="modal-body">
+                        
+                        <ul>
+                          <li>Every $10 spent on buying an activity you will get 1 point</li>
+                        </ul>
+                      </div>
+                     </div>
+                  
+                  </div>
+                 </div>
+                <div class="ico-card">
+                  <i class="fa  fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4 column mt-0 mb-5">
+              <div class="card gr-2">
+                <div class="txt">
+                  <h1>Birthday Rewards</h1>
+				  
+                </div>
+                <button type="button" class="" data-toggle="modal" data-target="#myModal2"> More</button>
+                <div class="modal fade" id="myModal2" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                  <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header pb-1">
+                       <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                      <h4 class="modal-title" id="myModalLabel">Birthday Rewards </h4>
+                    </div>
+                    <div class="modal-body">
+                        
+                      <ul>
+                        <li>Automatically you will get 10 points on your birthday</li>
+                      </ul>
+                    </div>
+                   </div>
+                   
+                  </div>
+                </div>
+                <div class="ico-card">
+                  <i class="fa fa-birthday-cake"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4 column mt-0 mb-5">
+              <div class="card gr-3">
+                <div class="txt">
+                  <h1>Gold Status</h1>
+
+                </div>
+                <button type="button" class="" data-toggle="modal" data-target="#myModal3"> More</button>
+                <div class="modal fade" id="myModal3" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                  <div class="modal-dialog" role="document">
+                   <div class="modal-content">
+                    <div class="modal-header pb-1">
+                       <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                      <h4 class="modal-title" id="myModalLabel">Gold Status </h4>
+                    </div>
+                    <div class="modal-body">
+                        
+                      <ul>
+                        <li>Earn 500 Points to get Gold Status</li>
+                        <li>Every $10 spent on buying an activity you will get 2 point</li>
+                        <li>Get $10 off on 50 Points</li>
+                        <li>Birthday – Automatically you will get 20 points on your birthday</li>
+                      </ul>
+                    </div>
+                   </div>
+                  </div>
+                 </div>
+                <div class="ico-card">
+                  <i class="fa fa-first-order"></i>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="row align-middle">
+            <div class="col-md-6 col-lg-4 column mt-0 mb-5">
+              <div class="card gr-4">
+                <div class="txt">
+                  <h1>Gold Status For Life</h1>
+                </div>
+                <button type="button" class="" data-toggle="modal" data-target="#myModal4"> More</button>
+                  <div class="modal fade" id="myModal4" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                    <div class="modal-dialog" role="document">
+                     <div class="modal-content">
+                      <div class="modal-header pb-1">
+                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title" id="myModalLabel">Gold Status for Life </h4>
+                      </div>
+                      <div class="modal-body">                          
+                        <ul>
+                          <li>Every $10 spent on buying an activity on Activingo will get customers 2 points. You need 50 points to get $10 off purchases</li>
+                          <li>Birthday – Automatically get 20 points added to customer loyalty points.</li>
+                          <li>Get $10 off on 50 Points</li>
+                          <li>Points and Gold Status do not expire for life (even if there is no activity on the account for more than 365days)</li>
+                        </ul>
+                      </div>
+                     </div>
+                    </div>
+                   </div>
+                  <div class="ico-card">
+                    <i class="fa fa-diamond"></i>
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,137 @@
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+      <main class="bg_blue">
+         <div class="main-section categories-view1-full">
+            <span class="light-transparent"></span>
+            <div class="container">
+              <div class="row">
+
+                <div class="col-md-12">
+
+                  <!-- FancyTitle -->
+                  <div class="fancy-title-view1 fancy-title-view1-color">
+                    <h2>Welcome #{root.userinfo.user.username|title} to Host Dashboard</h2>
+                  </div>
+                  <!-- FancyTitle -->
+
+                  <!-- Categories List -->
+                  <div class="categories categories-view1">
+                    <ul class="row">
+                      <li class="col-md-4">
+                				<a href="/host/account">
+                					<div class="categories-view1-wrap">
+                						<i class="fa fa-lock text-success"></i>
+                						<p class="mb-0">Login & security</p>
+                						<small>Edit Profile</small>
+                						<span>01</span>
+                					</div>
+                				</a>
+                      </li>
+                      <li class="col-md-4">
+                				<a href="/host/activity-list">
+                					<div class="categories-view1-wrap">
+                						 <i class="fa fa-credit-card text-success"></i>
+                						<p class="mb-0">Products</p>
+                						<small>Add or Edit products</small>
+                						<span>02</span>
+                					</div>
+                				</a>
+                      </li>
+                      <!-- <li class="col-md-4">
+                        <a href="/host/contact-support">
+                          <div class="categories-view1-wrap">
+                            <i class="fa fa-gift" aria-hidden="true"></i>
+                            <p class="mb-0">Contact Support</p>
+                            <small>Contact to Activingo Support</small>
+                            <span>09</span>
+                          </div>
+                       </a>
+                      </li> -->
+                      <!-- <li class="col-md-4">
+                        <a href="/host-profile/#{root.userinfo.user.username.toLowerCase()}">
+                          <div class="categories-view1-wrap">
+                            <i class="fa fa-address-card"></i>
+                            <p class="mb-0">Manage Page</p>
+                            <small>Manage Host Page</small>
+                            <span>03</span>
+                          </div>
+          		         </a>
+                      </li> -->
+                      <!-- <li class="col-md-4">
+                        <a href="/host/activity-calendar">
+                          <div class="categories-view1-wrap">
+                            <i class="fa fa-calendar"></i>
+                            <p class="mb-0">Calendar</p>
+                            <small>Product Calendar Booking</small>
+                            <span>04</span>
+                          </div>
+                       </a>
+                      </li> -->
+                      <li class="col-md-4">
+                        <a href="/host/order-history">
+                          <div class="categories-view1-wrap">
+                            <i class="fa fa-shopping-cart text-success" aria-hidden="true"></i>
+                            <p class="mb-0">Orders</p>
+                            <small>Manage Orders</small>
+                            <span>03</span>
+                          </div>
+                       </a>
+                      </li>
+                      <!-- <li class="col-md-4">
+                        <a href="/host/my-subscription">
+                          <div class="categories-view1-wrap">
+                            <i class="fa fa-cc-paypal" aria-hidden="true"></i>
+                            <p class="mb-0">Subscriptions</p>
+                            <small>Host Subscriptions</small>
+                            <span>06</span>
+                          </div>
+                       </a>
+                      </li> -->
+                      <li class="col-md-4">
+                        <a href="/host/coupons">
+                          <div class="categories-view1-wrap">
+                            <i class="fa fa-gift text-success" aria-hidden="true"></i>
+                            <p class="mb-0">Coupons</p>
+                            <small>Manage Coupons</small>
+                            <span>04</span>
+                          </div>
+                       </a>
+                      </li>
+                      <!-- <li class="col-md-4">
+                        <a href="/host/message">
+                          <div class="categories-view1-wrap">
+                            <i class="fa fa-envelope" aria-hidden="true"></i>
+                            <p class="mb-0">Messages</p>
+                            <small>Send Message to Customer</small>
+                            <span>08</span>
+                          </div>
+                       </a>
+                      </li> -->
+                      <!-- <li class="col-md-4">
+                        <a href="/host/contact-support">
+                          <div class="categories-view1-wrap">
+                            <i class="fa fa-address-card" aria-hidden="true"></i>
+                            <p class="mb-0">Contact Support</p>
+                            <small>Contact to The Mini Trunk Support</small>
+                            <span>09</span>
+                          </div>
+                       </a>
+                      </li> -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+      </main>
+    </div>
+    <section data-fragment="post_js_files">
+      
+    </section>
+    <script data-fragment="post_js" data-extract>
+        
+    </script>
+</div>

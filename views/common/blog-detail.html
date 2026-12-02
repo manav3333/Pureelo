@@ -1,0 +1,190 @@
+<style>
+
+</style>
+<div data-include="layout" data-extract>
+    <div data-fragment="title">
+        #{root.title}
+    </div>
+    <div data-fragment="content" data-extract>
+     <div class="blog-single gray-bg">
+	 <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+          <span class="zg-banner-text">
+            Blog Detail
+          </span>
+        </div>
+      </section>
+        <div class="container">
+            <div data-extract data-if="root.success_messages.length">
+                <div class="alert alert-success successMSG text-center">
+                    <i class="fa fa-check-square-o"></i>
+                    #{root.success_messages}
+                </div>
+            </div>
+            <div data-extract data-if="root.error_messages.length">
+                <div class="alert alert-danger errorMSG text-center">
+                    <i class="fa fa-exclamation-triangle"
+                        aria-hidden="true"></i> #{root.error_messages}
+                </div>
+            </div>
+            <div class="row align-items-start">
+                <div class="col-lg-8 m-15px-tb">
+                    <article class="article">
+                        <div class="article-img">
+                            <span data-extract data-if="root.blogData.image">
+                                <img src="#{root.adminBaseURL+'/uploads/blogs-images/'+root.blogData.image}" title="" alt="">
+                            </span>
+                            <span data-extract data-if="!root.blogData.image">
+                                <img data-src="/images/no-image.png" alt=""  title="" alt="">
+                            </span>
+                        </div>
+                        <div class="article-title">
+                            <h6><span data-extract data-if="root.blogData.class_type" data-for="class_type, index in root.blogData.class_type"><a href="#{'/category/'+class_type.slug}">#{class_type.name}</a></span></h6>
+                            <h2>#{root.blogData.title}</h2>
+                            <div class="media">
+                                <div class="avatar">
+                                    <img src="https://bootdey.com/img/Content/avatar/avatar1.png" title="" alt="">
+                                </div>
+                                <div class="media-body">
+                                    @{monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUNE", "JULY", "AUG", "SEP", "OCT", "NOV", "DEC"]}
+                                    @{ date = root.blogData.created_at}
+                                    @{ dateMonthName = date.getDate()+' '+monthNames[date.getMonth()]+' '+date.getFullYear()}
+                                    <label>By <strong class="text-dark">Admin</strong></label>
+                                    <span>#{dateMonthName}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-content">
+                            <p>!{root.blogData.description}</p>   
+                        </div>
+                    </article>
+					<div class="comments_section article-comment mb-4">
+						<h4 class="">Comments</h4>
+                        <span data-for="blogCommentList, key in root.blogComments">
+                            <div class="media mb-3 border-bottom pb-3"> 
+                                <i class="d-flex mr-3 fa fa-user-circle-o fa-3x"></i>
+                                <div class="media-body"><h5 class="mt-0 font400 clearfix">  #{blogCommentList.name}</h5> #{blogCommentList.message}</div>
+                            </div>
+                        </span>
+						
+					</div>
+                    <div class="contact-form article-comment">
+                        <h4>Leave a Reply</h4>
+                        <form id="contact-form" method='POST' action="/saveBlogComments">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input type="hidden" name="blog_id" value="#{root.blogData._id}">
+                                        <input name="name" id="name" placeholder="Name *" class="form-control" type="text">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input name="email" id="email" placeholder="Email *" class="form-control" type="email">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <textarea name="message" id="message" placeholder="Your message *" rows="4" class="form-control"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="send">
+                                        <button class="px-btn theme" type="submit"><span>Submit</span> <i class="arrow"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-4 m-15px-tb blog-aside">
+                    <!-- Author -->
+                    <div class="widget widget-author">
+                        <div class="widget-title">
+                            <h3>Author</h3>
+                        </div>
+                        <div class="widget-body">
+                            <div class="media align-items-center">
+                                <div class="avatar">
+                                    <img src="https://bootdey.com/img/Content/avatar/avatar6.png" title="" alt="">
+                                </div>
+                                <div class="media-body">
+                                    <h6>Hello, I'm<br>Admin</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Author -->
+                    <!-- Latest Post -->
+                    <div class="widget widget-latest-post">
+                        <div class="widget-title">
+                            <h3>Latest Post</h3>
+                        </div>
+                        <div class="widget-body" data-for="blogs, key in root.allBlogs">
+                            <div class="latest-post-aside media" >
+                                <div class="lpa-left media-body">
+                                    <div class="lpa-title">
+                                        <h5><a href="#{'/blog-detail/'+blogs._id}">#{blogs.title}</a></h5>
+                                    </div>
+                                    <div class="lpa-meta">
+                                        <a class="name" href="#">
+                                            By <strong class="text-dark">Admin</strong>
+                                        </a>
+                                        <a class="date" href="#">
+                                            @{d = blogs.created_at}
+                                            @{dMonthName = d.getDate()+' '+monthNames[d.getMonth()]+' '+d.getFullYear()}
+                                            #{dMonthName}
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="lpa-right">
+                                    <a href="#">
+                                        <img src="#{root.adminBaseURL+'/uploads/blogs-images/'+blogs.image}" title="" alt="">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Latest Post -->
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <section data-fragment="post_js_files">
+      
+    </section>
+    <script data-fragment="post_js" data-extract>
+        
+		$('#contact-form').validate({
+			ignore: '.ignore',
+			errorClass: "my-error-class1",
+			validClass: "my-valid-class",
+			rules: {
+
+				"name": {
+					required: true,
+				},
+				"email": {
+					required: true,
+				},
+				"message": {
+					required: true,
+				},
+
+			},
+			messages: {
+
+				"name": {
+					required: "Please enter your name"
+				},
+				"email": {
+					required: "Please enter your email"
+				},
+				"message": {
+					required: "Please enter your message"
+				}
+			},
+		});
+    </script>
+</div>

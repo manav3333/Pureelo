@@ -1,0 +1,16 @@
+{
+  "name": "activingo",
+  "version": "0.0.1",
+  "description": "Activingo",
+  "license": "MIT",
+  "dependencies": {
+    "jquery": "^3.1.1",
+    "cropperjs": "^0.8.1",
+    "instafeed.js": "^1.4.1",
+    "bootstrap": "^4.1.1",
+    "popper.js": "^1.14.3"
+  },
+  "devDependencies": {
+   
+  }
+}

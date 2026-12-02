@@ -1,0 +1,104 @@
+<html>
+  <head>
+    <link href="https://fonts.googleapis.com/css?family=Calibri:400,700,400italic,700italic" rel="stylesheet">
+    <style>
+      body {
+        background:#fff; 
+        min-height:100%; 
+        display:-webkit-box; 
+        display:-ms-flexbox; 
+        display:flex;
+        -webkit-box-orient:vertical; 
+        -webkit-box-direction:normal; 
+        -ms-flex-direction:column;
+        flex-direction:column;
+        padding:10px; 
+        font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif;
+        font-size: 10px;
+        color: #002060;
+      }
+    </style>
+    <script type="text/javascript" src="https://addevent.com/libs/atc/1.6.1/atc.min.js" async defer></script>
+  </head>
+  <body style="background-color: #f0f0f0;padding: 30px 0px;">
+    <div class="container" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;background-color: white;padding: 0px;width: 600px;margin: 0px auto;font-size: 15px;line-height: 25px;color: black;border-top: 4px solid #1DA1F2;border-radius: 2px;overflow: hidden;">
+      <div class="inner-container" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 20px 40px;">
+        <p><img class="logo" src="https://www.activingo.com/assets/img/blue-logo.png" width="130" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;margin: 20px 0px 0px 0px;"></p>
+        <h1 style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;margin: 40px 0px 0px 0px;font-size: 28px;font-weight: bold;"><img style="margin: -7px; font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding-right: 11px;" src="https://www.activingo.com/images/tutorial-preview-large.png" width="40px">Your booking is confirmed</h1>
+        <p style="font-size: 16px;font-family: 'Open Sans', Arial, Helvetica, sans-serif;margin: 25px 0px;line-height: 25px;color: black;">Let's get the Activity to work!</p>
+        
+        <table class="booking-info" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;border-collapse: collapse;width: 100%;margin: 25px 0px;">
+          <tbody style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+            <tr class="top bottom" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;width: 130px;padding-top: 20px;border-top: 1px solid #e0e0e0;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;">
+                {{ACTIVITY_IMAGE}}
+              </td>
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;padding-top: 20px;border-top: 1px solid #e0e0e0;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;">
+                <b style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">{{NAME}} {{ADD_TO_CALENDAR}}</b>                
+              </td>
+            </tr>
+            <tr class="top" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;width: 130px;padding-top: 20px;border-top: 1px solid #e0e0e0;"><b style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">Booking Id</b></td>
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;padding-top: 20px;border-top: 1px solid #e0e0e0;">{{BOOKING_ID}}</td>
+            </tr>
+            <tr class="top" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;width: 130px;padding-top: 20px;border-top: 1px solid #e0e0e0;"><b style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">Start Date</b></td>
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;padding-top: 20px;border-top: 1px solid #e0e0e0;">{{BOOKING_STARTS}}</td>
+            </tr>
+            <tr class="bottom" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;width: 130px;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;"><b style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">Start Time</b></td>
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;">{{BOOKING_START_TIME}}</td>
+            </tr>
+            <tr class="top" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;width: 130px;padding-top: 20px;border-top: 1px solid #e0e0e0;"><b style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">Timezone</b></td>
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;padding-top: 20px;border-top: 1px solid #e0e0e0;">{{TIMEZONE}}</td>
+            </tr>
+            <tr class="bottom" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;width: 130px;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;"><b style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">Activity Type</b></td>
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;">{{ACTIVITY_TYPE}}</td>
+            </tr>
+            <tr class="bottom" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;width: 130px;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;"><b style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">LIVE Session</b></td>
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;">{{LIVE_SESSION_URL}}</td>
+            </tr>
+            
+            <tr class="top bottom" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="vertical-align: top;font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;width: 130px;padding-top: 20px;border-top: 1px solid #e0e0e0;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;"><b style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">Total Amount</b></td>
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 0px 20px 0px 0px;padding-top: 20px;border-top: 1px solid #e0e0e0;padding-bottom: 20px;border-bottom: 1px solid #e0e0e0;">${{TOTAL_AMOUNT}} <br style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <a class="big-button" href="https://activingo.com/customer/activity-calendar" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;color: #fff;display: block;background-color: #0455c7;font-size: 20px;padding: 14px;line-height: 30px;text-align: center;font-weight: bold;text-decoration: none;border-radius: 4px;margin: 40px 0;">View All Details</a>
+        <table class="other-info" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;border-collapse: collapse;width: 100%;margin: 25px 0px;">
+          <tbody style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+            <tr style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 30px 0px;border-top: 1px solid #e0e0e0;border-bottom: 1px solid #e0e0e0;">
+                <h4 style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;font-size: 16px;font-weight: bold;margin: 0px 0px 15px 0px;">Cancellation Policy</h4>
+                <a href="https://activingo.com/privacy-policy" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;color: #00ccff;">View Policy</a>
+              </td>
+            </tr>
+            <tr style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+              <td style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 30px 0px;border-top: 1px solid #e0e0e0;border-bottom: 1px solid #e0e0e0;">
+                <h4 style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;font-size: 16px;font-weight: bold;margin: 0px 0px 15px 0px;">Customer Support</h4>
+                <p style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;margin: 0px;font-size: 14px;line-height: 20px;color: black;">
+                  <a href="https://activingo.zendesk.com/hc/en-us" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;color: #00ccff;">Visit Support Centre</a>
+                  <span style="margin: 0px 5px;font-weight: bold;font-family: 'Open Sans', Arial, Helvetica, sans-serif;">&middot;</span>
+                  <a href="https://activingo.com/contact-us" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;color: #00ccff;">Contact Activingo</a>
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer" style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;padding: 30px 40px;background-color: #1DA1F2;border-top: 1px solid #e0e0e0;border-bottom-left-radius: 2px;border-bottom-right-radius: 2px;">
+        <h4 style="font-family: 'Open Sans', Arial, Helvetica, sans-serif;font-size: 16px;font-weight: bold;margin: 0px 0px 10px 0px;color:#fff;">&copy; Copyright Activingo. All Rights Reserved</h4>
+        <p style="color: #fff;font-size: 14px;line-height: 20px;margin: 0px;font-family: 'Open Sans', Arial, Helvetica, sans-serif;">
+          Activingo LLC
+          2021 Fillmore Street, Ste #1066
+          San Francisco, CA 94115
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
